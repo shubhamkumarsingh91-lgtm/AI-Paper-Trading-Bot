@@ -31538,3 +31538,214 @@
 2026-11-30 19:11:02,357 [INFO] VIX fear gauge: 22.2
 2026-11-30 19:11:02,358 [INFO]   MRVL: 🐻 BEAR MARKET skip (ML 65.8% < 68.0% required)
 2026-11-30 19:11:02,359 [INFO] Run complete — state saved
+2026-11-30 19:20:51,075 [INFO] Run mode: SCAN
+2026-11-30 19:20:51,076 [INFO] 📚 Loaded 133 trades from history
+2026-11-30 19:20:51,076 [INFO] Runtime state restored — watchlist ['AAPL', 'MSFT', 'NVDA', 'AMZN', 'GOOGL', 'GOOG', 'META', 'TSLA', 'AVGO', 'BRK.B', 'JPM', 'LLY', 'V', 'UNH', 'XOM', 'MA', 'COST', 'HD', 'PG', 'JNJ', 'NFLX', 'ABBV', 'BAC', 'CRM', 'ORCL', 'AMD', 'CVX', 'KO', 'WMT', 'MRK', 'PEP', 'ADBE', 'TMO', 'CSCO', 'ACN', 'LIN', 'MCD', 'ABT', 'WFC', 'INTC', 'QCOM', 'DIS', 'TXN', 'INTU', 'IBM', 'AMAT', 'CAT', 'GE', 'VZ', 'PFE', 'NOW', 'UBER', 'CMCSA', 'T', 'AMGN', 'ISRG', 'GS', 'MS', 'SPGI', 'BKNG', 'HON', 'LOW', 'UNP', 'RTX', 'NEE', 'BA', 'PLTR', 'MU', 'LRCX', 'PANW', 'ADI', 'KLAC', 'SBUX', 'C', 'SCHW', 'BLK', 'DE', 'AXP', 'MDT', 'GILD', 'CRWD', 'ANET', 'MRVL', 'DELL', 'SMCI', 'COIN', 'PYPL', 'F', 'GM', 'NKE', 'CVS', 'MO', 'PM', 'COP', 'SLB', 'OXY', 'FCX', 'DAL', 'CCL', 'WBD']
+2026-11-30 19:20:51,085 [INFO] 📦 Model loaded (XGB + LGB) — accuracy=55.4%  precision=30.0%  walk-forward=29.9%  threshold=0.56  trained=2026-11-28
+2026-11-30 19:20:51,087 [INFO] 🧪 Meta filter loaded (shadow): keep top 100%, cut 0.00, trained 2026-11-28
+2026-11-30 19:20:51,467 [INFO] 
+── Scan #1 | $100,212.51 equity | 4/5 positions | Model: 55.4% ──
+2026-11-30 19:20:51,530 [INFO]   INTC : 📈 HOLDING      | pnl=+0.4%  peak=+1.5%  floor=breakeven
+2026-11-30 19:20:51,530 [INFO]   MU   : 📈 HOLDING      | pnl=+2.8%  peak=+3.0%  floor=breakeven
+2026-11-30 19:20:51,531 [INFO]   TSLA : 📈 HOLDING      | pnl=+1.5%  peak=+2.0%  floor=breakeven
+2026-11-30 19:20:52,179 [INFO]   [AAPL] ML BUY  xgb=0.53 lgb=0.55 ens=0.54 | Drivers: hour_cos=-0.866, hour=14.000, atr_pct=0.003
+2026-11-30 19:20:52,182 [INFO]   AAPL : HOLD score=-0.023 ml=54% tv=N/A(ML+)        rsi=44 vol×0.5
+2026-11-30 19:20:52,397 [INFO]   [MSFT] ML BUY  xgb=0.59 lgb=0.59 ens=0.59 | Drivers: hour_cos=-0.866, hour=14.000, atr_pct=0.004
+2026-11-30 19:20:52,400 [INFO]   MSFT : HOLD score=+0.030 ml=59% tv=N/A(ML+)        rsi=27 vol×0.9
+2026-11-30 19:20:52,616 [INFO]   [NVDA] ML BUY  xgb=0.58 lgb=0.55 ens=0.57 | Drivers: hour_cos=-0.866, hour=14.000, atr_pct=0.006
+2026-11-30 19:20:52,618 [INFO]   NVDA : BUY  score=+0.568 ml=57% tv=N/A(ML+)        rsi=67 vol×0.5
+2026-11-30 19:20:52,824 [INFO]   [AMZN] ML BUY  xgb=0.55 lgb=0.53 ens=0.54 | Drivers: hour_cos=-0.866, hour=14.000, atr_pct=0.004
+2026-11-30 19:20:52,827 [INFO]   AMZN : HOLD score=-0.019 ml=54% tv=N/A(ML+)        rsi=51 vol×0.4
+2026-11-30 19:20:53,033 [INFO]   [GOOGL] ML BUY  xgb=0.61 lgb=0.60 ens=0.61 | Drivers: hour_cos=-0.866, hour=14.000, atr_pct=0.005
+2026-11-30 19:20:53,035 [INFO]   GOOGL: HOLD score=+0.046 ml=61% tv=N/A(ML+)        rsi=89 vol×0.7
+2026-11-30 19:20:53,233 [INFO]   [GOOG] ML BUY  xgb=0.62 lgb=0.61 ens=0.62 | Drivers: hour_cos=-0.866, hour=14.000, atr_pct=0.004
+2026-11-30 19:20:53,235 [INFO]   GOOG : HOLD score=+0.055 ml=62% tv=N/A(ML+)        rsi=86 vol×0.7
+2026-11-30 19:20:53,477 [INFO]   [META] ML BUY  xgb=0.53 lgb=0.53 ens=0.53 | Drivers: hour_cos=-0.866, hour=14.000, atr_pct=0.004
+2026-11-30 19:20:53,479 [INFO]   META : HOLD score=-0.028 ml=53% tv=N/A(ML+)        rsi=62 vol×0.2
+2026-11-30 19:20:53,480 [INFO]   TSLA : HOLDING
+2026-11-30 19:20:53,683 [INFO]   [AVGO] ML BUY  xgb=0.60 lgb=0.57 ens=0.59 | Drivers: hour_cos=-0.866, hour=14.000, atr_pct=0.005
+2026-11-30 19:20:53,686 [INFO]   AVGO : BUY  score=+0.587 ml=59% tv=N/A(ML+)        rsi=78 vol×0.6
+2026-11-30 19:20:53,839 [INFO]   [BRK.B] ML HOLD  xgb=0.46 lgb=0.45 ens=0.46 | Drivers: hour_cos=-0.866, hour=14.000, atr_pct=0.002
+2026-11-30 19:20:53,841 [INFO]   BRK.B: HOLD score=-0.103 ml=46% tv=N/A(ML+)        rsi=43 vol×0.7
+2026-11-30 19:20:54,050 [INFO]   [JPM] ML BUY  xgb=0.55 lgb=0.54 ens=0.55 | Drivers: hour_cos=-0.866, hour=14.000, atr_pct=0.002
+2026-11-30 19:20:54,057 [INFO]   JPM  : HOLD score=-0.014 ml=55% tv=N/A(ML+)        rsi=59 vol×0.7
+2026-11-30 19:20:54,288 [INFO]   [LLY] ML BUY  xgb=0.55 lgb=0.53 ens=0.54 | Drivers: hour_cos=-0.866, hour=14.000, atr_pct=0.003
+2026-11-30 19:20:54,290 [INFO]   LLY  : HOLD score=-0.020 ml=54% tv=N/A(ML+)        rsi=59 vol×0.5
+2026-11-30 19:20:54,503 [INFO]   [V] ML BUY  xgb=0.53 lgb=0.52 ens=0.52 | Drivers: hour_cos=-0.866, hour=14.000, atr_pct=0.002
+2026-11-30 19:20:54,505 [INFO]   V    : HOLD score=-0.035 ml=52% tv=N/A(ML+)        rsi=61 vol×0.7
+2026-11-30 19:20:54,699 [INFO]   [UNH] ML BUY  xgb=0.54 lgb=0.53 ens=0.54 | Drivers: hour_cos=-0.866, hour=14.000, atr_pct=0.003
+2026-11-30 19:20:54,701 [INFO]   UNH  : HOLD score=-0.024 ml=54% tv=N/A(ML+)        rsi=58 vol×0.9
+2026-11-30 19:20:54,907 [INFO]   [XOM] ML BUY  xgb=0.56 lgb=0.56 ens=0.56 | Drivers: hour_cos=-0.866, hour=14.000, atr_pct=0.002
+2026-11-30 19:20:54,910 [INFO]   XOM  : BUY  score=+0.563 ml=56% tv=N/A(ML+)        rsi=46 vol×0.6
+2026-11-30 19:20:55,094 [INFO]   [MA] ML BUY  xgb=0.54 lgb=0.54 ens=0.54 | Drivers: hour_cos=-0.866, hour=14.000, atr_pct=0.002
+2026-11-30 19:20:55,096 [INFO]   MA   : HOLD score=-0.017 ml=54% tv=N/A(ML+)        rsi=61 vol×0.6
+2026-11-30 19:20:55,547 [INFO]   [COST] ML BUY  xgb=0.58 lgb=0.58 ens=0.58 | Drivers: hour_cos=-0.866, hour=14.000, atr_pct=0.002
+2026-11-30 19:20:55,549 [INFO]   COST : HOLD score=+0.019 ml=58% tv=N/A(ML+)        rsi=52 vol×0.2
+2026-11-30 19:20:55,753 [INFO]   [HD] ML BUY  xgb=0.54 lgb=0.53 ens=0.54 | Drivers: hour_cos=-0.866, hour=14.000, atr_pct=0.002
+2026-11-30 19:20:55,756 [INFO]   HD   : HOLD score=-0.019 ml=54% tv=N/A(ML+)        rsi=50 vol×0.6
+2026-11-30 19:20:55,982 [INFO]   [PG] ML HOLD  xgb=0.45 lgb=0.49 ens=0.47 | Drivers: hour_cos=-0.866, hour=14.000, atr_pct=0.001
+2026-11-30 19:20:55,984 [INFO]   PG   : HOLD score=-0.091 ml=47% tv=N/A(ML+)        rsi=48 vol×0.4
+2026-11-30 19:20:56,218 [INFO]   [JNJ] ML BUY  xgb=0.58 lgb=0.59 ens=0.58 | Drivers: hour_cos=-0.866, hour=14.000, atr_pct=0.002
+2026-11-30 19:20:56,220 [INFO]   JNJ  : HOLD score=+0.022 ml=58% tv=N/A(ML+)        rsi=41 vol×0.6
+2026-11-30 19:20:56,469 [INFO]   [NFLX] ML BUY  xgb=0.58 lgb=0.58 ens=0.58 | Drivers: hour_cos=-0.866, hour=14.000, atr_pct=0.004
+2026-11-30 19:20:56,471 [INFO]   NFLX : BUY  score=+0.581 ml=58% tv=N/A(ML+)        rsi=75 vol×0.6
+2026-11-30 19:20:56,603 [INFO]   [ABBV] ML BUY  xgb=0.58 lgb=0.57 ens=0.58 | Drivers: hour_cos=-0.866, hour=14.000, atr_pct=0.002
+2026-11-30 19:20:56,605 [INFO]   ABBV : HOLD score=+0.016 ml=58% tv=N/A(ML+)        rsi=60 vol×0.7
+2026-11-30 19:20:56,806 [INFO]   [BAC] ML BUY  xgb=0.56 lgb=0.55 ens=0.55 | Drivers: hour_cos=-0.866, hour=14.000, atr_pct=0.002
+2026-11-30 19:20:56,808 [INFO]   BAC  : HOLD score=-0.008 ml=55% tv=N/A(ML+)        rsi=72 vol×0.6
+2026-11-30 19:20:56,953 [INFO]   [CRM] ML BUY  xgb=0.56 lgb=0.54 ens=0.56 | Drivers: hour_cos=-0.866, hour=14.000, atr_pct=0.004
+2026-11-30 19:20:56,955 [INFO]   CRM  : HOLD score=-0.004 ml=56% tv=N/A(ML+)        rsi=63 vol×0.9
+2026-11-30 19:20:56,956 [INFO]   ORCL : HOLDING
+2026-11-30 19:20:57,194 [INFO]   [AMD] ML BUY  xgb=0.62 lgb=0.62 ens=0.62 | Drivers: hour_cos=-0.866, hour=14.000, atr_pct=0.007
+2026-11-30 19:20:57,196 [INFO]   AMD  : BUY  score=+0.617 ml=62% tv=N/A(ML+)        rsi=54 vol×0.9
+2026-11-30 19:20:57,380 [INFO]   [CVX] ML HOLD  xgb=0.48 lgb=0.51 ens=0.49 | Drivers: hour_cos=-0.866, hour=14.000, atr_pct=0.002
+2026-11-30 19:20:57,382 [INFO]   CVX  : HOLD score=-0.071 ml=49% tv=N/A(ML+)        rsi=58 vol×1.0
+2026-11-30 19:20:57,609 [INFO]   [KO] ML BUY  xgb=0.58 lgb=0.58 ens=0.58 | Drivers: hour_cos=-0.866, hour=14.000, atr_pct=0.002
+2026-11-30 19:20:57,611 [INFO]   KO   : HOLD score=+0.018 ml=58% tv=N/A(ML+)        rsi=54 vol×0.7
+2026-11-30 19:20:57,797 [INFO]   [WMT] ML BUY  xgb=0.60 lgb=0.61 ens=0.60 | Drivers: hour_cos=-0.866, hour=14.000, atr_pct=0.002
+2026-11-30 19:20:57,799 [INFO]   WMT  : HOLD score=+0.043 ml=60% tv=N/A(ML+)        rsi=61 vol×0.4
+2026-11-30 19:20:57,981 [INFO]   [MRK] ML BUY  xgb=0.58 lgb=0.54 ens=0.56 | Drivers: hour_cos=-0.866, hour=14.000, atr_pct=0.004
+2026-11-30 19:20:57,983 [INFO]   MRK  : BUY  score=+0.565 ml=56% tv=N/A(ML+)        rsi=44 vol×1.9
+2026-11-30 19:20:58,302 [INFO]   [PEP] ML BUY  xgb=0.59 lgb=0.60 ens=0.60 | Drivers: hour_cos=-0.866, hour=14.000, atr_pct=0.002
+2026-11-30 19:20:58,304 [INFO]   PEP  : HOLD score=+0.036 ml=60% tv=N/A(ML+)        rsi=64 vol×0.7
+2026-11-30 19:20:58,490 [INFO]   [ADBE] ML BUY  xgb=0.60 lgb=0.60 ens=0.60 | Drivers: hour_cos=-0.866, hour=14.000, atr_pct=0.003
+2026-11-30 19:20:58,492 [INFO]   ADBE : HOLD score=+0.037 ml=60% tv=N/A(ML+)        rsi=56 vol×0.4
+2026-11-30 19:20:58,625 [INFO]   [TMO] ML BUY  xgb=0.57 lgb=0.57 ens=0.57 | Drivers: hour_cos=-0.866, hour=14.000, atr_pct=0.003
+2026-11-30 19:20:58,627 [INFO]   TMO  : BUY  score=+0.569 ml=57% tv=N/A(ML+)        rsi=45 vol×0.5
+2026-11-30 19:20:58,858 [INFO]   [CSCO] ML BUY  xgb=0.59 lgb=0.59 ens=0.59 | Drivers: hour_cos=-0.866, hour=14.000, atr_pct=0.003
+2026-11-30 19:20:58,860 [INFO]   CSCO : BUY  score=+0.588 ml=59% tv=N/A(ML+)        rsi=65 vol×0.6
+2026-11-30 19:20:59,131 [INFO]   [ACN] ML BUY  xgb=0.58 lgb=0.59 ens=0.59 | Drivers: hour_cos=-0.866, hour=14.000, atr_pct=0.004
+2026-11-30 19:20:59,133 [INFO]   ACN  : HOLD score=+0.025 ml=59% tv=N/A(ML+)        rsi=73 vol×1.0
+2026-11-30 19:20:59,359 [INFO]   [LIN] ML BUY  xgb=0.55 lgb=0.53 ens=0.54 | Drivers: hour_cos=-0.866, hour=14.000, atr_pct=0.002
+2026-11-30 19:20:59,361 [INFO]   LIN  : HOLD score=-0.020 ml=54% tv=N/A(ML+)        rsi=53 vol×0.8
+2026-11-30 19:20:59,479 [INFO]   [MCD] ML BUY  xgb=0.59 lgb=0.58 ens=0.58 | Drivers: hour_cos=-0.866, hour=14.000, atr_pct=0.002
+2026-11-30 19:20:59,481 [INFO]   MCD  : HOLD score=+0.025 ml=58% tv=N/A(ML+)        rsi=48 vol×0.8
+2026-11-30 19:20:59,697 [INFO]   [ABT] ML BUY  xgb=0.60 lgb=0.60 ens=0.60 | Drivers: hour_cos=-0.866, hour=14.000, atr_pct=0.002
+2026-11-30 19:20:59,699 [INFO]   ABT  : HOLD score=+0.042 ml=60% tv=N/A(ML+)        rsi=36 vol×0.6
+2026-11-30 19:20:59,904 [INFO]   [WFC] ML BUY  xgb=0.58 lgb=0.56 ens=0.57 | Drivers: hour_cos=-0.866, hour=14.000, atr_pct=0.002
+2026-11-30 19:20:59,906 [INFO]   WFC  : HOLD score=+0.010 ml=57% tv=N/A(ML+)        rsi=78 vol×0.7
+2026-11-30 19:20:59,906 [INFO]   INTC : HOLDING
+2026-11-30 19:21:00,138 [INFO]   [QCOM] ML BUY  xgb=0.58 lgb=0.54 ens=0.56 | Drivers: hour_cos=-0.866, hour=14.000, atr_pct=0.006
+2026-11-30 19:21:00,140 [INFO]   QCOM : BUY  score=+0.562 ml=56% tv=N/A(ML+)        rsi=46 vol×0.3
+2026-11-30 19:21:00,380 [INFO]   [DIS] ML BUY  xgb=0.56 lgb=0.55 ens=0.55 | Drivers: hour_cos=-0.866, hour=14.000, atr_pct=0.003
+2026-11-30 19:21:00,382 [INFO]   DIS  : HOLD score=-0.007 ml=55% tv=N/A(ML+)        rsi=70 vol×0.7
+2026-11-30 19:21:00,597 [INFO]   [TXN] ML BUY  xgb=0.61 lgb=0.60 ens=0.61 | Drivers: hour_cos=-0.866, hour=14.000, atr_pct=0.005
+2026-11-30 19:21:00,599 [INFO]   TXN  : BUY  score=+0.606 ml=61% tv=N/A(ML+)        rsi=66 vol×0.4
+2026-11-30 19:21:00,751 [INFO]   [INTU] ML BUY  xgb=0.61 lgb=0.61 ens=0.61 | Drivers: hour_cos=-0.866, hour=14.000, atr_pct=0.004
+2026-11-30 19:21:00,753 [INFO]   INTU : HOLD score=+0.049 ml=61% tv=N/A(ML+)        rsi=44 vol×0.8
+2026-11-30 19:21:00,951 [INFO]   [IBM] ML BUY  xgb=0.55 lgb=0.50 ens=0.53 | Drivers: hour_cos=-0.866, hour=14.000, atr_pct=0.002
+2026-11-30 19:21:00,953 [INFO]   IBM  : HOLD score=-0.030 ml=53% tv=N/A(ML+)        rsi=50 vol×0.5
+2026-11-30 19:21:01,147 [INFO]   [AMAT] ML BUY  xgb=0.64 lgb=0.65 ens=0.64 | Drivers: hour_cos=-0.866, hour=14.000, atr_pct=0.006
+2026-11-30 19:21:01,149 [INFO]   AMAT : BUY  score=+0.644 ml=64% tv=N/A(ML+)        rsi=52 vol×0.4
+2026-11-30 19:21:01,350 [INFO]   [CAT] ML BUY  xgb=0.60 lgb=0.58 ens=0.60 | Drivers: hour_cos=-0.866, hour=14.000, atr_pct=0.003
+2026-11-30 19:21:01,352 [INFO]   CAT  : BUY  score=+0.596 ml=60% tv=N/A(ML+)        rsi=51 vol×0.8
+2026-11-30 19:21:01,572 [INFO]   [GE] ML BUY  xgb=0.60 lgb=0.59 ens=0.60 | Drivers: hour_cos=-0.866, hour=14.000, atr_pct=0.003
+2026-11-30 19:21:01,574 [INFO]   GE   : BUY  score=+0.597 ml=60% tv=N/A(ML+)        rsi=66 vol×0.4
+2026-11-30 19:21:01,777 [INFO]   [VZ] ML BUY  xgb=0.58 lgb=0.58 ens=0.58 | Drivers: hour_cos=-0.866, hour=14.000, atr_pct=0.002
+2026-11-30 19:21:01,779 [INFO]   VZ   : HOLD score=+0.016 ml=58% tv=N/A(ML+)        rsi=73 vol×0.6
+2026-11-30 19:21:02,030 [INFO]   [PFE] ML BUY  xgb=0.57 lgb=0.57 ens=0.57 | Drivers: hour_cos=-0.866, hour=14.000, atr_pct=0.002
+2026-11-30 19:21:02,032 [INFO]   PFE  : BUY  score=+0.572 ml=57% tv=N/A(ML+)        rsi=56 vol×0.8
+2026-11-30 19:21:02,410 [INFO]   [NOW] ML BUY  xgb=0.60 lgb=0.59 ens=0.60 | Drivers: hour_cos=-0.866, hour=14.000, atr_pct=0.005
+2026-11-30 19:21:02,412 [INFO]   NOW  : HOLD score=+0.036 ml=60% tv=N/A(ML+)        rsi=53 vol×0.6
+2026-11-30 19:21:02,720 [INFO]   [UBER] ML BUY  xgb=0.58 lgb=0.58 ens=0.58 | Drivers: hour_cos=-0.866, hour=14.000, atr_pct=0.003
+2026-11-30 19:21:02,723 [INFO]   UBER : BUY  score=+0.582 ml=58% tv=N/A(ML+)        rsi=64 vol×0.7
+2026-11-30 19:21:02,911 [INFO]   [CMCSA] ML BUY  xgb=0.59 lgb=0.58 ens=0.58 | Drivers: hour_cos=-0.866, hour=14.000, atr_pct=0.003
+2026-11-30 19:21:02,913 [INFO]   CMCSA: HOLD score=+0.024 ml=58% tv=N/A(ML+)        rsi=71 vol×0.7
+2026-11-30 19:21:03,156 [INFO]   [T] ML BUY  xgb=0.57 lgb=0.57 ens=0.57 | Drivers: hour_cos=-0.866, hour=14.000, atr_pct=0.002
+2026-11-30 19:21:03,159 [INFO]   T    : BUY  score=+0.568 ml=57% tv=N/A(ML+)        rsi=65 vol×0.4
+2026-11-30 19:21:03,352 [INFO]   [AMGN] ML BUY  xgb=0.56 lgb=0.53 ens=0.55 | Drivers: hour_cos=-0.866, hour=14.000, atr_pct=0.003
+2026-11-30 19:21:03,355 [INFO]   AMGN : HOLD score=-0.014 ml=55% tv=N/A(ML+)        rsi=53 vol×0.4
+2026-11-30 19:21:03,488 [INFO]   [ISRG] ML BUY  xgb=0.58 lgb=0.56 ens=0.57 | Drivers: hour_cos=-0.866, hour=14.000, atr_pct=0.003
+2026-11-30 19:21:03,491 [INFO]   ISRG : BUY  score=+0.572 ml=57% tv=N/A(ML+)        rsi=47 vol×0.8
+2026-11-30 19:21:03,646 [INFO]   [GS] ML BUY  xgb=0.61 lgb=0.62 ens=0.61 | Drivers: hour_cos=-0.866, hour=14.000, atr_pct=0.002
+2026-11-30 19:21:03,649 [INFO]   GS   : BUY  score=+0.613 ml=61% tv=N/A(ML+)        rsi=51 vol×0.6
+2026-11-30 19:21:03,861 [INFO]   [MS] ML BUY  xgb=0.60 lgb=0.58 ens=0.59 | Drivers: hour_cos=-0.866, hour=14.000, atr_pct=0.002
+2026-11-30 19:21:03,863 [INFO]   MS   : BUY  score=+0.593 ml=59% tv=N/A(ML+)        rsi=44 vol×1.3
+2026-11-30 19:21:04,018 [INFO]   [SPGI] ML BUY  xgb=0.54 lgb=0.54 ens=0.54 | Drivers: hour_cos=-0.866, hour=14.000, atr_pct=0.002
+2026-11-30 19:21:04,020 [INFO]   SPGI : HOLD score=-0.021 ml=54% tv=N/A(ML+)        rsi=54 vol×0.3
+2026-11-30 19:21:04,251 [INFO]   [BKNG] ML BUY  xgb=0.58 lgb=0.56 ens=0.57 | Drivers: hour_cos=-0.866, hour=14.000, atr_pct=0.004
+2026-11-30 19:21:04,254 [INFO]   BKNG : BUY  score=+0.573 ml=57% tv=N/A(ML+)        rsi=70 vol×0.4
+2026-11-30 19:21:04,369 [INFO]   [HON] ML BUY  xgb=0.57 lgb=0.56 ens=0.56 | Drivers: hour_cos=-0.866, hour=14.000, atr_pct=0.003
+2026-11-30 19:21:04,371 [INFO]   HON  : BUY  score=+0.562 ml=56% tv=N/A(ML+)        rsi=59 vol×0.4
+2026-11-30 19:21:04,551 [INFO]   [LOW] ML BUY  xgb=0.55 lgb=0.54 ens=0.55 | Drivers: hour_cos=-0.866, hour=14.000, atr_pct=0.002
+2026-11-30 19:21:04,554 [INFO]   LOW  : HOLD score=-0.014 ml=55% tv=N/A(ML+)        rsi=53 vol×1.1
+2026-11-30 19:21:04,709 [INFO]   [UNP] ML BUY  xgb=0.53 lgb=0.55 ens=0.53 | Drivers: hour_cos=-0.866, hour=14.000, atr_pct=0.002
+2026-11-30 19:21:04,711 [INFO]   UNP  : HOLD score=-0.026 ml=53% tv=N/A(ML+)        rsi=53 vol×0.9
+2026-11-30 19:21:04,874 [INFO]   [RTX] ML BUY  xgb=0.56 lgb=0.55 ens=0.56 | Drivers: hour_cos=-0.866, hour=14.000, atr_pct=0.002
+2026-11-30 19:21:04,880 [INFO]   RTX  : HOLD score=-0.004 ml=56% tv=N/A(ML+)        rsi=62 vol×1.0
+2026-11-30 19:21:05,186 [INFO]   [NEE] ML BUY  xgb=0.50 lgb=0.50 ens=0.50 | Drivers: hour_cos=-0.866, hour=14.000, atr_pct=0.002
+2026-11-30 19:21:05,188 [INFO]   NEE  : HOLD score=-0.057 ml=50% tv=N/A(ML+)        rsi=82 vol×0.5
+2026-11-30 19:21:05,345 [INFO]   [BA] ML BUY  xgb=0.60 lgb=0.56 ens=0.59 | Drivers: hour_cos=-0.866, hour=14.000, atr_pct=0.003
+2026-11-30 19:21:05,347 [INFO]   BA   : HOLD score=+0.026 ml=59% tv=N/A(ML+)        rsi=78 vol×2.5
+2026-11-30 19:21:05,568 [INFO]   [PLTR] ML BUY  xgb=0.56 lgb=0.56 ens=0.56 | Drivers: hour_cos=-0.866, hour=14.000, atr_pct=0.004
+2026-11-30 19:21:05,570 [INFO]   PLTR : BUY  score=+0.561 ml=56% tv=N/A(ML+)        rsi=49 vol×0.5
+2026-11-30 19:21:05,571 [INFO]   MU   : HOLDING
+2026-11-30 19:21:05,927 [INFO]   [LRCX] ML BUY  xgb=0.68 lgb=0.69 ens=0.69 | Drivers: hour_cos=-0.866, hour=14.000, atr_pct=0.007
+2026-11-30 19:21:05,929 [INFO]   LRCX : BUY  score=+0.688 ml=69% tv=N/A(ML+)        rsi=51 vol×0.6
+2026-11-30 19:21:06,176 [INFO]   [PANW] ML HOLD  xgb=0.51 lgb=0.48 ens=0.50 | Drivers: hour_cos=-0.866, hour=14.000, atr_pct=0.006
+2026-11-30 19:21:06,178 [INFO]   PANW : HOLD score=-0.063 ml=50% tv=N/A(ML+)        rsi=66 vol×0.4
+2026-11-30 19:21:06,575 [INFO]   [ADI] ML BUY  xgb=0.67 lgb=0.69 ens=0.68 | Drivers: hour_cos=-0.866, hour=14.000, atr_pct=0.005
+2026-11-30 19:21:06,577 [INFO]   ADI  : BUY  score=+0.679 ml=68% tv=N/A(ML+)        rsi=68 vol×0.6
+2026-11-30 19:21:06,784 [INFO]   [KLAC] ML BUY  xgb=0.62 lgb=0.61 ens=0.62 | Drivers: hour_cos=-0.866, hour=14.000, atr_pct=0.007
+2026-11-30 19:21:06,786 [INFO]   KLAC : BUY  score=+0.619 ml=62% tv=N/A(ML+)        rsi=50 vol×0.7
+2026-11-30 19:21:07,017 [INFO]   [SBUX] ML BUY  xgb=0.56 lgb=0.53 ens=0.55 | Drivers: hour_cos=-0.866, hour=14.000, atr_pct=0.003
+2026-11-30 19:21:07,019 [INFO]   SBUX : HOLD score=-0.013 ml=55% tv=N/A(ML+)        rsi=67 vol×1.2
+2026-11-30 19:21:07,149 [INFO]   [C] ML BUY  xgb=0.58 lgb=0.56 ens=0.57 | Drivers: hour_cos=-0.866, hour=14.000, atr_pct=0.003
+2026-11-30 19:21:07,151 [INFO]   C    : BUY  score=+0.572 ml=57% tv=N/A(ML+)        rsi=62 vol×1.1
+2026-11-30 19:21:07,368 [INFO]   [SCHW] ML BUY  xgb=0.58 lgb=0.57 ens=0.57 | Drivers: hour_cos=-0.866, hour=14.000, atr_pct=0.002
+2026-11-30 19:21:07,371 [INFO]   SCHW : HOLD score=+0.012 ml=57% tv=N/A(ML+)        rsi=80 vol×0.8
+2026-11-30 19:21:07,552 [INFO]   [BLK] ML BUY  xgb=0.57 lgb=0.58 ens=0.57 | Drivers: hour_cos=-0.866, hour=14.000, atr_pct=0.003
+2026-11-30 19:21:07,555 [INFO]   BLK  : BUY  score=+0.573 ml=57% tv=N/A(ML+)        rsi=57 vol×0.7
+2026-11-30 19:21:07,679 [INFO]   [DE] ML BUY  xgb=0.58 lgb=0.55 ens=0.57 | Drivers: hour_cos=-0.866, hour=14.000, atr_pct=0.004
+2026-11-30 19:21:07,681 [INFO]   DE   : BUY  score=+0.568 ml=57% tv=N/A(ML+)        rsi=66 vol×1.0
+2026-11-30 19:21:07,871 [INFO]   [AXP] ML BUY  xgb=0.57 lgb=0.55 ens=0.56 | Drivers: hour_cos=-0.866, hour=14.000, atr_pct=0.002
+2026-11-30 19:21:07,873 [INFO]   AXP  : HOLD score=-0.001 ml=56% tv=N/A(ML+)        rsi=69 vol×1.3
+2026-11-30 19:21:08,127 [INFO]   [MDT] ML BUY  xgb=0.63 lgb=0.63 ens=0.63 | Drivers: hour_cos=-0.866, hour=14.000, atr_pct=0.003
+2026-11-30 19:21:08,129 [INFO]   MDT  : HOLD score=+0.066 ml=63% tv=N/A(ML+)        rsi=37 vol×2.5
+2026-11-30 19:21:08,269 [INFO]   [GILD] ML BUY  xgb=0.59 lgb=0.57 ens=0.58 | Drivers: hour_cos=-0.866, hour=14.000, atr_pct=0.003
+2026-11-30 19:21:08,271 [INFO]   GILD : HOLD score=+0.020 ml=58% tv=N/A(ML+)        rsi=48 vol×0.5
+2026-11-30 19:21:08,506 [INFO]   [CRWD] ML BUY  xgb=0.64 lgb=0.59 ens=0.62 | Drivers: hour_cos=-0.866, hour=14.000, atr_pct=0.007
+2026-11-30 19:21:08,508 [INFO]   CRWD : BUY  score=+0.621 ml=62% tv=N/A(ML+)        rsi=59 vol×0.3
+2026-11-30 19:21:08,714 [INFO]   [ANET] ML BUY  xgb=0.64 lgb=0.64 ens=0.64 | Drivers: hour_cos=-0.866, hour=14.000, atr_pct=0.004
+2026-11-30 19:21:08,716 [INFO]   ANET : BUY  score=+0.642 ml=64% tv=N/A(ML+)        rsi=58 vol×0.5
+2026-11-30 19:21:08,909 [INFO]   [MRVL] ML BUY  xgb=0.63 lgb=0.59 ens=0.62 | Drivers: hour_cos=-0.866, hour=14.000, atr_pct=0.008
+2026-11-30 19:21:08,912 [INFO]   MRVL : BUY  score=+0.615 ml=62% tv=N/A(ML+)        rsi=63 vol×0.5
+2026-11-30 19:21:08,973 [INFO]   DELL : DIP WATCH — watching for reversal (0/1 signals: none yet)
+2026-11-30 19:21:09,217 [INFO]   [SMCI] ML BUY  xgb=0.59 lgb=0.51 ens=0.56 | Drivers: hour_cos=-0.866, hour=14.000, atr_pct=0.008
+2026-11-30 19:21:09,219 [INFO]   SMCI : HOLD score=-0.003 ml=56% tv=N/A(ML+)        rsi=53 vol×0.6
+2026-11-30 19:21:09,344 [INFO]   [COIN] ML BUY  xgb=0.59 lgb=0.51 ens=0.55 | Drivers: hour_cos=-0.866, hour=14.000, atr_pct=0.008
+2026-11-30 19:21:09,346 [INFO]   COIN : HOLD score=-0.006 ml=55% tv=N/A(ML+)        rsi=62 vol×0.4
+2026-11-30 19:21:09,556 [INFO]   [PYPL] ML BUY  xgb=0.56 lgb=0.54 ens=0.55 | Drivers: hour_cos=-0.866, hour=14.000, atr_pct=0.003
+2026-11-30 19:21:09,558 [INFO]   PYPL : HOLD score=-0.010 ml=55% tv=N/A(ML+)        rsi=71 vol×0.6
+2026-11-30 19:21:09,795 [INFO]   [F] ML BUY  xgb=0.54 lgb=0.54 ens=0.54 | Drivers: hour_cos=-0.866, hour=14.000, atr_pct=0.003
+2026-11-30 19:21:09,797 [INFO]   F    : HOLD score=-0.019 ml=54% tv=N/A(ML+)        rsi=63 vol×0.5
+2026-11-30 19:21:09,937 [INFO]   [GM] ML BUY  xgb=0.56 lgb=0.56 ens=0.56 | Drivers: hour_cos=-0.866, hour=14.000, atr_pct=0.003
+2026-11-30 19:21:09,939 [INFO]   GM   : BUY  score=+0.561 ml=56% tv=N/A(ML+)        rsi=56 vol×0.4
+2026-11-30 19:21:10,405 [INFO]   [NKE] ML BUY  xgb=0.59 lgb=0.56 ens=0.57 | Drivers: hour_cos=-0.866, hour=14.000, atr_pct=0.003
+2026-11-30 19:21:10,407 [INFO]   NKE  : BUY  score=+0.574 ml=57% tv=N/A(ML+)        rsi=63 vol×0.7
+2026-11-30 19:21:10,689 [INFO]   [CVS] ML BUY  xgb=0.58 lgb=0.58 ens=0.58 | Drivers: hour_cos=-0.866, hour=14.000, atr_pct=0.002
+2026-11-30 19:21:10,691 [INFO]   CVS  : BUY  score=+0.580 ml=58% tv=N/A(ML+)        rsi=37 vol×0.9
+2026-11-30 19:21:11,063 [INFO]   [MO] ML BUY  xgb=0.57 lgb=0.57 ens=0.57 | Drivers: hour_cos=-0.866, hour=14.000, atr_pct=0.002
+2026-11-30 19:21:11,065 [INFO]   MO   : BUY  score=+0.573 ml=57% tv=N/A(ML+)        rsi=48 vol×0.3
+2026-11-30 19:21:11,193 [INFO]   [PM] ML BUY  xgb=0.61 lgb=0.61 ens=0.61 | Drivers: hour_cos=-0.866, hour=14.000, atr_pct=0.002
+2026-11-30 19:21:11,196 [INFO]   PM   : HOLD score=+0.049 ml=61% tv=N/A(ML+)        rsi=17 vol×0.6
+2026-11-30 19:21:11,334 [INFO]   [COP] ML BUY  xgb=0.59 lgb=0.58 ens=0.58 | Drivers: hour_cos=-0.866, hour=14.000, atr_pct=0.002
+2026-11-30 19:21:11,336 [INFO]   COP  : BUY  score=+0.584 ml=58% tv=N/A(ML+)        rsi=40 vol×1.4
+2026-11-30 19:21:11,524 [INFO]   [SLB] ML BUY  xgb=0.54 lgb=0.52 ens=0.53 | Drivers: hour_cos=-0.866, hour=14.000, atr_pct=0.003
+2026-11-30 19:21:11,527 [INFO]   SLB  : HOLD score=-0.027 ml=53% tv=N/A(ML+)        rsi=53 vol×0.7
+2026-11-30 19:21:11,756 [INFO]   [OXY] ML BUY  xgb=0.59 lgb=0.62 ens=0.60 | Drivers: hour_cos=-0.866, hour=14.000, atr_pct=0.002
+2026-11-30 19:21:11,758 [INFO]   OXY  : BUY  score=+0.603 ml=60% tv=N/A(ML+)        rsi=60 vol×0.7
+2026-11-30 19:21:11,969 [INFO]   [FCX] ML BUY  xgb=0.60 lgb=0.61 ens=0.61 | Drivers: hour_cos=-0.866, hour=14.000, atr_pct=0.004
+2026-11-30 19:21:11,971 [INFO]   FCX  : BUY  score=+0.606 ml=61% tv=N/A(ML+)        rsi=67 vol×0.7
+2026-11-30 19:21:12,185 [INFO]   [DAL] ML BUY  xgb=0.58 lgb=0.56 ens=0.58 | Drivers: hour_cos=-0.866, hour=14.000, atr_pct=0.003
+2026-11-30 19:21:12,188 [INFO]   DAL  : BUY  score=+0.576 ml=58% tv=N/A(ML+)        rsi=54 vol×0.8
+2026-11-30 19:21:12,407 [INFO]   [CCL] ML BUY  xgb=0.58 lgb=0.54 ens=0.56 | Drivers: hour_cos=-0.866, hour=14.000, atr_pct=0.004
+2026-11-30 19:21:12,410 [INFO]   CCL  : BUY  score=+0.565 ml=56% tv=N/A(ML+)        rsi=59 vol×0.5
+2026-11-30 19:21:12,469 [WARNING]   WBD: not enough bars (0)
+2026-11-30 19:21:12,469 [INFO]   WBD  : HOLD score=-0.560 ml=0% tv=N/A(ML+)        rsi=50 vol×1.0
+2026-11-30 19:21:13,116 [INFO]   🧪 FILTER (shadow): LRCX KEEP (win chance 47% vs cut 0%)
+2026-11-30 19:21:13,116 [INFO]   🎯 Best: LRCX (score=0.688) — placing order
+2026-11-30 19:21:13,462 [INFO] VIX fear gauge: 22.1
+2026-11-30 19:21:13,463 [INFO]   LRCX: 🐻 BEAR MARKET — half-size position (6% cap)
+2026-11-30 19:21:13,525 [INFO] 🟢 BUY     30×LRCX @ $  198.99 | Score:+0.688 | ML:69%(vs56%) | TV:N/A(ML+) | RSI:51
+2026-11-30 19:21:13,533 [INFO] Run complete — state saved

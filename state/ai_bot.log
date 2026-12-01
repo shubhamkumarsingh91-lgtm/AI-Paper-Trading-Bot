@@ -36542,3 +36542,23 @@ symbols
 2026-12-01 19:50:59,808 [INFO] VIX fear gauge: 19.4
 2026-12-01 19:50:59,809 [INFO]   FCX: 🐻 BEAR MARKET skip (ML 66.8% < 68.0% required)
 2026-12-01 19:50:59,810 [INFO] Run complete — state saved
+2026-12-01 20:01:03,959 [INFO] Run mode: SCAN
+2026-12-01 20:01:03,959 [INFO] 📚 Loaded 12 trades from history
+2026-12-01 20:01:03,959 [INFO] Runtime state restored — watchlist ['AMD', 'GS', 'FCX', 'TSLA', 'DAL']
+2026-12-01 20:01:04,053 [INFO] 📦 Model loaded (XGB + LGB) — accuracy=50.2%  precision=30.4%  walk-forward=31.1%  threshold=0.66  trained=2026-12-01
+2026-12-01 20:01:04,056 [INFO] 🧪 Meta filter loaded (shadow): keep top 100%, cut 0.00, trained 2026-12-01
+2026-12-01 20:01:04,392 [INFO] 
+── Scan #1 | $98,795.01 equity | 0/5 positions | Model: 50.2% ──
+2026-12-01 20:01:05,226 [INFO]   [AMD] ML BUY  xgb=0.62 lgb=0.60 ens=0.61 | Drivers: atr_pct=0.006, hour_cos=-0.866, hour=14.000
+2026-12-01 20:01:05,349 [INFO]   AMD  : HOLD score=-0.050 ml=61% tv=BUY             rsi=62 vol×0.4
+2026-12-01 20:01:05,557 [INFO]   [GS] ML BUY  xgb=0.63 lgb=0.69 ens=0.66 | Drivers: atr_pct=0.002, hour_cos=-0.866, hour=14.000
+2026-12-01 20:01:05,667 [INFO]   GS   : HOLD score=-0.003 ml=66% tv=BUY             rsi=59 vol×0.3
+2026-12-01 20:01:06,399 [INFO]   [FCX] ML BUY  xgb=0.65 lgb=0.67 ens=0.66 | Drivers: atr_pct=0.003, hour_cos=-0.866, hour=14.000
+2026-12-01 20:01:06,473 [INFO]   FCX  : HOLD score=-0.000 ml=66% tv=BUY             rsi=58 vol×0.5
+2026-12-01 20:01:06,665 [INFO]   [TSLA] ML BUY  xgb=0.64 lgb=0.64 ens=0.64 | Drivers: atr_pct=0.003, hour_cos=-0.866, hour=14.000
+2026-12-01 20:01:06,725 [INFO]   TSLA : HOLD score=-0.022 ml=64% tv=BUY             rsi=40 vol×0.6
+2026-12-01 20:01:06,941 [INFO]   [DAL] ML BUY  xgb=0.67 lgb=0.69 ens=0.68 | Drivers: atr_pct=0.004, hour_cos=-0.866, hour=14.000
+2026-12-01 20:01:07,005 [INFO]   DAL  : ⛔ BUY BLOCKED — AI 68% cleared its 66% cutoff, but: price is below its 50-bar trend average
+2026-12-01 20:01:07,005 [INFO]   DAL  : HOLD score=+0.015 ml=68% tv=SELL            rsi=15 vol×1.2
+2026-12-01 20:01:07,005 [INFO]   No actionable signal this scan
+2026-12-01 20:01:07,005 [INFO] Run complete — state saved

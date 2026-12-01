@@ -1,22 +1,7 @@
 {
 "bot": "b1",
-"generated": "2026-12-01T20:11:02Z",
+"generated": "2026-12-01T20:20:54Z",
 "events": [
-{
-"t": "2026-11-27T17:20:51Z",
-"bot": "b1",
-"place": "floor",
-"kind": "scan",
-"text": "Scanned 5 stocks (holding 0 of 5 positions, balance $98,795). None cleared its 68% confidence bar (closest: AMD 56%).",
-"count": 5
-},
-{
-"t": "2026-11-27T17:20:51Z",
-"bot": "b1",
-"place": "floor",
-"kind": "hold",
-"text": "No buy this time: nothing reached its 68% confidence bar."
-},
 {
 "t": "2026-11-27T17:30:59Z",
 "bot": "b1",
@@ -1202,6 +1187,22 @@
 "place": "floor",
 "kind": "hold",
 "text": "No buy this time. The AI liked GS (66%) but a safety check said no; FCX (66%) but a safety check said no."
+},
+{
+"t": "2026-12-01T20:20:51Z",
+"bot": "b1",
+"place": "floor",
+"kind": "scan",
+"text": "Scanned 5 stocks (holding 0 of 5 positions, balance $98,795). 2 passed all its checks: GS 66%, FCX 66%.",
+"count": 5
+},
+{
+"t": "2026-12-01T20:20:53Z",
+"bot": "b1",
+"place": "floor",
+"kind": "skip",
+"text": "Picked GS (66.1% confident) but skipped it: in a falling market it needs 68.0% before buying.",
+"symbol": "GS"
 }
 ]
 }

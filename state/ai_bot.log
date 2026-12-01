@@ -36582,3 +36582,26 @@ symbols
 2026-12-01 20:11:01,637 [INFO]   DAL  : HOLD score=+0.015 ml=68% tv=STRONG_SELL     rsi=15 vol×1.2
 2026-12-01 20:11:01,637 [INFO]   No actionable signal this scan
 2026-12-01 20:11:01,637 [INFO] Run complete — state saved
+2026-12-01 20:20:51,326 [INFO] Run mode: SCAN
+2026-12-01 20:20:51,326 [INFO] 📚 Loaded 12 trades from history
+2026-12-01 20:20:51,327 [INFO] Runtime state restored — watchlist ['AMD', 'GS', 'FCX', 'TSLA', 'DAL']
+2026-12-01 20:20:51,334 [INFO] 📦 Model loaded (XGB + LGB) — accuracy=50.2%  precision=30.4%  walk-forward=31.1%  threshold=0.66  trained=2026-12-01
+2026-12-01 20:20:51,337 [INFO] 🧪 Meta filter loaded (shadow): keep top 100%, cut 0.00, trained 2026-12-01
+2026-12-01 20:20:51,518 [INFO] 
+── Scan #1 | $98,795.01 equity | 0/5 positions | Model: 50.2% ──
+2026-12-01 20:20:52,050 [INFO]   [AMD] ML BUY  xgb=0.60 lgb=0.60 ens=0.60 | Drivers: atr_pct=0.006, hour_cos=-0.707, hour=15.000
+2026-12-01 20:20:52,163 [INFO]   AMD  : HOLD score=-0.060 ml=60% tv=BUY             rsi=63 vol×0.6
+2026-12-01 20:20:52,283 [INFO]   [GS] ML BUY  xgb=0.64 lgb=0.69 ens=0.66 | Drivers: atr_pct=0.002, hour_cos=-0.707, hour=15.000
+2026-12-01 20:20:52,371 [INFO]   GS   : BUY  score=+0.661 ml=66% tv=BUY             rsi=55 vol×1.3
+2026-12-01 20:20:52,533 [INFO]   [FCX] ML BUY  xgb=0.65 lgb=0.68 ens=0.66 | Drivers: atr_pct=0.003, hour_cos=-0.707, hour=15.000
+2026-12-01 20:20:52,641 [INFO]   FCX  : BUY  score=+0.661 ml=66% tv=BUY             rsi=54 vol×1.1
+2026-12-01 20:20:52,803 [INFO]   [TSLA] ML BUY  xgb=0.64 lgb=0.66 ens=0.65 | Drivers: atr_pct=0.003, hour_cos=-0.707, hour=15.000
+2026-12-01 20:20:52,991 [INFO]   TSLA : HOLD score=-0.012 ml=65% tv=BUY             rsi=46 vol×0.5
+2026-12-01 20:20:53,096 [INFO]   [DAL] ML BUY  xgb=0.66 lgb=0.67 ens=0.67 | Drivers: atr_pct=0.004, hour_cos=-0.707, hour=15.000
+2026-12-01 20:20:53,199 [INFO]   DAL  : ⛔ BUY BLOCKED — AI 67% cleared its 66% cutoff, but: price is below its 50-bar trend average
+2026-12-01 20:20:53,199 [INFO]   DAL  : HOLD score=+0.006 ml=67% tv=SELL            rsi=31 vol×1.1
+2026-12-01 20:20:53,443 [INFO]   🧪 FILTER (shadow): GS KEEP (win chance 50% vs cut 0%)
+2026-12-01 20:20:53,443 [INFO]   🎯 Best: GS (score=0.661) — placing order
+2026-12-01 20:20:53,718 [INFO] VIX fear gauge: 19.3
+2026-12-01 20:20:53,719 [INFO]   GS: 🐻 BEAR MARKET skip (ML 66.1% < 68.0% required)
+2026-12-01 20:20:53,720 [INFO] Run complete — state saved

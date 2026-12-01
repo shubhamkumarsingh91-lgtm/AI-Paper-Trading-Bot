@@ -36605,3 +36605,22 @@ symbols
 2026-12-01 20:20:53,718 [INFO] VIX fear gauge: 19.3
 2026-12-01 20:20:53,719 [INFO]   GS: 🐻 BEAR MARKET skip (ML 66.1% < 68.0% required)
 2026-12-01 20:20:53,720 [INFO] Run complete — state saved
+2026-12-01 20:30:58,600 [INFO] Run mode: SCAN
+2026-12-01 20:30:58,601 [INFO] 📚 Loaded 12 trades from history
+2026-12-01 20:30:58,601 [INFO] Runtime state restored — watchlist ['AMD', 'GS', 'FCX', 'TSLA', 'DAL']
+2026-12-01 20:30:58,609 [INFO] 📦 Model loaded (XGB + LGB) — accuracy=50.2%  precision=30.4%  walk-forward=31.1%  threshold=0.66  trained=2026-12-01
+2026-12-01 20:30:58,611 [INFO] 🧪 Meta filter loaded (shadow): keep top 100%, cut 0.00, trained 2026-12-01
+2026-12-01 20:30:58,658 [INFO] 
+── Scan #1 | $98,795.01 equity | 0/5 positions | Model: 50.2% ──
+2026-12-01 20:30:58,986 [INFO]   [AMD] ML BUY  xgb=0.60 lgb=0.57 ens=0.59 | Drivers: atr_pct=0.006, hour_cos=-0.707, hour=15.000
+2026-12-01 20:30:59,027 [INFO]   AMD  : HOLD score=-0.069 ml=59% tv=BUY             rsi=63 vol×0.5
+2026-12-01 20:30:59,136 [INFO]   [GS] ML BUY  xgb=0.65 lgb=0.65 ens=0.65 | Drivers: atr_pct=0.002, hour_cos=-0.707, hour=15.000
+2026-12-01 20:30:59,234 [INFO]   GS   : HOLD score=-0.008 ml=65% tv=BUY             rsi=47 vol×0.8
+2026-12-01 20:30:59,399 [INFO]   [FCX] ML BUY  xgb=0.65 lgb=0.66 ens=0.66 | Drivers: atr_pct=0.003, hour_cos=-0.707, hour=15.000
+2026-12-01 20:30:59,468 [INFO]   FCX  : HOLD score=-0.004 ml=66% tv=BUY             rsi=44 vol×1.8
+2026-12-01 20:30:59,595 [INFO]   [TSLA] ML BUY  xgb=0.63 lgb=0.64 ens=0.63 | Drivers: atr_pct=0.003, hour_cos=-0.707, hour=15.000
+2026-12-01 20:30:59,698 [INFO]   TSLA : HOLD score=-0.031 ml=63% tv=BUY             rsi=33 vol×0.7
+2026-12-01 20:30:59,814 [INFO]   [DAL] ML BUY  xgb=0.65 lgb=0.66 ens=0.65 | Drivers: atr_pct=0.004, hour_cos=-0.707, hour=15.000
+2026-12-01 20:30:59,867 [INFO]   DAL  : HOLD score=-0.008 ml=65% tv=SELL            rsi=42 vol×1.2
+2026-12-01 20:30:59,867 [INFO]   No actionable signal this scan
+2026-12-01 20:30:59,868 [INFO] Run complete — state saved

@@ -1,31 +1,7 @@
 {
 "bot": "b3",
-"generated": "2026-12-01T20:50:55Z",
+"generated": "2026-12-01T20:51:45Z",
 "events": [
-{
-"t": "2026-11-30T14:51:09Z",
-"bot": "b3",
-"place": "broker",
-"kind": "buy",
-"text": "Bought 14 TSLA at $409.25 (about $5,730). The AI was 68% confident.",
-"symbol": "TSLA"
-},
-{
-"t": "2026-11-30T15:00:52Z",
-"bot": "b3",
-"place": "floor",
-"kind": "scan",
-"text": "Scanned 99 stocks (holding 1 of 5 positions, balance $99,937). 23 passed all its checks: FCX 68%, PLTR 67%, DELL 67%….",
-"count": 99
-},
-{
-"t": "2026-11-30T15:01:14Z",
-"bot": "b3",
-"place": "floor",
-"kind": "skip",
-"text": "Picked FCX (just under 67.6% confident) but skipped it: in a falling market it needs 68.0% before buying.",
-"symbol": "FCX"
-},
 {
 "t": "2026-11-30T15:10:44Z",
 "bot": "b3",
@@ -1233,6 +1209,29 @@
 "place": "floor",
 "kind": "wait",
 "text": "Too close to the 3:50 close-out, so no new buys; it only checked what it holds."
+},
+{
+"t": "2026-12-01T20:51:44Z",
+"bot": "b3",
+"place": "broker",
+"kind": "eod",
+"text": "Closing time: sold its 1 open position so it holds no stock overnight."
+},
+{
+"t": "2026-12-01T20:51:44Z",
+"bot": "b3",
+"place": "broker",
+"kind": "sell",
+"symbol": "SMCI",
+"pnl": 153.11,
+"text": "Sold SMCI (end-of-day close): made $153.11, +2.5%."
+},
+{
+"t": "2026-12-01T20:55:00Z",
+"bot": "b3",
+"place": "vault",
+"kind": "balance",
+"text": "Day’s closing balance: $100,299 (+0.30% since its first recorded day; the market (SPY) -3.57%)."
 }
 ]
 }

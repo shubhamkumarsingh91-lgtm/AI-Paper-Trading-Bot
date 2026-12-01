@@ -36519,3 +36519,26 @@ symbols
 2026-12-01 19:41:00,492 [INFO] VIX fear gauge: 19.4
 2026-12-01 19:41:00,493 [INFO]   GS: 🐻 BEAR MARKET skip (ML 66.3% < 68.0% required)
 2026-12-01 19:41:00,493 [INFO] Run complete — state saved
+2026-12-01 19:50:56,737 [INFO] Run mode: SCAN
+2026-12-01 19:50:56,737 [INFO] 📚 Loaded 12 trades from history
+2026-12-01 19:50:56,738 [INFO] Runtime state restored — watchlist ['AMD', 'GS', 'FCX', 'TSLA', 'DAL']
+2026-12-01 19:50:56,746 [INFO] 📦 Model loaded (XGB + LGB) — accuracy=50.2%  precision=30.4%  walk-forward=31.1%  threshold=0.66  trained=2026-12-01
+2026-12-01 19:50:56,749 [INFO] 🧪 Meta filter loaded (shadow): keep top 100%, cut 0.00, trained 2026-12-01
+2026-12-01 19:50:57,057 [INFO] 
+── Scan #1 | $98,795.01 equity | 0/5 positions | Model: 50.2% ──
+2026-12-01 19:50:57,864 [INFO]   [AMD] ML BUY  xgb=0.64 lgb=0.59 ens=0.62 | Drivers: atr_pct=0.006, hour_cos=-0.866, hour=14.000
+2026-12-01 19:50:57,991 [INFO]   AMD  : HOLD score=-0.040 ml=62% tv=STRONG_BUY      rsi=61 vol×0.7
+2026-12-01 19:50:58,129 [INFO]   [GS] ML BUY  xgb=0.65 lgb=0.67 ens=0.66 | Drivers: atr_pct=0.002, hour_cos=-0.866, hour=14.000
+2026-12-01 19:50:58,247 [INFO]   GS   : HOLD score=-0.001 ml=66% tv=BUY             rsi=61 vol×0.2
+2026-12-01 19:50:58,459 [INFO]   [FCX] ML BUY  xgb=0.66 lgb=0.68 ens=0.67 | Drivers: atr_pct=0.003, hour_cos=-0.866, hour=14.000
+2026-12-01 19:50:58,578 [INFO]   FCX  : BUY  score=+0.668 ml=67% tv=BUY             rsi=63 vol×0.4
+2026-12-01 19:50:58,779 [INFO]   [TSLA] ML BUY  xgb=0.65 lgb=0.64 ens=0.64 | Drivers: atr_pct=0.004, hour_cos=-0.866, hour=14.000
+2026-12-01 19:50:58,902 [INFO]   TSLA : HOLD score=-0.016 ml=64% tv=BUY             rsi=48 vol×0.4
+2026-12-01 19:50:59,048 [INFO]   [DAL] ML BUY  xgb=0.66 lgb=0.68 ens=0.67 | Drivers: atr_pct=0.004, hour_cos=-0.866, hour=14.000
+2026-12-01 19:50:59,192 [INFO]   DAL  : ⛔ BUY BLOCKED — AI 67% cleared its 66% cutoff, but: price is below its 50-bar trend average
+2026-12-01 19:50:59,192 [INFO]   DAL  : HOLD score=+0.008 ml=67% tv=SELL            rsi=32 vol×1.0
+2026-12-01 19:50:59,622 [INFO]   🧪 FILTER (shadow): FCX KEEP (win chance 50% vs cut 0%)
+2026-12-01 19:50:59,622 [INFO]   🎯 Best: FCX (score=0.668) — placing order
+2026-12-01 19:50:59,808 [INFO] VIX fear gauge: 19.4
+2026-12-01 19:50:59,809 [INFO]   FCX: 🐻 BEAR MARKET skip (ML 66.8% < 68.0% required)
+2026-12-01 19:50:59,810 [INFO] Run complete — state saved

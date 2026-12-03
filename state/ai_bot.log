@@ -38174,3 +38174,27 @@ symbols
 2026-12-03 19:10:59,149 [INFO]   DAL  : HOLD score=-0.319 ml=34% tv=NEUTRAL         rsi=50 vol×0.5
 2026-12-03 19:10:59,149 [INFO]   No actionable signal this scan
 2026-12-03 19:10:59,149 [INFO] Run complete — state saved
+2026-12-03 19:20:53,608 [INFO] Run mode: SCAN
+2026-12-03 19:20:53,608 [INFO] 📚 Loaded 12 trades from history
+2026-12-03 19:20:53,609 [INFO] Runtime state restored — watchlist ['AMD', 'GS', 'FCX', 'TSLA', 'DAL']
+2026-12-03 19:20:53,616 [INFO] 📦 Model loaded (XGB + LGB) — accuracy=50.1%  precision=30.4%  walk-forward=31.2%  threshold=0.66  trained=2026-12-03
+2026-12-03 19:20:53,622 [INFO] 🧪 Meta filter loaded (shadow): keep top 30%, cut 0.50, trained 2026-12-03
+2026-12-03 19:20:53,673 [INFO] 
+── Scan #1 | $98,795.01 equity | 0/5 positions | Model: 50.1% ──
+2026-12-03 19:20:53,926 [INFO]   [AMD] ML BUY  xgb=0.72 lgb=0.73 ens=0.72 | Drivers: atr_pct=0.008, hour_cos=-0.866, hour=14.000
+2026-12-03 19:20:54,084 [INFO]   AMD  : BUY  score=+0.723 ml=72% tv=BUY             rsi=55 vol×0.3
+2026-12-03 19:20:54,174 [INFO]   [GS] ML BUY  xgb=0.64 lgb=0.66 ens=0.65 | Drivers: atr_pct=0.003, hour_cos=-0.866, hour=14.000
+2026-12-03 19:20:54,329 [INFO]   GS   : HOLD score=-0.011 ml=65% tv=NEUTRAL         rsi=62 vol×0.2
+2026-12-03 19:20:54,460 [INFO]   [FCX] ML BUY  xgb=0.65 lgb=0.63 ens=0.64 | Drivers: atr_pct=0.004, hour_cos=-0.866, hour=14.000
+2026-12-03 19:20:54,562 [INFO]   FCX  : HOLD score=-0.017 ml=64% tv=BUY             rsi=48 vol×0.6
+2026-12-03 19:20:54,692 [INFO]   [TSLA] ML BUY  xgb=0.60 lgb=0.61 ens=0.60 | Drivers: atr_pct=0.004, hour_cos=-0.866, hour=14.000
+2026-12-03 19:20:54,794 [INFO]   TSLA : HOLD score=-0.059 ml=60% tv=BUY             rsi=59 vol×0.7
+2026-12-03 19:20:54,891 [INFO]   [DAL] ML BUY  xgb=0.62 lgb=0.60 ens=0.61 | Drivers: atr_pct=0.003, hour_cos=-0.866, hour=14.000
+2026-12-03 19:20:54,992 [INFO]   DAL  : HOLD score=-0.047 ml=61% tv=NEUTRAL         rsi=57 vol×0.2
+2026-12-03 19:20:55,192 [INFO]   🧪 FILTER (shadow): AMD KEEP (win chance 50% vs cut 50%)
+2026-12-03 19:20:55,192 [INFO]   🎯 Best: AMD (score=0.723) — placing order
+2026-12-03 19:20:55,223 [INFO] VIX fear gauge: 18.8
+2026-12-03 19:20:55,224 [INFO]   AMD: 🐻 BEAR MARKET — half-size position (6% cap)
+2026-12-03 19:20:55,232 [INFO] 🟢 BUY     12×AMD @ $  481.62 | Score:+0.723 | ML:72%(vs66%) | TV:BUY | ADX:TREND | RSI:55
+2026-12-03 19:20:57,271 [INFO]   AMD  : 🛡️ Alpaca stop order at $474.53 (-2.0%, STOP_LOSS)
+2026-12-03 19:20:57,272 [INFO] Run complete — state saved

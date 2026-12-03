@@ -1,6 +1,6 @@
 {
 "bot": "b3",
-"generated": "2026-12-03T18:11:22Z",
+"generated": "2026-12-03T18:21:12Z",
 "events": [
 {
 "t": "2026-10-27T19:55:00Z",
@@ -176,22 +176,6 @@
 "place": "vault",
 "kind": "balance",
 "text": "Day’s closing balance: $100,277 (+0.28% since its first recorded day; the market (SPY) -4.10%)."
-},
-{
-"t": "2026-12-01T20:30:53Z",
-"bot": "b3",
-"place": "floor",
-"kind": "scan",
-"text": "Scanned 98 stocks (holding 1 of 5 positions, balance $100,305). 1 passed all its checks: COP 66%.",
-"count": 98
-},
-{
-"t": "2026-12-01T20:31:11Z",
-"bot": "b3",
-"place": "floor",
-"kind": "skip",
-"text": "Picked COP (66.0% confident) but skipped it: in a falling market it needs 68.0% before buying.",
-"symbol": "COP"
 },
 {
 "t": "2026-12-01T20:40:51Z",
@@ -1186,6 +1170,21 @@
 },
 {
 "t": "2026-12-03T18:10:59Z",
+"bot": "b3",
+"place": "floor",
+"kind": "hold",
+"text": "No buy this time: nothing reached its 66% confidence bar."
+},
+{
+"t": "2026-12-03T18:20:52Z",
+"bot": "b3",
+"place": "floor",
+"kind": "scan",
+"text": "Scanned 100 stocks (holding 0 of 5 positions, balance $100,299). None cleared its 66% confidence bar (closest: DELL 58%).",
+"count": 100
+},
+{
+"t": "2026-12-03T18:20:52Z",
 "bot": "b3",
 "place": "floor",
 "kind": "hold",

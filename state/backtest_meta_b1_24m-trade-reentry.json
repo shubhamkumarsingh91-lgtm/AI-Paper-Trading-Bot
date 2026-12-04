@@ -1,0 +1,1984 @@
+{
+  "bot": "b1",
+  "fake_data": false,
+  "generated": "2026-12-03T19:39:19-05:00",
+  "settings": {
+    "label": "trade",
+    "cutoff": "precision",
+    "per_day": null,
+    "reentry_rules": true,
+    "max_hold_bars": null,
+    "buy_window": null,
+    "train_days": 900,
+    "meta_days": 120,
+    "fold_days": 41,
+    "folds": 18,
+    "cost_per_side": 0.0003,
+    "traded_symbols": 3,
+    "training_symbols": 14
+  },
+  "test_period": [
+    "2024-11-26",
+    "2026-12-04"
+  ],
+  "spy_buy_hold_return": 0.2630194095133953,
+  "spy_max_drawdown": -0.18835468308101821,
+  "precision_change_newer_vs_older_half": 0.061007192620191,
+  "calls_without_filter": {
+    "n": 1828,
+    "hit_rate": 0.46061269146608314,
+    "avg_ret": -0.0010967446912533824,
+    "profit_factor": 0.7406517148164838
+  },
+  "calls_with_filter": {
+    "n": 1237,
+    "hit_rate": 0.47049312853678255,
+    "avg_ret": -0.001030310177930056,
+    "profit_factor": 0.7679205907075453
+  },
+  "account_without_filter": {
+    "trades": 269,
+    "wins": 130,
+    "losses": 139,
+    "hit_rate": 0.483271375464684,
+    "avg_win": 107.14428726155882,
+    "avg_loss": -124.14703977156132,
+    "break_even_hit": 0.5367561393851309,
+    "profit_per_trade": -12.3705620232133,
+    "profit_factor": 0.8071629218973947,
+    "total_pnl": -3327.6811842443776,
+    "total_return": -0.03327681184244378,
+    "max_drawdown": -0.04476042087997678,
+    "exits": {
+      "EOD": 238,
+      "PROFIT_LOCK": 2,
+      "STOP_LOSS": 29
+    }
+  },
+  "account_with_filter": {
+    "trades": 229,
+    "wins": 111,
+    "losses": 118,
+    "hit_rate": 0.4847161572052402,
+    "avg_win": 108.42575142462755,
+    "avg_loss": -119.90440129379144,
+    "break_even_hit": 0.5251360797785642,
+    "profit_per_trade": -9.229087094033764,
+    "profit_factor": 0.8506252833310111,
+    "total_pnl": -2113.460944533732,
+    "total_return": -0.021134609445337318,
+    "max_drawdown": -0.028300601098389166,
+    "exits": {
+      "EOD": 204,
+      "PROFIT_LOCK": 2,
+      "STOP_LOSS": 23
+    }
+  },
+  "folds_where_filter_helped": "2 of 18",
+  "test_keep_grid_for_reference_only": [
+    {
+      "keep": 0.3,
+      "n": 548,
+      "hit_rate": 0.5036496350364964,
+      "avg_ret": -0.00010935986649272902
+    },
+    {
+      "keep": 0.5,
+      "n": 914,
+      "hit_rate": 0.47702407002188185,
+      "avg_ret": -0.0004975684591302017
+    },
+    {
+      "keep": 0.7,
+      "n": 1280,
+      "hit_rate": 0.46171875,
+      "avg_ret": -0.0009320966512785803
+    },
+    {
+      "keep": 1.0,
+      "n": 1828,
+      "hit_rate": 0.46061269146608314,
+      "avg_ret": -0.0010967446912533824
+    }
+  ],
+  "ranking_comparison": null,
+  "folds": [
+    {
+      "fold": 1,
+      "primary_train": [
+        "2022-02-10",
+        "2024-07-28"
+      ],
+      "filter_window": [
+        "2024-07-29",
+        "2024-11-26"
+      ],
+      "test": [
+        "2024-11-26",
+        "2025-01-06"
+      ],
+      "primary": {
+        "threshold": 0.5,
+        "val_precision": 0.476484272276727,
+        "val_signals": 19774,
+        "base_rate": 0.45891380310058594,
+        "train_rows": 201342,
+        "cutoff_rule": "precision"
+      },
+      "filter_calls": 1191,
+      "test_calls": 155,
+      "filter_cut": 0.2600274980068207,
+      "filter_keep": 0.8,
+      "filter_pick_table": [
+        {
+          "keep": 0.3,
+          "n": 119,
+          "avg_ret": -0.002610240425895079,
+          "hit": 0.37815126050420167,
+          "cut": 0.5923247337341309
+        },
+        {
+          "keep": 0.4,
+          "n": 159,
+          "avg_ret": -0.002619192011522342,
+          "hit": 0.37735849056603776,
+          "cut": 0.5292182564735413
+        },
+        {
+          "keep": 0.5,
+          "n": 198,
+          "avg_ret": -0.0019134030617865734,
+          "hit": 0.41414141414141414,
+          "cut": 0.4633302390575409
+        },
+        {
+          "keep": 0.6,
+          "n": 238,
+          "avg_ret": -0.001206771344852581,
+          "hit": 0.4411764705882353,
+          "cut": 0.38986337184906006
+        },
+        {
+          "keep": 0.7,
+          "n": 278,
+          "avg_ret": -0.001196494221053441,
+          "hit": 0.44244604316546765,
+          "cut": 0.3400546908378601
+        },
+        {
+          "keep": 0.8,
+          "n": 318,
+          "avg_ret": -0.001184003022547019,
+          "hit": 0.44654088050314467,
+          "cut": 0.2600274980068207
+        },
+        {
+          "keep": 0.9,
+          "n": 357,
+          "avg_ret": -0.0015232547939429519,
+          "hit": 0.43977591036414565,
+          "cut": 0.19150255620479584
+        },
+        {
+          "keep": 1.0,
+          "n": 397,
+          "avg_ret": -0.00171240020737586,
+          "hit": 0.4256926952141058,
+          "cut": 0.0
+        }
+      ],
+      "filter_importance": {
+        "dow": 0.11563865095376968,
+        "bb_pct": 0.09126326441764832,
+        "stock_day_ret": 0.09008628875017166,
+        "spy_day_ret": 0.08096172660589218,
+        "ret_5": 0.0738828256726265,
+        "atr_pct": 0.06973931938409805,
+        "rsi": 0.06938539445400238,
+        "macd_rel": 0.05961126461625099
+      },
+      "test_calls_kept": 131,
+      "calls_without_filter": {
+        "n": 155,
+        "hit_rate": 0.47096774193548385,
+        "avg_ret": 0.0007204337306435696,
+        "profit_factor": 1.182550046936881
+      },
+      "calls_with_filter": {
+        "n": 131,
+        "hit_rate": 0.48091603053435117,
+        "avg_ret": 0.0016525772074195127,
+        "profit_factor": 1.485491508551867
+      },
+      "account_without_filter": {
+        "trades": 23,
+        "wins": 12,
+        "losses": 11,
+        "hit_rate": 0.5217391304347826,
+        "avg_win": 117.01504763032001,
+        "avg_loss": -121.7488748962181,
+        "break_even_hit": 0.5099131962982638,
+        "profit_per_trade": 2.8236064219757075,
+        "profit_factor": 1.0484924755312188,
+        "total_pnl": 64.94294770544127,
+        "total_return": 0.0006494294770544127,
+        "max_drawdown": -0.006905639255429419,
+        "exits": {
+          "EOD": 21,
+          "STOP_LOSS": 2
+        }
+      },
+      "account_with_filter": {
+        "trades": 20,
+        "wins": 9,
+        "losses": 11,
+        "hit_rate": 0.45,
+        "avg_win": 130.3862974519936,
+        "avg_loss": -90.5606552658929,
+        "break_even_hit": 0.40987510419084255,
+        "profit_per_trade": 8.86547345715604,
+        "profit_factor": 1.1779916742215246,
+        "total_pnl": 177.30946914312082,
+        "total_return": 0.0017730946914312083,
+        "max_drawdown": -0.0036140258660494196,
+        "exits": {
+          "EOD": 19,
+          "STOP_LOSS": 1
+        }
+      }
+    },
+    {
+      "fold": 2,
+      "primary_train": [
+        "2022-03-23",
+        "2024-09-07"
+      ],
+      "filter_window": [
+        "2024-09-08",
+        "2025-01-06"
+      ],
+      "test": [
+        "2025-01-06",
+        "2025-02-16"
+      ],
+      "primary": {
+        "threshold": 0.52,
+        "val_precision": 0.4709360260413207,
+        "val_signals": 15053,
+        "base_rate": 0.4466572403907776,
+        "train_rows": 201855,
+        "cutoff_rule": "precision"
+      },
+      "filter_calls": 680,
+      "test_calls": 215,
+      "filter_cut": 0.3629503548145294,
+      "filter_keep": 0.7,
+      "filter_pick_table": [
+        {
+          "keep": 0.3,
+          "n": 68,
+          "avg_ret": -0.00214939948625306,
+          "hit": 0.39705882352941174,
+          "cut": 0.6207666993141174
+        },
+        {
+          "keep": 0.4,
+          "n": 91,
+          "avg_ret": -0.0018942268077562978,
+          "hit": 0.45054945054945056,
+          "cut": 0.538407027721405
+        },
+        {
+          "keep": 0.5,
+          "n": 114,
+          "avg_ret": -0.0018651225564008842,
+          "hit": 0.43859649122807015,
+          "cut": 0.4908640682697296
+        },
+        {
+          "keep": 0.6,
+          "n": 136,
+          "avg_ret": -0.0010707653633110687,
+          "hit": 0.45588235294117646,
+          "cut": 0.4351159930229187
+        },
+        {
+          "keep": 0.7,
+          "n": 159,
+          "avg_ret": -0.00048816972601543,
+          "hit": 0.4716981132075472,
+          "cut": 0.3629503548145294
+        },
+        {
+          "keep": 0.8,
+          "n": 182,
+          "avg_ret": -0.0006637927719710897,
+          "hit": 0.45054945054945056,
+          "cut": 0.2721346914768219
+        },
+        {
+          "keep": 0.9,
+          "n": 204,
+          "avg_ret": -0.000489173535555107,
+          "hit": 0.45588235294117646,
+          "cut": 0.18574585020542145
+        },
+        {
+          "keep": 1.0,
+          "n": 227,
+          "avg_ret": -0.000902043675357875,
+          "hit": 0.44052863436123346,
+          "cut": 0.0
+        }
+      ],
+      "filter_importance": {
+        "atr_pct": 0.1058884710073471,
+        "spy_day_ret": 0.10071947425603867,
+        "dow": 0.08854298293590546,
+        "macd_rel": 0.08580216765403748,
+        "ret_30": 0.08190767467021942,
+        "stock_day_ret": 0.08032665401697159,
+        "rsi": 0.07774433493614197,
+        "adx": 0.07496192306280136
+      },
+      "test_calls_kept": 146,
+      "calls_without_filter": {
+        "n": 215,
+        "hit_rate": 0.2372093023255814,
+        "avg_ret": -0.005152999216418472,
+        "profit_factor": 0.24128261701370102
+      },
+      "calls_with_filter": {
+        "n": 146,
+        "hit_rate": 0.2534246575342466,
+        "avg_ret": -0.005519175873174835,
+        "profit_factor": 0.1932573618301222
+      },
+      "account_without_filter": {
+        "trades": 36,
+        "wins": 9,
+        "losses": 27,
+        "hit_rate": 0.25,
+        "avg_win": 123.76317768295485,
+        "avg_loss": -126.70505276444798,
+        "break_even_hit": 0.5058727509597488,
+        "profit_per_trade": -64.08799515259729,
+        "profit_factor": 0.32559390222329376,
+        "total_pnl": -2307.1678254935023,
+        "total_return": -0.023071678254935023,
+        "max_drawdown": -0.026185407790992654,
+        "exits": {
+          "EOD": 32,
+          "STOP_LOSS": 4
+        }
+      },
+      "account_with_filter": {
+        "trades": 29,
+        "wins": 7,
+        "losses": 22,
+        "hit_rate": 0.2413793103448276,
+        "avg_win": 72.99277897882571,
+        "avg_loss": -129.12962756227165,
+        "break_even_hit": 0.6388684449787404,
+        "profit_per_trade": -80.3414604661447,
+        "profit_factor": 0.17985783408556894,
+        "total_pnl": -2329.9023535181964,
+        "total_return": -0.023299023535181963,
+        "max_drawdown": -0.02393126514968502,
+        "exits": {
+          "EOD": 26,
+          "STOP_LOSS": 3
+        }
+      }
+    },
+    {
+      "fold": 3,
+      "primary_train": [
+        "2022-05-03",
+        "2024-10-18"
+      ],
+      "filter_window": [
+        "2024-10-19",
+        "2025-02-16"
+      ],
+      "test": [
+        "2025-02-16",
+        "2025-03-29"
+      ],
+      "primary": {
+        "threshold": 0.6600000000000001,
+        "val_precision": 0.5182481751824818,
+        "val_signals": 411,
+        "base_rate": 0.4560723304748535,
+        "train_rows": 202431,
+        "cutoff_rule": "precision"
+      },
+      "filter_calls": 6,
+      "test_calls": 0,
+      "filter_cut": 0.0,
+      "filter_keep": 1.0,
+      "note": "too few calls to train the filter; filter off",
+      "test_calls_kept": 0,
+      "calls_without_filter": {
+        "n": 0
+      },
+      "calls_with_filter": {
+        "n": 0
+      },
+      "account_without_filter": {
+        "trades": 0
+      },
+      "account_with_filter": {
+        "trades": 0
+      }
+    },
+    {
+      "fold": 4,
+      "primary_train": [
+        "2022-06-13",
+        "2024-11-28"
+      ],
+      "filter_window": [
+        "2024-11-29",
+        "2025-03-29"
+      ],
+      "test": [
+        "2025-03-29",
+        "2025-05-09"
+      ],
+      "primary": {
+        "threshold": 0.6400000000000001,
+        "val_precision": 0.5110220440881763,
+        "val_signals": 499,
+        "base_rate": 0.4539809226989746,
+        "train_rows": 202903,
+        "cutoff_rule": "precision"
+      },
+      "filter_calls": 8,
+      "test_calls": 0,
+      "filter_cut": 0.0,
+      "filter_keep": 1.0,
+      "note": "too few calls to train the filter; filter off",
+      "test_calls_kept": 0,
+      "calls_without_filter": {
+        "n": 0
+      },
+      "calls_with_filter": {
+        "n": 0
+      },
+      "account_without_filter": {
+        "trades": 0
+      },
+      "account_with_filter": {
+        "trades": 0
+      }
+    },
+    {
+      "fold": 5,
+      "primary_train": [
+        "2022-07-24",
+        "2025-01-08"
+      ],
+      "filter_window": [
+        "2025-01-09",
+        "2025-05-09"
+      ],
+      "test": [
+        "2025-05-09",
+        "2025-06-19"
+      ],
+      "primary": {
+        "threshold": 0.6400000000000001,
+        "val_precision": 0.49290060851926976,
+        "val_signals": 493,
+        "base_rate": 0.43933799862861633,
+        "train_rows": 201813,
+        "cutoff_rule": "precision"
+      },
+      "filter_calls": 3,
+      "test_calls": 0,
+      "filter_cut": 0.0,
+      "filter_keep": 1.0,
+      "note": "too few calls to train the filter; filter off",
+      "test_calls_kept": 0,
+      "calls_without_filter": {
+        "n": 0
+      },
+      "calls_with_filter": {
+        "n": 0
+      },
+      "account_without_filter": {
+        "trades": 0
+      },
+      "account_with_filter": {
+        "trades": 0
+      }
+    },
+    {
+      "fold": 6,
+      "primary_train": [
+        "2022-09-03",
+        "2025-02-18"
+      ],
+      "filter_window": [
+        "2025-02-19",
+        "2025-06-19"
+      ],
+      "test": [
+        "2025-06-19",
+        "2025-07-30"
+      ],
+      "primary": {
+        "threshold": 0.6400000000000001,
+        "val_precision": 0.5063520871143375,
+        "val_signals": 551,
+        "base_rate": 0.4417770802974701,
+        "train_rows": 200776,
+        "cutoff_rule": "precision"
+      },
+      "filter_calls": 7,
+      "test_calls": 5,
+      "filter_cut": 0.0,
+      "filter_keep": 1.0,
+      "note": "too few calls to train the filter; filter off",
+      "test_calls_kept": 5,
+      "calls_without_filter": {
+        "n": 5,
+        "hit_rate": 0.6,
+        "avg_ret": 0.0035675409171743054,
+        "profit_factor": 2.2806022522275238
+      },
+      "calls_with_filter": {
+        "n": 5,
+        "hit_rate": 0.6,
+        "avg_ret": 0.0035675409171743054,
+        "profit_factor": 2.2806022522275238
+      },
+      "account_without_filter": {
+        "trades": 3,
+        "wins": 2,
+        "losses": 1,
+        "hit_rate": 0.6666666666666666,
+        "avg_win": 153.2464037752115,
+        "avg_loss": -94.49699870893497,
+        "break_even_hit": 0.38143093927589855,
+        "profit_per_trade": 70.66526961382935,
+        "profit_factor": 3.243413142617017,
+        "total_pnl": 211.99580884148804,
+        "total_return": 0.0021199580884148804,
+        "max_drawdown": -0.0009441813680870492,
+        "exits": {
+          "EOD": 3
+        }
+      },
+      "account_with_filter": {
+        "trades": 3,
+        "wins": 2,
+        "losses": 1,
+        "hit_rate": 0.6666666666666666,
+        "avg_win": 153.2464037752115,
+        "avg_loss": -94.49699870893497,
+        "break_even_hit": 0.38143093927589855,
+        "profit_per_trade": 70.66526961382935,
+        "profit_factor": 3.243413142617017,
+        "total_pnl": 211.99580884148804,
+        "total_return": 0.0021199580884148804,
+        "max_drawdown": -0.0009441813680870492,
+        "exits": {
+          "EOD": 3
+        }
+      }
+    },
+    {
+      "fold": 7,
+      "primary_train": [
+        "2022-10-14",
+        "2025-03-31"
+      ],
+      "filter_window": [
+        "2025-04-01",
+        "2025-07-30"
+      ],
+      "test": [
+        "2025-07-30",
+        "2025-09-09"
+      ],
+      "primary": {
+        "threshold": 0.5,
+        "val_precision": 0.4699663623258049,
+        "val_signals": 20810,
+        "base_rate": 0.44702136516571045,
+        "train_rows": 200927,
+        "cutoff_rule": "precision"
+      },
+      "filter_calls": 1152,
+      "test_calls": 549,
+      "filter_cut": 0.5693008303642273,
+      "filter_keep": 0.3,
+      "filter_pick_table": [
+        {
+          "keep": 0.3,
+          "n": 116,
+          "avg_ret": 0.0010464739960732888,
+          "hit": 0.5603448275862069,
+          "cut": 0.5693008303642273
+        },
+        {
+          "keep": 0.4,
+          "n": 154,
+          "avg_ret": 0.0004163742484222878,
+          "hit": 0.512987012987013,
+          "cut": 0.5172134637832642
+        },
+        {
+          "keep": 0.5,
+          "n": 192,
+          "avg_ret": 0.0007490272259618215,
+          "hit": 0.5208333333333334,
+          "cut": 0.45381250977516174
+        },
+        {
+          "keep": 0.6,
+          "n": 231,
+          "avg_ret": 0.000452040739137103,
+          "hit": 0.49783549783549785,
+          "cut": 0.39293649792671204
+        },
+        {
+          "keep": 0.7,
+          "n": 270,
+          "avg_ret": 0.00048183012144048564,
+          "hit": 0.4888888888888889,
+          "cut": 0.356687068939209
+        },
+        {
+          "keep": 0.8,
+          "n": 308,
+          "avg_ret": 0.00038815496649497014,
+          "hit": 0.4902597402597403,
+          "cut": 0.2844652831554413
+        },
+        {
+          "keep": 0.9,
+          "n": 346,
+          "avg_ret": 0.0001903230776258126,
+          "hit": 0.4884393063583815,
+          "cut": 0.21128836274147034
+        },
+        {
+          "keep": 1.0,
+          "n": 385,
+          "avg_ret": -0.00017097153934874575,
+          "hit": 0.4753246753246753,
+          "cut": 0.0
+        }
+      ],
+      "filter_importance": {
+        "spy_day_ret": 0.09239652752876282,
+        "ret_5": 0.07962695509195328,
+        "p": 0.07468103617429733,
+        "minute": 0.07432779669761658,
+        "adx": 0.06867457181215286,
+        "rsi": 0.06774057447910309,
+        "atr_pct": 0.06518639624118805,
+        "macd_rel": 0.06500657647848129
+      },
+      "test_calls_kept": 147,
+      "calls_without_filter": {
+        "n": 549,
+        "hit_rate": 0.5027322404371585,
+        "avg_ret": 5.425202395841502e-05,
+        "profit_factor": 1.0220115098082971
+      },
+      "calls_with_filter": {
+        "n": 147,
+        "hit_rate": 0.4965986394557823,
+        "avg_ret": 0.0001280186374238903,
+        "profit_factor": 1.0525677224936147
+      },
+      "account_without_filter": {
+        "trades": 59,
+        "wins": 30,
+        "losses": 29,
+        "hit_rate": 0.5084745762711864,
+        "avg_win": 69.3353396483708,
+        "avg_loss": -107.78100168205596,
+        "break_even_hit": 0.6085322273057833,
+        "profit_per_trade": -17.721845073364392,
+        "profit_factor": 0.6654810431335092,
+        "total_pnl": -1045.5888593284992,
+        "total_return": -0.010455888593284992,
+        "max_drawdown": -0.010722332425909697,
+        "exits": {
+          "EOD": 54,
+          "STOP_LOSS": 5
+        }
+      },
+      "account_with_filter": {
+        "trades": 32,
+        "wins": 19,
+        "losses": 13,
+        "hit_rate": 0.59375,
+        "avg_win": 68.92746317090128,
+        "avg_loss": -72.1205981594016,
+        "break_even_hit": 0.5113193154105916,
+        "profit_per_trade": 11.626688255465744,
+        "profit_factor": 1.3968289372460732,
+        "total_pnl": 372.0540241749038,
+        "total_return": 0.0037205402417490384,
+        "max_drawdown": -0.002963992657021186,
+        "exits": {
+          "EOD": 31,
+          "STOP_LOSS": 1
+        }
+      }
+    },
+    {
+      "fold": 8,
+      "primary_train": [
+        "2022-11-24",
+        "2025-05-11"
+      ],
+      "filter_window": [
+        "2025-05-12",
+        "2025-09-09"
+      ],
+      "test": [
+        "2025-09-09",
+        "2025-10-20"
+      ],
+      "primary": {
+        "threshold": 0.52,
+        "val_precision": 0.4794241477658563,
+        "val_signals": 14726,
+        "base_rate": 0.4568481147289276,
+        "train_rows": 201148,
+        "cutoff_rule": "precision"
+      },
+      "filter_calls": 960,
+      "test_calls": 396,
+      "filter_cut": 0.22498010098934174,
+      "filter_keep": 0.9,
+      "filter_pick_table": [
+        {
+          "keep": 0.3,
+          "n": 96,
+          "avg_ret": -0.0009106755759603694,
+          "hit": 0.5104166666666666,
+          "cut": 0.5884675979614258
+        },
+        {
+          "keep": 0.4,
+          "n": 128,
+          "avg_ret": -0.0005573044058962539,
+          "hit": 0.53125,
+          "cut": 0.5305662155151367
+        },
+        {
+          "keep": 0.5,
+          "n": 160,
+          "avg_ret": -0.00028019454098219404,
+          "hit": 0.53125,
+          "cut": 0.4732159972190857
+        },
+        {
+          "keep": 0.6,
+          "n": 192,
+          "avg_ret": -3.460961390109515e-05,
+          "hit": 0.515625,
+          "cut": 0.41501325368881226
+        },
+        {
+          "keep": 0.7,
+          "n": 224,
+          "avg_ret": 3.069315058299973e-05,
+          "hit": 0.5133928571428571,
+          "cut": 0.3610479235649109
+        },
+        {
+          "keep": 0.8,
+          "n": 256,
+          "avg_ret": 0.00021479595378486125,
+          "hit": 0.53125,
+          "cut": 0.30069205164909363
+        },
+        {
+          "keep": 0.9,
+          "n": 288,
+          "avg_ret": 0.00032085905752838727,
+          "hit": 0.5347222222222222,
+          "cut": 0.22498010098934174
+        },
+        {
+          "keep": 1.0,
+          "n": 320,
+          "avg_ret": 0.000216092060662516,
+          "hit": 0.534375,
+          "cut": 0.0
+        }
+      ],
+      "filter_importance": {
+        "stock_day_ret": 0.08747916668653488,
+        "p": 0.07860498130321503,
+        "breadth": 0.07817595452070236,
+        "minute": 0.07636461406946182,
+        "atr_pct": 0.07574359327554703,
+        "macd_rel": 0.06724519282579422,
+        "dow": 0.06570636481046677,
+        "ret_5": 0.06556504219770432
+      },
+      "test_calls_kept": 336,
+      "calls_without_filter": {
+        "n": 396,
+        "hit_rate": 0.4090909090909091,
+        "avg_ret": -0.002633408778924057,
+        "profit_factor": 0.5859761594793367
+      },
+      "calls_with_filter": {
+        "n": 336,
+        "hit_rate": 0.44047619047619047,
+        "avg_ret": -0.002296959639252635,
+        "profit_factor": 0.6189899021847404
+      },
+      "account_without_filter": {
+        "trades": 58,
+        "wins": 28,
+        "losses": 30,
+        "hit_rate": 0.4827586206896552,
+        "avg_win": 142.45790480201154,
+        "avg_loss": -140.41810050927364,
+        "break_even_hit": 0.4963945257737692,
+        "profit_per_trade": -3.8572703589980315,
+        "profit_factor": 0.9468915379592603,
+        "total_pnl": -223.72168082188583,
+        "total_return": -0.0022372168082188584,
+        "max_drawdown": -0.011107533938700787,
+        "exits": {
+          "EOD": 50,
+          "PROFIT_LOCK": 1,
+          "STOP_LOSS": 7
+        }
+      },
+      "account_with_filter": {
+        "trades": 56,
+        "wins": 26,
+        "losses": 30,
+        "hit_rate": 0.4642857142857143,
+        "avg_win": 140.58694643741939,
+        "avg_loss": -138.17655661492458,
+        "break_even_hit": 0.4956766402414555,
+        "profit_per_trade": -8.75064448347915,
+        "profit_factor": 0.8817850381473699,
+        "total_pnl": -490.03609107483237,
+        "total_return": -0.004900360910748323,
+        "max_drawdown": -0.011321637993493172,
+        "exits": {
+          "EOD": 48,
+          "PROFIT_LOCK": 1,
+          "STOP_LOSS": 7
+        }
+      }
+    },
+    {
+      "fold": 9,
+      "primary_train": [
+        "2023-01-04",
+        "2025-06-21"
+      ],
+      "filter_window": [
+        "2025-06-22",
+        "2025-10-20"
+      ],
+      "test": [
+        "2025-10-20",
+        "2025-11-30"
+      ],
+      "primary": {
+        "threshold": 0.6400000000000001,
+        "val_precision": 0.576,
+        "val_signals": 625,
+        "base_rate": 0.451202929019928,
+        "train_rows": 202214,
+        "cutoff_rule": "precision"
+      },
+      "filter_calls": 7,
+      "test_calls": 1,
+      "filter_cut": 0.0,
+      "filter_keep": 1.0,
+      "note": "too few calls to train the filter; filter off",
+      "test_calls_kept": 1,
+      "calls_without_filter": {
+        "n": 1,
+        "hit_rate": 0.0,
+        "avg_ret": -0.0023448065155712294,
+        "profit_factor": 0.0
+      },
+      "calls_with_filter": {
+        "n": 1,
+        "hit_rate": 0.0,
+        "avg_ret": -0.0023448065155712294,
+        "profit_factor": 0.0
+      },
+      "account_without_filter": {
+        "trades": 1,
+        "wins": 0,
+        "losses": 1,
+        "hit_rate": 0.0,
+        "avg_win": 0.0,
+        "avg_loss": -28.137678186854753,
+        "break_even_hit": 1.0,
+        "profit_per_trade": -28.137678186854753,
+        "profit_factor": 0.0,
+        "total_pnl": -28.137678186854753,
+        "total_return": -0.0002813767818685475,
+        "max_drawdown": -0.00028137678186856974,
+        "exits": {
+          "EOD": 1
+        }
+      },
+      "account_with_filter": {
+        "trades": 1,
+        "wins": 0,
+        "losses": 1,
+        "hit_rate": 0.0,
+        "avg_win": 0.0,
+        "avg_loss": -28.137678186854753,
+        "break_even_hit": 1.0,
+        "profit_per_trade": -28.137678186854753,
+        "profit_factor": 0.0,
+        "total_pnl": -28.137678186854753,
+        "total_return": -0.0002813767818685475,
+        "max_drawdown": -0.00028137678186856974,
+        "exits": {
+          "EOD": 1
+        }
+      }
+    },
+    {
+      "fold": 10,
+      "primary_train": [
+        "2023-02-14",
+        "2025-08-01"
+      ],
+      "filter_window": [
+        "2025-08-02",
+        "2025-11-30"
+      ],
+      "test": [
+        "2025-11-30",
+        "2026-01-10"
+      ],
+      "primary": {
+        "threshold": 0.6400000000000001,
+        "val_precision": 0.5365853658536586,
+        "val_signals": 451,
+        "base_rate": 0.45966586470603943,
+        "train_rows": 202309,
+        "cutoff_rule": "precision"
+      },
+      "filter_calls": 4,
+      "test_calls": 1,
+      "filter_cut": 0.0,
+      "filter_keep": 1.0,
+      "note": "too few calls to train the filter; filter off",
+      "test_calls_kept": 1,
+      "calls_without_filter": {
+        "n": 1,
+        "hit_rate": 0.0,
+        "avg_ret": -0.005655081885066471,
+        "profit_factor": 0.0
+      },
+      "calls_with_filter": {
+        "n": 1,
+        "hit_rate": 0.0,
+        "avg_ret": -0.005655081885066471,
+        "profit_factor": 0.0
+      },
+      "account_without_filter": {
+        "trades": 1,
+        "wins": 0,
+        "losses": 1,
+        "hit_rate": 0.0,
+        "avg_win": 0.0,
+        "avg_loss": -67.86098262079764,
+        "break_even_hit": 1.0,
+        "profit_per_trade": -67.86098262079764,
+        "profit_factor": 0.0,
+        "total_pnl": -67.86098262079764,
+        "total_return": -0.0006786098262079764,
+        "max_drawdown": -0.0006786098262079321,
+        "exits": {
+          "EOD": 1
+        }
+      },
+      "account_with_filter": {
+        "trades": 1,
+        "wins": 0,
+        "losses": 1,
+        "hit_rate": 0.0,
+        "avg_win": 0.0,
+        "avg_loss": -67.86098262079764,
+        "break_even_hit": 1.0,
+        "profit_per_trade": -67.86098262079764,
+        "profit_factor": 0.0,
+        "total_pnl": -67.86098262079764,
+        "total_return": -0.0006786098262079764,
+        "max_drawdown": -0.0006786098262079321,
+        "exits": {
+          "EOD": 1
+        }
+      }
+    },
+    {
+      "fold": 11,
+      "primary_train": [
+        "2023-03-27",
+        "2025-09-11"
+      ],
+      "filter_window": [
+        "2025-09-12",
+        "2026-01-10"
+      ],
+      "test": [
+        "2026-01-10",
+        "2026-02-20"
+      ],
+      "primary": {
+        "threshold": 0.56,
+        "val_precision": 0.4845245692405871,
+        "val_signals": 6268,
+        "base_rate": 0.4690577983856201,
+        "train_rows": 202555,
+        "cutoff_rule": "precision"
+      },
+      "filter_calls": 188,
+      "test_calls": 17,
+      "filter_cut": 0.0,
+      "filter_keep": 1.0,
+      "filter_pick_table": [
+        {
+          "keep": 0.3,
+          "n": 19,
+          "avg_ret": -0.001347870500224008,
+          "hit": 0.15789473684210525,
+          "cut": 0.5010895133018494
+        },
+        {
+          "keep": 0.4,
+          "n": 25,
+          "avg_ret": -0.0016671977153079086,
+          "hit": 0.16,
+          "cut": 0.5010895133018494
+        },
+        {
+          "keep": 0.5,
+          "n": 32,
+          "avg_ret": -0.0011590326339305616,
+          "hit": 0.21875,
+          "cut": 0.5010895133018494
+        },
+        {
+          "keep": 0.6,
+          "n": 38,
+          "avg_ret": -0.0011299320987699368,
+          "hit": 0.2894736842105263,
+          "cut": 0.5010895133018494
+        },
+        {
+          "keep": 0.7,
+          "n": 44,
+          "avg_ret": -0.0008377297583163988,
+          "hit": 0.36363636363636365,
+          "cut": 0.5010895133018494
+        },
+        {
+          "keep": 0.8,
+          "n": 50,
+          "avg_ret": -0.0010291209954067938,
+          "hit": 0.36,
+          "cut": 0.5010895133018494
+        },
+        {
+          "keep": 0.9,
+          "n": 57,
+          "avg_ret": -0.0012289619315901084,
+          "hit": 0.3508771929824561,
+          "cut": 0.5010895133018494
+        },
+        {
+          "keep": 1.0,
+          "n": 63,
+          "avg_ret": -0.0008273045462034119,
+          "hit": 0.36507936507936506,
+          "cut": 0.0
+        }
+      ],
+      "filter_importance": {
+        "p": 0.0,
+        "p_margin": 0.0,
+        "minute": 0.0,
+        "dow": 0.0,
+        "rsi": 0.0,
+        "vol_ratio": 0.0,
+        "bb_pct": 0.0,
+        "atr_pct": 0.0
+      },
+      "test_calls_kept": 17,
+      "calls_without_filter": {
+        "n": 17,
+        "hit_rate": 0.4117647058823529,
+        "avg_ret": -0.0015270868455185581,
+        "profit_factor": 0.7990713951531114
+      },
+      "calls_with_filter": {
+        "n": 17,
+        "hit_rate": 0.4117647058823529,
+        "avg_ret": -0.0015270868455185581,
+        "profit_factor": 0.7990713951531114
+      },
+      "account_without_filter": {
+        "trades": 7,
+        "wins": 5,
+        "losses": 2,
+        "hit_rate": 0.7142857142857143,
+        "avg_win": 152.81036218431996,
+        "avg_loss": -175.79779898511146,
+        "break_even_hit": 0.5349769718423687,
+        "profit_per_trade": 58.92231613591098,
+        "profit_factor": 2.1730983417668055,
+        "total_pnl": 412.45621295137687,
+        "total_return": 0.004124562129513769,
+        "max_drawdown": -0.002499342260518511,
+        "exits": {
+          "EOD": 6,
+          "STOP_LOSS": 1
+        }
+      },
+      "account_with_filter": {
+        "trades": 7,
+        "wins": 5,
+        "losses": 2,
+        "hit_rate": 0.7142857142857143,
+        "avg_win": 152.81036218431996,
+        "avg_loss": -175.79779898511146,
+        "break_even_hit": 0.5349769718423687,
+        "profit_per_trade": 58.92231613591098,
+        "profit_factor": 2.1730983417668055,
+        "total_pnl": 412.45621295137687,
+        "total_return": 0.004124562129513769,
+        "max_drawdown": -0.002499342260518511,
+        "exits": {
+          "EOD": 6,
+          "STOP_LOSS": 1
+        }
+      }
+    },
+    {
+      "fold": 12,
+      "primary_train": [
+        "2023-05-07",
+        "2025-10-22"
+      ],
+      "filter_window": [
+        "2025-10-23",
+        "2026-02-20"
+      ],
+      "test": [
+        "2026-02-20",
+        "2026-04-02"
+      ],
+      "primary": {
+        "threshold": 0.52,
+        "val_precision": 0.476259165765116,
+        "val_signals": 16638,
+        "base_rate": 0.45722103118896484,
+        "train_rows": 202843,
+        "cutoff_rule": "precision"
+      },
+      "filter_calls": 633,
+      "test_calls": 5,
+      "filter_cut": 0.0,
+      "filter_keep": 1.0,
+      "filter_pick_table": [
+        {
+          "keep": 0.3,
+          "n": 63,
+          "avg_ret": -0.004650241911426054,
+          "hit": 0.4603174603174603,
+          "cut": 0.5548295378684998
+        },
+        {
+          "keep": 0.4,
+          "n": 84,
+          "avg_ret": -0.003670100289508226,
+          "hit": 0.4642857142857143,
+          "cut": 0.5251716375350952
+        },
+        {
+          "keep": 0.5,
+          "n": 106,
+          "avg_ret": -0.002928092709744885,
+          "hit": 0.49056603773584906,
+          "cut": 0.48708540201187134
+        },
+        {
+          "keep": 0.6,
+          "n": 127,
+          "avg_ret": -0.00242027331079078,
+          "hit": 0.4566929133858268,
+          "cut": 0.42744073271751404
+        },
+        {
+          "keep": 0.7,
+          "n": 148,
+          "avg_ret": -0.0024434515067848195,
+          "hit": 0.44594594594594594,
+          "cut": 0.39024433493614197
+        },
+        {
+          "keep": 0.8,
+          "n": 169,
+          "avg_ret": -0.0017058290601979869,
+          "hit": 0.46745562130177515,
+          "cut": 0.36298713088035583
+        },
+        {
+          "keep": 0.9,
+          "n": 190,
+          "avg_ret": -0.0016271000217823262,
+          "hit": 0.4631578947368421,
+          "cut": 0.312418669462204
+        },
+        {
+          "keep": 1.0,
+          "n": 211,
+          "avg_ret": -0.0014873798472361819,
+          "hit": 0.4597156398104265,
+          "cut": 0.0
+        }
+      ],
+      "filter_importance": {
+        "adx": 0.09268895536661148,
+        "breadth": 0.07838825136423111,
+        "ret_5": 0.07634168118238449,
+        "spy_day_ret": 0.07492249459028244,
+        "dow": 0.07439754158258438,
+        "p": 0.07030162960290909,
+        "rsi": 0.06842522323131561,
+        "ret_30": 0.06763093918561935
+      },
+      "test_calls_kept": 5,
+      "calls_without_filter": {
+        "n": 5,
+        "hit_rate": 0.4,
+        "avg_ret": -0.0074281982388883176,
+        "profit_factor": 0.47807500385703416
+      },
+      "calls_with_filter": {
+        "n": 5,
+        "hit_rate": 0.4,
+        "avg_ret": -0.0074281982388883176,
+        "profit_factor": 0.47807500385703416
+      },
+      "account_without_filter": {
+        "trades": 2,
+        "wins": 1,
+        "losses": 1,
+        "hit_rate": 0.5,
+        "avg_win": 264.25168669892776,
+        "avg_loss": -267.54115403637945,
+        "break_even_hit": 0.50309280897135,
+        "profit_per_trade": -1.6447336687258485,
+        "profit_factor": 0.9877048174165968,
+        "total_pnl": -3.289467337451697,
+        "total_return": -3.289467337451697e-05,
+        "max_drawdown": -0.0026683603531235667,
+        "exits": {
+          "EOD": 1,
+          "STOP_LOSS": 1
+        }
+      },
+      "account_with_filter": {
+        "trades": 2,
+        "wins": 1,
+        "losses": 1,
+        "hit_rate": 0.5,
+        "avg_win": 264.25168669892776,
+        "avg_loss": -267.54115403637945,
+        "break_even_hit": 0.50309280897135,
+        "profit_per_trade": -1.6447336687258485,
+        "profit_factor": 0.9877048174165968,
+        "total_pnl": -3.289467337451697,
+        "total_return": -3.289467337451697e-05,
+        "max_drawdown": -0.0026683603531235667,
+        "exits": {
+          "EOD": 1,
+          "STOP_LOSS": 1
+        }
+      }
+    },
+    {
+      "fold": 13,
+      "primary_train": [
+        "2023-06-17",
+        "2025-12-02"
+      ],
+      "filter_window": [
+        "2025-12-03",
+        "2026-04-02"
+      ],
+      "test": [
+        "2026-04-02",
+        "2026-05-13"
+      ],
+      "primary": {
+        "threshold": 0.6200000000000001,
+        "val_precision": 0.502053388090349,
+        "val_signals": 974,
+        "base_rate": 0.4515388607978821,
+        "train_rows": 202583,
+        "cutoff_rule": "precision"
+      },
+      "filter_calls": 3,
+      "test_calls": 1,
+      "filter_cut": 0.0,
+      "filter_keep": 1.0,
+      "note": "too few calls to train the filter; filter off",
+      "test_calls_kept": 1,
+      "calls_without_filter": {
+        "n": 1,
+        "hit_rate": 0.0,
+        "avg_ret": -0.002428124063581949,
+        "profit_factor": 0.0
+      },
+      "calls_with_filter": {
+        "n": 1,
+        "hit_rate": 0.0,
+        "avg_ret": -0.002428124063581949,
+        "profit_factor": 0.0
+      },
+      "account_without_filter": {
+        "trades": 1,
+        "wins": 0,
+        "losses": 1,
+        "hit_rate": 0.0,
+        "avg_win": 0.0,
+        "avg_loss": -29.137488762983388,
+        "break_even_hit": 1.0,
+        "profit_per_trade": -29.137488762983388,
+        "profit_factor": 0.0,
+        "total_pnl": -29.137488762983388,
+        "total_return": -0.0002913748876298339,
+        "max_drawdown": -0.0002913748876297584,
+        "exits": {
+          "EOD": 1
+        }
+      },
+      "account_with_filter": {
+        "trades": 1,
+        "wins": 0,
+        "losses": 1,
+        "hit_rate": 0.0,
+        "avg_win": 0.0,
+        "avg_loss": -29.137488762983388,
+        "break_even_hit": 1.0,
+        "profit_per_trade": -29.137488762983388,
+        "profit_factor": 0.0,
+        "total_pnl": -29.137488762983388,
+        "total_return": -0.0002913748876298339,
+        "max_drawdown": -0.0002913748876297584,
+        "exits": {
+          "EOD": 1
+        }
+      }
+    },
+    {
+      "fold": 14,
+      "primary_train": [
+        "2023-07-28",
+        "2026-01-12"
+      ],
+      "filter_window": [
+        "2026-01-13",
+        "2026-05-13"
+      ],
+      "test": [
+        "2026-05-13",
+        "2026-06-23"
+      ],
+      "primary": {
+        "threshold": 0.6000000000000001,
+        "val_precision": 0.47229994404029096,
+        "val_signals": 1787,
+        "base_rate": 0.4488975405693054,
+        "train_rows": 202726,
+        "cutoff_rule": "precision"
+      },
+      "filter_calls": 25,
+      "test_calls": 32,
+      "filter_cut": 0.0,
+      "filter_keep": 1.0,
+      "note": "too few calls to train the filter; filter off",
+      "test_calls_kept": 32,
+      "calls_without_filter": {
+        "n": 32,
+        "hit_rate": 0.5625,
+        "avg_ret": 0.0019680658412666446,
+        "profit_factor": 1.6935191742036526
+      },
+      "calls_with_filter": {
+        "n": 32,
+        "hit_rate": 0.5625,
+        "avg_ret": 0.0019680658412666446,
+        "profit_factor": 1.6935191742036526
+      },
+      "account_without_filter": {
+        "trades": 9,
+        "wins": 4,
+        "losses": 5,
+        "hit_rate": 0.4444444444444444,
+        "avg_win": 156.3904056495463,
+        "avg_loss": -126.25522359966988,
+        "break_even_hit": 0.44669087554984716,
+        "profit_per_trade": -0.634943933351579,
+        "profit_factor": 0.9909477085585248,
+        "total_pnl": -5.7144954001642105,
+        "total_return": -5.71449540016421e-05,
+        "max_drawdown": -0.005609337815263626,
+        "exits": {
+          "EOD": 8,
+          "STOP_LOSS": 1
+        }
+      },
+      "account_with_filter": {
+        "trades": 9,
+        "wins": 4,
+        "losses": 5,
+        "hit_rate": 0.4444444444444444,
+        "avg_win": 156.3904056495463,
+        "avg_loss": -126.25522359966988,
+        "break_even_hit": 0.44669087554984716,
+        "profit_per_trade": -0.634943933351579,
+        "profit_factor": 0.9909477085585248,
+        "total_pnl": -5.7144954001642105,
+        "total_return": -5.71449540016421e-05,
+        "max_drawdown": -0.005609337815263626,
+        "exits": {
+          "EOD": 8,
+          "STOP_LOSS": 1
+        }
+      }
+    },
+    {
+      "fold": 15,
+      "primary_train": [
+        "2023-09-07",
+        "2026-02-22"
+      ],
+      "filter_window": [
+        "2026-02-23",
+        "2026-06-23"
+      ],
+      "test": [
+        "2026-06-23",
+        "2026-08-03"
+      ],
+      "primary": {
+        "threshold": 0.6200000000000001,
+        "val_precision": 0.46742209631728043,
+        "val_signals": 706,
+        "base_rate": 0.4425898492336273,
+        "train_rows": 203098,
+        "cutoff_rule": "precision"
+      },
+      "filter_calls": 30,
+      "test_calls": 6,
+      "filter_cut": 0.0,
+      "filter_keep": 1.0,
+      "note": "too few calls to train the filter; filter off",
+      "test_calls_kept": 6,
+      "calls_without_filter": {
+        "n": 6,
+        "hit_rate": 0.3333333333333333,
+        "avg_ret": -0.009591021895010857,
+        "profit_factor": 0.1889831610163047
+      },
+      "calls_with_filter": {
+        "n": 6,
+        "hit_rate": 0.3333333333333333,
+        "avg_ret": -0.009591021895010857,
+        "profit_factor": 0.1889831610163047
+      },
+      "account_without_filter": {
+        "trades": 3,
+        "wins": 1,
+        "losses": 2,
+        "hit_rate": 0.3333333333333333,
+        "avg_win": 129.1223813861141,
+        "avg_loss": -153.1410986719611,
+        "break_even_hit": 0.5425466257287432,
+        "profit_per_trade": -59.05327198593603,
+        "profit_factor": 0.4215797800390059,
+        "total_pnl": -177.1598159578081,
+        "total_return": -0.0017715981595780809,
+        "max_drawdown": -0.003055710025757885,
+        "exits": {
+          "EOD": 2,
+          "STOP_LOSS": 1
+        }
+      },
+      "account_with_filter": {
+        "trades": 3,
+        "wins": 1,
+        "losses": 2,
+        "hit_rate": 0.3333333333333333,
+        "avg_win": 129.1223813861141,
+        "avg_loss": -153.1410986719611,
+        "break_even_hit": 0.5425466257287432,
+        "profit_per_trade": -59.05327198593603,
+        "profit_factor": 0.4215797800390059,
+        "total_pnl": -177.1598159578081,
+        "total_return": -0.0017715981595780809,
+        "max_drawdown": -0.003055710025757885,
+        "exits": {
+          "EOD": 2,
+          "STOP_LOSS": 1
+        }
+      }
+    },
+    {
+      "fold": 16,
+      "primary_train": [
+        "2023-10-18",
+        "2026-04-04"
+      ],
+      "filter_window": [
+        "2026-04-05",
+        "2026-08-03"
+      ],
+      "test": [
+        "2026-08-03",
+        "2026-09-13"
+      ],
+      "primary": {
+        "threshold": 0.5,
+        "val_precision": 0.45566114117697193,
+        "val_signals": 23467,
+        "base_rate": 0.435087114572525,
+        "train_rows": 203461,
+        "cutoff_rule": "precision"
+      },
+      "filter_calls": 895,
+      "test_calls": 389,
+      "filter_cut": 0.19737565517425537,
+      "filter_keep": 0.9,
+      "filter_pick_table": [
+        {
+          "keep": 0.3,
+          "n": 90,
+          "avg_ret": -0.002953482563333809,
+          "hit": 0.3,
+          "cut": 0.6396101117134094
+        },
+        {
+          "keep": 0.4,
+          "n": 120,
+          "avg_ret": -0.003340620107759912,
+          "hit": 0.25833333333333336,
+          "cut": 0.5717557072639465
+        },
+        {
+          "keep": 0.5,
+          "n": 150,
+          "avg_ret": -0.0030965959619993215,
+          "hit": 0.2733333333333333,
+          "cut": 0.4769766926765442
+        },
+        {
+          "keep": 0.6,
+          "n": 180,
+          "avg_ret": -0.002469957916437824,
+          "hit": 0.2833333333333333,
+          "cut": 0.4166198968887329
+        },
+        {
+          "keep": 0.7,
+          "n": 210,
+          "avg_ret": -0.002133482545555094,
+          "hit": 0.30952380952380953,
+          "cut": 0.3330517113208771
+        },
+        {
+          "keep": 0.8,
+          "n": 240,
+          "avg_ret": -0.0020083592388465774,
+          "hit": 0.325,
+          "cut": 0.2626911699771881
+        },
+        {
+          "keep": 0.9,
+          "n": 270,
+          "avg_ret": -0.0018561345735442123,
+          "hit": 0.34444444444444444,
+          "cut": 0.19737565517425537
+        },
+        {
+          "keep": 1.0,
+          "n": 300,
+          "avg_ret": -0.001961115727998379,
+          "hit": 0.33,
+          "cut": 0.0
+        }
+      ],
+      "filter_importance": {
+        "spy_day_ret": 0.0930362418293953,
+        "adx": 0.09204018861055374,
+        "macd_rel": 0.08578500151634216,
+        "stock_day_ret": 0.08478180319070816,
+        "atr_pct": 0.08144206553697586,
+        "dow": 0.07638172805309296,
+        "ret_5": 0.06212277337908745,
+        "breadth": 0.06134030222892761
+      },
+      "test_calls_kept": 358,
+      "calls_without_filter": {
+        "n": 389,
+        "hit_rate": 0.583547557840617,
+        "avg_ret": 0.0006778433443547244,
+        "profit_factor": 1.2677191754772008
+      },
+      "calls_with_filter": {
+        "n": 358,
+        "hit_rate": 0.5865921787709497,
+        "avg_ret": 0.0007971921087472424,
+        "profit_factor": 1.3141444458518672
+      },
+      "account_without_filter": {
+        "trades": 49,
+        "wins": 30,
+        "losses": 19,
+        "hit_rate": 0.6122448979591837,
+        "avg_win": 82.02272540880743,
+        "avg_loss": -116.75242469782003,
+        "break_even_hit": 0.5873592581124523,
+        "profit_per_trade": 4.946646796033516,
+        "profit_factor": 1.109266610694872,
+        "total_pnl": 242.38569300564228,
+        "total_return": 0.0024238569300564228,
+        "max_drawdown": -0.0068695749295927255,
+        "exits": {
+          "EOD": 45,
+          "STOP_LOSS": 4
+        }
+      },
+      "account_with_filter": {
+        "trades": 49,
+        "wins": 30,
+        "losses": 19,
+        "hit_rate": 0.6122448979591837,
+        "avg_win": 79.4903717894547,
+        "avg_loss": -116.80629517995112,
+        "break_even_hit": 0.5950498140559676,
+        "profit_per_trade": 3.3753376584606016,
+        "profit_factor": 1.0745235362392829,
+        "total_pnl": 165.3915452645695,
+        "total_return": 0.001653915452645695,
+        "max_drawdown": -0.006875455885020809,
+        "exits": {
+          "EOD": 45,
+          "STOP_LOSS": 4
+        }
+      }
+    },
+    {
+      "fold": 17,
+      "primary_train": [
+        "2023-11-28",
+        "2026-05-15"
+      ],
+      "filter_window": [
+        "2026-05-16",
+        "2026-09-13"
+      ],
+      "test": [
+        "2026-09-13",
+        "2026-10-24"
+      ],
+      "primary": {
+        "threshold": 0.56,
+        "val_precision": 0.4757969303423849,
+        "val_signals": 5929,
+        "base_rate": 0.45551174879074097,
+        "train_rows": 204154,
+        "cutoff_rule": "precision"
+      },
+      "filter_calls": 121,
+      "test_calls": 47,
+      "filter_cut": 0.0,
+      "filter_keep": 1.0,
+      "filter_pick_table": [
+        {
+          "keep": 0.3,
+          "n": 12,
+          "avg_ret": -0.0030715107976189058,
+          "hit": 0.3333333333333333,
+          "cut": 0.5
+        },
+        {
+          "keep": 0.4,
+          "n": 16,
+          "avg_ret": -0.0010251254005838942,
+          "hit": 0.4375,
+          "cut": 0.5
+        },
+        {
+          "keep": 0.5,
+          "n": 20,
+          "avg_ret": -0.003307329029935563,
+          "hit": 0.35,
+          "cut": 0.5
+        },
+        {
+          "keep": 0.6,
+          "n": 25,
+          "avg_ret": -0.0006918659138930971,
+          "hit": 0.48,
+          "cut": 0.5
+        },
+        {
+          "keep": 0.7,
+          "n": 29,
+          "avg_ret": -0.0008003649742557985,
+          "hit": 0.4482758620689655,
+          "cut": 0.5
+        },
+        {
+          "keep": 0.8,
+          "n": 33,
+          "avg_ret": -0.0007307754194920489,
+          "hit": 0.45454545454545453,
+          "cut": 0.5
+        },
+        {
+          "keep": 0.9,
+          "n": 37,
+          "avg_ret": -0.0005704859705030027,
+          "hit": 0.4864864864864865,
+          "cut": 0.5
+        },
+        {
+          "keep": 1.0,
+          "n": 41,
+          "avg_ret": -4.345707965959748e-05,
+          "hit": 0.5365853658536586,
+          "cut": 0.0
+        }
+      ],
+      "filter_importance": {
+        "p": 0.0,
+        "p_margin": 0.0,
+        "minute": 0.0,
+        "dow": 0.0,
+        "rsi": 0.0,
+        "vol_ratio": 0.0,
+        "bb_pct": 0.0,
+        "atr_pct": 0.0
+      },
+      "test_calls_kept": 47,
+      "calls_without_filter": {
+        "n": 47,
+        "hit_rate": 0.40425531914893614,
+        "avg_ret": -0.003016758801115428,
+        "profit_factor": 0.5863138999008322
+      },
+      "calls_with_filter": {
+        "n": 47,
+        "hit_rate": 0.40425531914893614,
+        "avg_ret": -0.003016758801115428,
+        "profit_factor": 0.5863138999008322
+      },
+      "account_without_filter": {
+        "trades": 15,
+        "wins": 7,
+        "losses": 8,
+        "hit_rate": 0.4666666666666667,
+        "avg_win": 157.4905201856936,
+        "avg_loss": -162.56485267359864,
+        "break_even_hit": 0.5079272727756017,
+        "profit_per_trade": -13.205678672595608,
+        "profit_factor": 0.8476875714282981,
+        "total_pnl": -198.08518008893412,
+        "total_return": -0.0019808518008893414,
+        "max_drawdown": -0.010575496984972732,
+        "exits": {
+          "EOD": 11,
+          "PROFIT_LOCK": 1,
+          "STOP_LOSS": 3
+        }
+      },
+      "account_with_filter": {
+        "trades": 15,
+        "wins": 7,
+        "losses": 8,
+        "hit_rate": 0.4666666666666667,
+        "avg_win": 157.4905201856936,
+        "avg_loss": -162.56485267359864,
+        "break_even_hit": 0.5079272727756017,
+        "profit_per_trade": -13.205678672595608,
+        "profit_factor": 0.8476875714282981,
+        "total_pnl": -198.08518008893412,
+        "total_return": -0.0019808518008893414,
+        "max_drawdown": -0.010575496984972732,
+        "exits": {
+          "EOD": 11,
+          "PROFIT_LOCK": 1,
+          "STOP_LOSS": 3
+        }
+      }
+    },
+    {
+      "fold": 18,
+      "primary_train": [
+        "2024-01-08",
+        "2026-06-25"
+      ],
+      "filter_window": [
+        "2026-06-26",
+        "2026-10-24"
+      ],
+      "test": [
+        "2026-10-24",
+        "2026-12-04"
+      ],
+      "primary": {
+        "threshold": 0.5,
+        "val_precision": 0.4465998444655664,
+        "val_signals": 23146,
+        "base_rate": 0.4483855068683624,
+        "train_rows": 204396,
+        "cutoff_rule": "precision"
+      },
+      "filter_calls": 880,
+      "test_calls": 9,
+      "filter_cut": 0.6211225390434265,
+      "filter_keep": 0.3,
+      "filter_pick_table": [
+        {
+          "keep": 0.3,
+          "n": 88,
+          "avg_ret": 0.0055007269544227,
+          "hit": 0.7727272727272727,
+          "cut": 0.6211225390434265
+        },
+        {
+          "keep": 0.4,
+          "n": 118,
+          "avg_ret": 0.0037911514652675692,
+          "hit": 0.7033898305084746,
+          "cut": 0.5401436686515808
+        },
+        {
+          "keep": 0.5,
+          "n": 147,
+          "avg_ret": 0.0027563316151496937,
+          "hit": 0.673469387755102,
+          "cut": 0.4856361448764801
+        },
+        {
+          "keep": 0.6,
+          "n": 176,
+          "avg_ret": 0.0015699986060099258,
+          "hit": 0.625,
+          "cut": 0.4301043748855591
+        },
+        {
+          "keep": 0.7,
+          "n": 206,
+          "avg_ret": 0.000954745112183944,
+          "hit": 0.6019417475728155,
+          "cut": 0.3405013680458069
+        },
+        {
+          "keep": 0.8,
+          "n": 235,
+          "avg_ret": 0.000387451613554718,
+          "hit": 0.5702127659574469,
+          "cut": 0.27719300985336304
+        },
+        {
+          "keep": 0.9,
+          "n": 265,
+          "avg_ret": 0.00011941363157180228,
+          "hit": 0.5433962264150943,
+          "cut": 0.18410223722457886
+        },
+        {
+          "keep": 1.0,
+          "n": 294,
+          "avg_ret": -0.0003926481450292584,
+          "hit": 0.5068027210884354,
+          "cut": 0.0
+        }
+      ],
+      "filter_importance": {
+        "dow": 0.11199137568473816,
+        "ret_30": 0.09872829914093018,
+        "adx": 0.09433899819850922,
+        "macd_rel": 0.08980671316385269,
+        "minute": 0.07873715460300446,
+        "stock_day_ret": 0.07268798351287842,
+        "ret_5": 0.0712534710764885,
+        "bb_pct": 0.06026900187134743
+      },
+      "test_calls_kept": 4,
+      "calls_without_filter": {
+        "n": 9,
+        "hit_rate": 0.2222222222222222,
+        "avg_ret": -0.007467752715070386,
+        "profit_factor": 0.0712794618626993
+      },
+      "calls_with_filter": {
+        "n": 4,
+        "hit_rate": 0.0,
+        "avg_ret": -0.006392309770821503,
+        "profit_factor": 0.0
+      },
+      "account_without_filter": {
+        "trades": 2,
+        "wins": 1,
+        "losses": 1,
+        "hit_rate": 0.5,
+        "avg_win": 27.730009985678095,
+        "avg_loss": -223.2051220953366,
+        "break_even_hit": 0.889493313448332,
+        "profit_per_trade": -97.73755605482926,
+        "profit_factor": 0.12423554497926755,
+        "total_pnl": -195.4751121096585,
+        "total_return": -0.0019547511210965852,
+        "max_drawdown": -0.0022320512209534904,
+        "exits": {
+          "EOD": 2
+        }
+      },
+      "account_with_filter": {
+        "trades": 1,
+        "wins": 0,
+        "losses": 1,
+        "hit_rate": 0.0,
+        "avg_win": 0.0,
+        "avg_loss": -114.71428022345708,
+        "break_even_hit": 1.0,
+        "profit_per_trade": -114.71428022345708,
+        "profit_factor": 0.0,
+        "total_pnl": -114.71428022345708,
+        "total_return": -0.0011471428022345707,
+        "max_drawdown": -0.001147142802234602,
+        "exits": {
+          "EOD": 1
+        }
+      }
+    }
+  ],
+  "runtime_sec": 1333,
+  "disclaimer": "Independent personal project, not tied to any employer or agency. Public market data and paper money only. Backtest estimate with stated simplifications; not financial advice."
+}

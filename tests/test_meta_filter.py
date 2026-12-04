@@ -367,3 +367,44 @@ def test_sector_map_covers_dt100_universe():
     assert len(u) == 100 and all(s in sectors.SECTOR for s in u)
     assert sectors.sector_of('GOOG') == sectors.sector_of('GOOGL')     # same company, same bucket
     assert sectors.sector_of('ZZZZ') == 'other:ZZZZ'                   # unknown never blocked
+
+
+# ── buy window (10:00-14:00) and SPY comparison ─────────────────────────────
+def test_parse_window():
+    assert bm.parse_window('10:00-14:00') == (600, 840)        # 10*60, 14*60
+    with pytest.raises(ValueError):
+        bm.parse_window('14:00-10:00')
+
+
+def test_buy_window_uses_the_purchase_time_not_the_decision_bar():
+    # minute = minutes from 9:30 to the DECISION bar; the buy fills 15 min later
+    #   minute 15  -> decides 9:45, buys 10:00 -> IN  (start is inclusive)
+    #   minute 0   -> decides 9:30, buys 9:45  -> OUT
+    #   minute 255 -> decides 13:45, buys 14:00 -> OUT (end is exclusive)
+    #   minute 240 -> decides 13:30, buys 13:45 -> IN
+    #   minute 330 -> decides 15:00, buys 15:15 -> OUT
+    calls = pd.DataFrame({'minute': [15, 0, 255, 240, 330], 'sym': list('ABCDE')})
+    kept = bm.in_buy_window(calls, (600, 840))
+    assert list(kept['sym']) == ['A', 'D']
+    assert bm.in_buy_window(calls, None) is calls               # no window = untouched
+
+
+def test_spy_vs_bot_verdict():
+    # bot +4% with worst drop -2% -> 2.00 per unit; SPY +16% with -8% -> 2.00; not bigger -> FAIL
+    tie = bm.spy_vs_bot(0.16, -0.08, dict(trades=10, total_return=0.04, max_drawdown=-0.02))
+    assert '+2.00' in tie and tie.endswith('FAIL')
+    # bot +4% / -1% = 4.00 beats SPY 2.00 and made money -> PASS
+    assert bm.spy_vs_bot(0.16, -0.08, dict(trades=10, total_return=0.04, max_drawdown=-0.01)).endswith('PASS')
+    # losing money never passes, even with a tiny drop: -1% / -0.1% = -10 vs SPY -0.5
+    assert bm.spy_vs_bot(-0.05, -0.10, dict(trades=5, total_return=-0.01, max_drawdown=-0.001)).endswith('FAIL')
+
+
+def test_precision_trend():
+    # 4 periods: older half (40%+44%)/2 = 42%, newer half (50%+54%)/2 = 52%, change +10% -> RISING
+    line, ch = bm.precision_trend([0.40, 0.44, 0.50, 0.54])
+    assert round(ch, 4) == 0.10 and line.endswith('RISING')
+    # 5 periods, middle (0.9) dropped: older (50+50)/2=50%, newer (49+49)/2=49%, -1% -> FLAT (within 2 pts)
+    line, ch = bm.precision_trend([0.50, 0.50, 0.90, 0.49, 0.49])
+    assert round(ch, 4) == -0.01 and line.endswith('FLAT')
+    # a period with no trades (None) is skipped
+    assert bm.precision_trend([None, 0.5])[1] is None

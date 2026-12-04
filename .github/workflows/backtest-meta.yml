@@ -8,7 +8,7 @@ on:
         description: "dt100, b1 or both"
         default: both
       variant:
-        description: "12m-<label: today|classicday|trade>[-3perday][-2hexit][-reentry], or all"
+        description: "12m|24m-<label: today|classicday|trade>[-3perday][-2hexit][-reentry][-win10to14], or all"
         default: all
   pull_request:
     paths: [backtest_meta.py, meta_filter.py, .github/workflows/backtest-meta.yml]
@@ -21,12 +21,12 @@ concurrency:
 jobs:
   backtest:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 300
     strategy:
       fail-fast: false
       matrix:
         bot: [dt100, b1]
-        variant: [12m-classicday, 12m-trade, 12m-trade-3perday, 12m-trade-reentry]
+        variant: [12m-classicday, 12m-trade, 12m-trade-3perday, 12m-trade-reentry, 24m-today, 24m-trade-reentry, 24m-trade-reentry-win10to14]
     steps:
       - name: Skip bots not asked for
         id: want
@@ -54,8 +54,11 @@ jobs:
           ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
           VARIANT: ${{ matrix.variant }}
         run: |
-          # 12 months of tests = 9 back-to-back periods of 41 days
-          ARGS="--folds 9 --fold-days 41 --tag $VARIANT"
+          # 12 months of tests = 9 back-to-back periods of 41 days; 24 months = 18 periods
+          case "$VARIANT" in
+            24m*) ARGS="--folds 18 --fold-days 41 --tag $VARIANT" ;;
+            *) ARGS="--folds 9 --fold-days 41 --tag $VARIANT" ;;
+          esac
           case "$VARIANT" in
             *3perday*) ARGS="$ARGS --cutoff rate --per-day 3" ;;
           esac
@@ -68,6 +71,9 @@ jobs:
           esac
           case "$VARIANT" in
             *reentry*) ARGS="$ARGS --reentry-rules" ;;
+          esac
+          case "$VARIANT" in
+            *win10to14*) ARGS="$ARGS --buy-window 10:00-14:00" ;;
           esac
           python backtest_meta.py --bot ${{ matrix.bot }} $ARGS | tee state/backtest_meta_${{ matrix.bot }}_${VARIANT}.txt
       - name: Save results

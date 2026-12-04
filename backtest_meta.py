@@ -108,6 +108,25 @@ def prep(sym, raw, ctx, sym_id, label='classic', max_hold=None):
     return df
 
 
+def parse_window(text):
+    """'10:00-14:00' -> (600, 840): buy-time limits in minutes since midnight (Eastern)."""
+    a, b = text.split('-')
+    to_min = lambda s: int(s.split(':')[0]) * 60 + int(s.split(':')[1])
+    start, end = to_min(a), to_min(b)
+    if not start < end:
+        raise ValueError(f'buy window start must be before end: {text}')
+    return start, end
+
+
+def in_buy_window(calls, window):
+    """Keep only BUY calls whose purchase (the bar AFTER the decision bar) falls inside the window.
+    calls['minute'] = minutes from 9:30 to the decision bar; the buy fills 15 minutes later."""
+    if window is None or calls.empty:
+        return calls
+    buy_min = mf.OPEN_MINUTE + calls['minute'] + 15
+    return calls[(buy_min >= window[0]) & (buy_min < window[1])].reset_index(drop=True)
+
+
 def train_primary(train, cutoff='precision', trade_ids=None, per_day=3):
     """Same models and settings as train_model(): XGB + LGB, 60/40 blend.
     cutoff='precision' = the live rule (best precision); 'expectancy' = most money per call."""
@@ -148,6 +167,33 @@ def train_primary(train, cutoff='precision', trade_ids=None, per_day=3):
         info.update(threshold=th, val_calls_per_day=per,
                     val_precision=float(precision_score(yv, (pv >= th).astype(int), zero_division=0)))
     return blend, info
+
+
+def precision_trend(hits):
+    """Precision (share of trades that made money) per test period, oldest first, and whether it
+    is going up: average of the newer half minus the older half (middle period dropped when odd)."""
+    hits = [h for h in hits if h is not None]
+    if len(hits) < 2:
+        return 'Precision trend: not enough periods', None
+    half = len(hits) // 2
+    change = float(np.mean(hits[-half:]) - np.mean(hits[:half]))
+    word = 'RISING' if change > 0.02 else 'FALLING' if change < -0.02 else 'FLAT'
+    return (f'Precision by period (oldest -> newest): ' + ', '.join(f'{h:.0%}' for h in hits) +
+            f' | older half {np.mean(hits[:half]):.1%} -> newer half {np.mean(hits[-half:]):.1%} '
+            f'({change:+.1%}) -> {word}'), change
+
+
+def spy_vs_bot(spy_ret, spy_dd, acct):
+    """One line: return per unit of worst drop (return / |max drawdown|), bot vs SPY buy & hold.
+    Bigger is better. The bot passes only if it beats SPY on this AND makes money."""
+    if spy_ret is None or not acct.get('trades'):
+        return 'SPY comparison: not enough data'
+    ratio = lambda r, d: r / abs(d) if d else float('inf')
+    bot_r, bot_d = acct['total_return'], acct['max_drawdown']
+    b, s = ratio(bot_r, bot_d), ratio(spy_ret, spy_dd)
+    verdict = 'PASS' if (bot_r > 0 and b > s) else 'FAIL'
+    return (f'Return per unit of worst drop: bot {b:+.2f} ({bot_r:+.2%} / {bot_d:.2%}) vs SPY {s:+.2f} '
+            f'({spy_ret:+.2%} / {spy_dd:.2%}) -> {verdict}')
 
 
 def stats(trades, start_equity=100_000.0):
@@ -311,9 +357,12 @@ def main():
     ap.add_argument('--compare-ranking', action='store_true',
                     help='also compare how the one buy per bar is picked: confidence vs expected profit, '
                          'each with and without a max-2-per-sector rule (no filter, same calls)')
+    ap.add_argument('--buy-window', default=None,
+                    help='only buy inside this Eastern-time window, e.g. 10:00-14:00 (sells still run all day)')
     ap.add_argument('--fake', action='store_true', help='offline self-test on random data')
     ap.add_argument('--out', default=None)
     a = ap.parse_args()
+    window = parse_window(a.buy_window) if a.buy_window else None
     t_start = time.time()
 
     if a.bot == 'dt100':
@@ -364,8 +413,8 @@ def main():
             w['p'] = blend(w[bot.FEATURES + ['sym_id']])
             meta_c += mf.candidates_for_symbol(s, w[w.index < T0], pinfo['threshold'], bear, max_hold=a.max_hold_bars)
             test_c += mf.candidates_for_symbol(s, w[w.index >= T0], pinfo['threshold'], bear, max_hold=a.max_hold_bars)
-        meta_c = mf.add_market_context(pd.DataFrame(meta_c), spy_raw, len(trade_syms))
-        test_c = mf.add_market_context(pd.DataFrame(test_c), spy_raw, len(trade_syms))
+        meta_c = in_buy_window(mf.add_market_context(pd.DataFrame(meta_c), spy_raw, len(trade_syms)), window)
+        test_c = in_buy_window(mf.add_market_context(pd.DataFrame(test_c), spy_raw, len(trade_syms)), window)
         if not test_c.empty:
             test_c['exp'] = add_expectancy(test_c, meta_c)    # learned from the filter window only
 
@@ -402,6 +451,10 @@ def main():
     filt_trades = portfolio(T[T['keep']], per_day=a.per_day if a.cutoff == 'rate' else None, reentry_rules=a.reentry_rules) if not T.empty else []
     spy_rth = spy_raw[(spy_raw.index >= end - pd.Timedelta(days=a.folds * a.fold_days))]
     spy_ret = float(spy_rth['close'].iloc[-1] / spy_rth['open'].iloc[0] - 1) if len(spy_rth) else None
+    spy_dd = None
+    if len(spy_rth):
+        spy_daily = spy_rth['close'].resample('1D').last().dropna()
+        spy_dd = float((spy_daily / spy_daily.cummax() - 1).min())
 
     # per-fold portfolio comparison (did the filter help in this period?)
     for f in folds:
@@ -410,6 +463,8 @@ def main():
         f['account_with_filter'] = stats(portfolio(Tf[Tf['keep']], per_day=a.per_day if a.cutoff == 'rate' else None, reentry_rules=a.reentry_rules)) if not Tf.empty else dict(trades=0)
     helped = sum(1 for f in folds if f['account_with_filter'].get('trades', 0) and
                  f['account_with_filter'].get('profit_per_trade', -1e9) > f['account_without_filter'].get('profit_per_trade', -1e9))
+
+    trend_line, trend_change = precision_trend([f['account_without_filter'].get('hit_rate') for f in folds])
 
     ranking = None
     if a.compare_ranking and not T.empty:
@@ -444,10 +499,12 @@ def main():
 
     report = dict(
         bot=a.bot, fake_data=a.fake, generated=pd.Timestamp.now(tz='America/New_York').isoformat(timespec='seconds'),
-        settings=dict(label=a.label, cutoff=a.cutoff, per_day=a.per_day if a.cutoff == 'rate' else None, reentry_rules=a.reentry_rules, max_hold_bars=a.max_hold_bars, train_days=train_days, meta_days=a.meta_days, fold_days=a.fold_days, folds=a.folds,
+        settings=dict(label=a.label, cutoff=a.cutoff, per_day=a.per_day if a.cutoff == 'rate' else None, reentry_rules=a.reentry_rules, max_hold_bars=a.max_hold_bars, buy_window=a.buy_window, train_days=train_days, meta_days=a.meta_days, fold_days=a.fold_days, folds=a.folds,
                       cost_per_side=mf.COST_PER_SIDE, traded_symbols=len(trade_syms), training_symbols=len(data)),
         test_period=[folds[0]['test'][0], folds[-1]['test'][1]] if folds else None,
         spy_buy_hold_return=spy_ret,
+        spy_max_drawdown=spy_dd,
+        precision_change_newer_vs_older_half=trend_change,
         calls_without_filter=cand_stats(T), calls_with_filter=cand_stats(T[T['keep']]) if not T.empty else dict(n=0),
         account_without_filter=stats(base_trades), account_with_filter=stats(filt_trades),
         folds_where_filter_helped=f'{helped} of {len(folds)}',
@@ -479,6 +536,11 @@ def main():
     print(line('Without filter', report['account_without_filter']))
     print(line('With filter', report['account_with_filter']))
     print('Filter helped profit per trade in', report['folds_where_filter_helped'], 'test periods')
+    print(trend_line)
+    print(spy_vs_bot(spy_ret, spy_dd, report['account_without_filter']))
+    if base_trades:
+        hrs = pd.Series([pd.Timestamp(t['entry_t']).hour for t in base_trades]).value_counts().sort_index()
+        print('Buys by hour (no filter):', ', '.join(f'{h}:00 {n}' for h, n in hrs.items()))
     if ranking:
         pd.concat(rank_trades).to_csv(out.with_name(out.stem + '_ranking_trades.csv'), index=False)
         print('\n=== HOW THE ONE BUY PER BAR IS PICKED (no filter, same calls, same exits)')

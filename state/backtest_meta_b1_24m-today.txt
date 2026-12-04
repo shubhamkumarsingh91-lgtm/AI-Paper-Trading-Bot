@@ -1,0 +1,29 @@
+Backtest b1: 17 training symbols, 5 traded, 1803 calendar days of 15-min bars
+  loaded 17 symbols in 144s
+  fold 1: test ['2024-11-26', '2025-01-06'] | cutoff 0.58 (val precision 36.2% vs base 26.2%) | calls 74 -> kept 32 (keep 30%)
+  fold 2: test ['2025-01-06', '2025-02-16'] | cutoff 0.58 (val precision 34.4% vs base 25.8%) | calls 201 -> kept 153 (keep 70%)
+  fold 3: test ['2025-02-16', '2025-03-29'] | cutoff 0.58 (val precision 36.3% vs base 26.7%) | calls 17 -> kept 12 (keep 50%)
+  fold 4: test ['2025-03-29', '2025-05-09'] | cutoff 0.60 (val precision 36.9% vs base 26.4%) | calls 53 -> kept 53 (keep 90%)
+  fold 5: test ['2025-05-09', '2025-06-19'] | cutoff 0.64 (val precision 36.4% vs base 26.1%) | calls 50 -> kept 50 (keep 100%)
+  fold 6: test ['2025-06-19', '2025-07-30'] | cutoff 0.64 (val precision 41.3% vs base 26.7%) | calls 24 -> kept 24 (keep 100%)
+  fold 7: test ['2025-07-30', '2025-09-09'] | cutoff 0.66 (val precision 44.8% vs base 26.5%) | calls 5 -> kept 5 (keep 100%)
+  fold 8: test ['2025-09-09', '2025-10-20'] | cutoff 0.66 (val precision 39.0% vs base 27.9%) | calls 5 -> kept 5 (keep 100%)
+  fold 9: test ['2025-10-20', '2025-11-30'] | cutoff 0.66 (val precision 40.7% vs base 28.1%) | calls 16 -> kept 16 (keep 100%)
+  fold 10: test ['2025-11-30', '2026-01-10'] | cutoff 0.62 (val precision 35.8% vs base 27.5%) | calls 126 -> kept 82 (keep 60%)
+  fold 11: test ['2026-01-10', '2026-02-20'] | cutoff 0.60 (val precision 36.8% vs base 26.7%) | calls 154 -> kept 154 (keep 100%)
+  fold 12: test ['2026-02-20', '2026-04-02'] | cutoff 0.62 (val precision 38.8% vs base 25.6%) | calls 10 -> kept 10 (keep 100%)
+  fold 13: test ['2026-04-02', '2026-05-13'] | cutoff 0.64 (val precision 43.5% vs base 25.7%) | calls 71 -> kept 71 (keep 100%)
+  fold 14: test ['2026-05-13', '2026-06-23'] | cutoff 0.66 (val precision 45.4% vs base 25.0%) | calls 24 -> kept 24 (keep 100%)
+  fold 15: test ['2026-06-23', '2026-08-03'] | cutoff 0.66 (val precision 43.4% vs base 25.3%) | calls 11 -> kept 11 (keep 100%)
+  fold 16: test ['2026-08-03', '2026-09-13'] | cutoff 0.66 (val precision 40.7% vs base 25.5%) | calls 34 -> kept 34 (keep 100%)
+  fold 17: test ['2026-09-13', '2026-10-24'] | cutoff 0.62 (val precision 37.8% vs base 26.7%) | calls 114 -> kept 42 (keep 60%)
+  fold 18: test ['2026-10-24', '2026-12-04'] | cutoff 0.68 (val precision 36.0% vs base 27.1%) | calls 4 -> kept 4 (keep 100%)
+
+=== RESULT ['2024-11-26', '2026-12-04'] (SPY buy & hold +26.30%)
+Without filter   trades  294 | hit 37.4% (break-even 51.0%) | avg win $50 / loss $-52 | per trade $-13.77 | PF 0.58 | total -4.05% | max DD -4.85%
+With filter      trades  261 | hit 37.2% (break-even 51.4%) | avg win $52 / loss $-55 | per trade $-15.11 | PF 0.56 | total -3.94% | max DD -4.51%
+Filter helped profit per trade in 2 of 18 test periods
+Precision by period (oldest -> newest): 50%, 29%, 0%, 38%, 33%, 27%, 0%, 33%, 43%, 55%, 34%, 67%, 35%, 20%, 20%, 29%, 52%, 0% | older half 28.2% -> newer half 34.5% (+6.4%) -> RISING
+Return per unit of worst drop: bot -0.84 (-4.05% / -4.85%) vs SPY +1.40 (+26.30% / -18.84%) -> FAIL
+Buys by hour (no filter): 9:00 2, 10:00 12, 11:00 11, 12:00 3, 13:00 2, 14:00 164, 15:00 100
+Saved state/backtest_meta_b1_24m-today.json and state/backtest_meta_b1_24m-today_trades.csv (259s)

@@ -1,27 +1,24 @@
-Backtest b1: 14 training symbols, 5 traded, 1434 calendar days of 15-min bars
-  skip AMD: {"message": "too many requests."}
-
-  skip AVGO: {"message": "too many requests."}
-
-  skip PANW: {"message": "too many requests."}
-
+Backtest b1: 17 training symbols, 5 traded, 1434 calendar days of 15-min bars
   skip SOFI: {"message": "too many requests."}
 
-  skip MSTR: {"message": "too many requests."}
+  skip SNOW: {"message": "too many requests."}
 
-  loaded 9 symbols in 865s
-  fold 1: test ['2025-10-19', '2025-11-28'] | cutoff 0.58 (val precision 48.9% vs base 44.8%) | calls 48 -> kept 48 (keep 30%)
-  fold 2: test ['2025-11-28', '2026-01-08'] | cutoff 0.64 (val precision 53.4% vs base 45.6%) | calls 6 -> kept 6 (keep 100%)
-  fold 3: test ['2026-01-08', '2026-02-18'] | cutoff 0.66 (val precision 56.5% vs base 46.0%) | calls 1 -> kept 1 (keep 100%)
-  fold 4: test ['2026-02-18', '2026-04-01'] | cutoff 0.64 (val precision 55.4% vs base 44.5%) | calls 0 -> kept 0 (keep 100%)
-  fold 5: test ['2026-04-01', '2026-05-12'] | cutoff 0.66 (val precision 50.8% vs base 43.9%) | calls 5 -> kept 5 (keep 100%)
-  fold 6: test ['2026-05-12', '2026-06-22'] | cutoff 0.50 (val precision 47.4% vs base 44.4%) | calls 190 -> kept 110 (keep 60%)
-  fold 7: test ['2026-06-22', '2026-08-02'] | cutoff 0.62 (val precision 47.4% vs base 44.1%) | calls 13 -> kept 13 (keep 100%)
-  fold 8: test ['2026-08-02', '2026-09-12'] | cutoff 0.64 (val precision 47.4% vs base 42.6%) | calls 22 -> kept 22 (keep 100%)
-  fold 9: test ['2026-09-12', '2026-10-23'] | cutoff 0.62 (val precision 52.2% vs base 44.1%) | calls 5 -> kept 5 (keep 100%)
+  loaded 15 symbols in 1006s
+  fold 1: test ['2025-11-30', '2026-01-10'] | cutoff 0.64 (val precision 60.7% vs base 45.7%) | calls 0 -> kept 0 (keep 100%)
+  fold 2: test ['2026-01-10', '2026-02-20'] | cutoff 0.64 (val precision 52.3% vs base 46.6%) | calls 2 -> kept 2 (keep 100%)
+  fold 3: test ['2026-02-20', '2026-04-02'] | cutoff 0.62 (val precision 47.9% vs base 45.2%) | calls 0 -> kept 0 (keep 100%)
+  fold 4: test ['2026-04-02', '2026-05-13'] | cutoff 0.58 (val precision 46.6% vs base 44.8%) | calls 116 -> kept 116 (keep 30%)
+  fold 5: test ['2026-05-13', '2026-06-23'] | cutoff 0.50 (val precision 46.8% vs base 44.6%) | calls 620 -> kept 226 (keep 30%)
+  fold 6: test ['2026-06-23', '2026-08-03'] | cutoff 0.50 (val precision 46.0% vs base 44.1%) | calls 328 -> kept 63 (keep 30%)
+  fold 7: test ['2026-08-03', '2026-09-13'] | cutoff 0.54 (val precision 45.6% vs base 43.2%) | calls 290 -> kept 290 (keep 100%)
+  fold 8: test ['2026-09-13', '2026-10-24'] | cutoff 0.56 (val precision 49.2% vs base 45.9%) | calls 114 -> kept 114 (keep 80%)
+  fold 9: test ['2026-10-24', '2026-12-04'] | cutoff 0.54 (val precision 46.0% vs base 45.1%) | calls 15 -> kept 6 (keep 30%)
 
-=== RESULT ['2025-10-19', '2026-10-23'] (SPY buy & hold +15.93%)
-Without filter   trades   52 | hit 55.8% (break-even 51.0%) | avg win $117 / loss $-122 | per trade $11.36 | PF 1.21 | total +0.59% | max DD -0.78%
-With filter      trades   49 | hit 59.2% (break-even 49.8%) | avg win $124 / loss $-123 | per trade $23.08 | PF 1.46 | total +1.13% | max DD -0.69%
-Filter helped profit per trade in 1 of 9 test periods
-Saved state/backtest_meta_b1_12m-trade.json and state/backtest_meta_b1_12m-trade_trades.csv (893s)
+=== RESULT ['2025-11-30', '2026-12-04'] (SPY buy & hold +10.16%)
+Without filter   trades  264 | hit 49.6% (break-even 51.6%) | avg win $115 / loss $-123 | per trade $-4.60 | PF 0.93 | total -1.21% | max DD -6.12%
+With filter      trades  193 | hit 49.2% (break-even 50.4%) | avg win $113 / loss $-115 | per trade $-2.76 | PF 0.95 | total -0.53% | max DD -4.49%
+Filter helped profit per trade in 2 of 9 test periods
+Precision by period (oldest -> newest): 100%, 67%, 52%, 43%, 43%, 48%, 67% | older half 73.0% -> newer half 52.5% (-20.5%) -> FALLING
+Return per unit of worst drop: bot -0.20 (-1.21% / -6.12%) vs SPY +0.93 (+10.16% / -10.96%) -> FAIL
+Buys by hour (no filter): 9:00 36, 10:00 101, 11:00 58, 12:00 24, 13:00 29, 14:00 8, 15:00 8
+Saved state/backtest_meta_b1_12m-trade.json and state/backtest_meta_b1_12m-trade_trades.csv (1059s)

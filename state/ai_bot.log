@@ -39359,3 +39359,23 @@ symbols
 ── Scan #1 | $98,852.23 equity | 0/5 positions | Model: 50.1% ──
 2026-12-07 14:40:59,901 [INFO]   ⏰ Before 9:45 ET — opening noise, no new buys yet
 2026-12-07 14:40:59,901 [INFO] Run complete — state saved
+2026-12-07 14:50:58,218 [INFO] Run mode: SCAN
+2026-12-07 14:50:58,219 [INFO] 📚 Loaded 14 trades from history
+2026-12-07 14:50:58,219 [INFO] Runtime state restored — watchlist ['AMD', 'GS', 'FCX', 'TSLA', 'DAL']
+2026-12-07 14:50:58,227 [INFO] 📦 Model loaded (XGB + LGB) — accuracy=50.1%  precision=30.2%  walk-forward=31.1%  threshold=0.68  trained=2026-12-05
+2026-12-07 14:50:58,232 [INFO] 🧪 Meta filter loaded (shadow): keep top 80%, cut 0.41, trained 2026-12-04
+2026-12-07 14:50:58,550 [INFO] 
+── Scan #1 | $98,852.23 equity | 0/5 positions | Model: 50.1% ──
+2026-12-07 14:50:59,368 [INFO]   [AMD] ML BUY  xgb=0.64 lgb=0.66 ens=0.65 | Drivers: hour_cos=-0.707, atr_pct=0.011, hour=9.000
+2026-12-07 14:50:59,468 [INFO]   AMD  : HOLD score=-0.028 ml=65% tv=STRONG_SELL     rsi=20 vol×4.1
+2026-12-07 14:50:59,630 [INFO]   [GS] ML BUY  xgb=0.67 lgb=0.71 ens=0.68 | Drivers: hour_cos=-0.707, atr_pct=0.004, hour=9.000
+2026-12-07 14:50:59,723 [INFO]   GS   : ⛔ BUY BLOCKED — AI 68% cleared its 68% cutoff, but: price is below its 50-bar trend average; TradingView says STRONG SELL
+2026-12-07 14:50:59,724 [INFO]   GS   : HOLD score=+0.004 ml=68% tv=STRONG_SELL     rsi=27 vol×1.6
+2026-12-07 14:50:59,934 [INFO]   [FCX] ML BUY  xgb=0.64 lgb=0.60 ens=0.62 | Drivers: hour_cos=-0.707, atr_pct=0.005, hour=9.000
+2026-12-07 14:51:00,014 [INFO]   FCX  : HOLD score=-0.059 ml=62% tv=STRONG_SELL     rsi=23 vol×2.2
+2026-12-07 14:51:00,252 [INFO]   [TSLA] ML BUY  xgb=0.57 lgb=0.59 ens=0.58 | Drivers: hour_cos=-0.707, atr_pct=0.014, hour=9.000
+2026-12-07 14:51:00,371 [INFO]   TSLA : HOLD score=-0.105 ml=58% tv=STRONG_SELL     rsi=8 vol×12.7
+2026-12-07 14:51:00,541 [INFO]   [DAL] ML BUY  xgb=0.60 lgb=0.64 ens=0.61 | Drivers: hour_cos=-0.707, atr_pct=0.003, hour=9.000
+2026-12-07 14:51:00,619 [INFO]   DAL  : HOLD score=-0.067 ml=61% tv=STRONG_SELL     rsi=19 vol×4.5
+2026-12-07 14:51:00,619 [INFO]   No actionable signal this scan
+2026-12-07 14:51:00,620 [INFO] Run complete — state saved

@@ -43449,3 +43449,24 @@ symbols
 2026-12-11 20:30:52,743 [INFO]   DAL  : HOLD score=-0.045 ml=63% tv=NEUTRAL         rsi=25 vol×0.9
 2026-12-11 20:30:52,743 [INFO]   No actionable signal this scan
 2026-12-11 20:30:52,743 [INFO] Run complete — state saved
+2026-12-11 20:40:59,861 [INFO] Run mode: SCAN
+2026-12-11 20:40:59,862 [INFO] 📚 Loaded 14 trades from history
+2026-12-11 20:40:59,862 [INFO] Runtime state restored — watchlist ['AMD', 'GS', 'FCX', 'TSLA', 'DAL']
+2026-12-11 20:40:59,876 [INFO] 📦 Model loaded (XGB + LGB) — accuracy=49.9%  precision=30.1%  walk-forward=31.1%  threshold=0.68  trained=2026-12-11
+2026-12-11 20:40:59,879 [INFO] 🧪 Meta filter loaded (shadow): keep top 50%, cut 0.50, trained 2026-12-08
+2026-12-11 20:41:00,279 [INFO] 
+── Scan #1 | $98,852.23 equity | 0/5 positions | Model: 49.9% ──
+2026-12-11 20:41:02,013 [INFO]   [AMD] ML BUY  xgb=0.65 lgb=0.64 ens=0.65 | Drivers: hour_cos=-0.707, atr_pct=0.006, hour=15.000
+2026-12-11 20:41:02,139 [INFO]   AMD  : HOLD score=-0.034 ml=65% tv=SELL            rsi=33 vol×1.0
+2026-12-11 20:41:02,280 [INFO]   [GS] ML BUY  xgb=0.67 lgb=0.68 ens=0.68 | Drivers: hour_cos=-0.707, atr_pct=0.002, hour=15.000
+2026-12-11 20:41:02,398 [INFO]   GS   : HOLD score=-0.004 ml=68% tv=STRONG_SELL     rsi=32 vol×1.9
+2026-12-11 20:41:02,621 [INFO]   [FCX] ML BUY  xgb=0.72 lgb=0.74 ens=0.72 | Drivers: hour_cos=-0.707, atr_pct=0.003, hour=15.000
+2026-12-11 20:41:02,743 [INFO]   FCX  : ⛔ BUY BLOCKED — AI 72% cleared its 68% cutoff, but: price is below its 50-bar trend average
+2026-12-11 20:41:02,743 [INFO]   FCX  : HOLD score=+0.045 ml=72% tv=SELL            rsi=41 vol×1.5
+2026-12-11 20:41:03,005 [INFO]   [TSLA] ML BUY  xgb=0.68 lgb=0.71 ens=0.69 | Drivers: hour_cos=-0.707, atr_pct=0.005, hour=15.000
+2026-12-11 20:41:03,130 [INFO]   TSLA : ⛔ BUY BLOCKED — AI 69% cleared its 68% cutoff, but: price is below its 50-bar trend average
+2026-12-11 20:41:03,130 [INFO]   TSLA : HOLD score=+0.009 ml=69% tv=SELL            rsi=65 vol×0.8
+2026-12-11 20:41:03,333 [INFO]   [DAL] ML BUY  xgb=0.63 lgb=0.64 ens=0.63 | Drivers: hour_cos=-0.707, atr_pct=0.004, hour=15.000
+2026-12-11 20:41:03,458 [INFO]   DAL  : HOLD score=-0.045 ml=63% tv=BUY             rsi=25 vol×0.9
+2026-12-11 20:41:03,458 [INFO]   No actionable signal this scan
+2026-12-11 20:41:03,458 [INFO] Run complete — state saved

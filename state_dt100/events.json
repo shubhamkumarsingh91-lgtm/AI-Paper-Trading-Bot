@@ -1,6 +1,6 @@
 {
 "bot": "b3",
-"generated": "2026-12-11T20:01:22Z",
+"generated": "2026-12-11T20:11:34Z",
 "events": [
 {
 "t": "2026-10-27T19:55:00Z",
@@ -225,21 +225,6 @@
 "place": "vault",
 "kind": "balance",
 "text": "Day’s closing balance: $100,340 (+0.34% since its first recorded day; the market (SPY) -5.82%)."
-},
-{
-"t": "2026-12-10T16:11:03Z",
-"bot": "b3",
-"place": "floor",
-"kind": "scan",
-"text": "Scanned 100 stocks (holding 0 of 5 positions, balance $100,340). None cleared its 66% confidence bar (closest: AMD 63%).",
-"count": 100
-},
-{
-"t": "2026-12-10T16:11:03Z",
-"bot": "b3",
-"place": "floor",
-"kind": "hold",
-"text": "No buy this time: nothing reached its 66% confidence bar."
 },
 {
 "t": "2026-12-10T16:21:02Z",
@@ -1183,6 +1168,22 @@
 },
 {
 "t": "2026-12-11T20:01:21Z",
+"bot": "b3",
+"place": "floor",
+"kind": "skip",
+"text": "Picked DAL (just under 67.7% confident) but skipped it: in a falling market it needs 68.0% before buying.",
+"symbol": "DAL"
+},
+{
+"t": "2026-12-11T20:11:08Z",
+"bot": "b3",
+"place": "floor",
+"kind": "scan",
+"text": "Scanned 100 stocks (holding 0 of 5 positions, balance $100,340). 2 passed all its checks: MU 68%, DAL 68%.",
+"count": 100
+},
+{
+"t": "2026-12-11T20:11:33Z",
 "bot": "b3",
 "place": "floor",
 "kind": "skip",

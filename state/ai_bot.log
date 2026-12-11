@@ -42631,3 +42631,72 @@ symbols
 ── Scan #1 | $98,852.23 equity | 0/5 positions | Model: 50.2% ──
 2026-12-10 20:51:51,193 [INFO]   ⏰ After 15:45 ET — no new buys today
 2026-12-10 20:51:51,194 [INFO] Run complete — state saved
+2026-12-11 05:05:58,513 [INFO] Run mode: RETRAIN
+2026-12-11 05:05:58,513 [INFO] 📚 Loaded 14 trades from history
+2026-12-11 05:05:58,514 [INFO] Runtime state restored — watchlist ['AMD', 'GS', 'FCX', 'TSLA', 'DAL']
+2026-12-11 05:05:58,514 [INFO] 
+════════════════════════════════════════════════════════════
+🌙 NIGHTLY SELF-LEARNING RETRAIN
+════════════════════════════════════════════════════════════
+2026-12-11 05:05:58,514 [INFO]   Total trades ever: 7
+2026-12-11 05:05:58,514 [INFO]   Win rate:          42.9%
+2026-12-11 05:05:58,514 [INFO]   Cumulative P&L:    $-472.65
+2026-12-11 05:05:58,514 [INFO]   Old accuracy:      0.0%
+2026-12-11 05:05:58,514 [INFO] 🧠 Nightly retrain — fetching 900 days x 17 stocks...
+2026-12-11 05:05:58,514 [INFO]    Training universe: NVDA, AMD, AVGO, PANW, CRWD, SOFI, PYPL, PLTR, SNOW, TSLA, MSTR, SPY, QQQ, SOXX, GS, FCX, DAL
+2026-12-11 05:05:58,514 [INFO]    Trading watchlist: AMD, GS, FCX, TSLA, DAL
+2026-12-11 05:05:58,514 [INFO]   Fetching SPY market context...
+2026-12-11 05:06:02,973 [INFO]   SPY context: 18,236 bars loaded
+2026-12-11 05:06:07,266 [INFO]   ok NVDA: 18,393 bars | bullish rate 27.6%
+2026-12-11 05:06:10,368 [INFO]   ok AMD: 16,792 bars | bullish rate 29.5%
+2026-12-11 05:06:14,236 [INFO]   ok AVGO: 16,840 bars | bullish rate 29.0%
+2026-12-11 05:06:17,914 [INFO]   ok PANW: 15,807 bars | bullish rate 28.1%
+2026-12-11 05:06:20,645 [INFO]   ok CRWD: 15,760 bars | bullish rate 31.2%
+2026-12-11 05:06:23,715 [INFO]   ok SOFI: 16,831 bars | bullish rate 31.0%
+2026-12-11 05:06:26,985 [INFO]   ok PYPL: 15,869 bars | bullish rate 25.0%
+2026-12-11 05:06:31,073 [INFO]   ok PLTR: 16,851 bars | bullish rate 30.4%
+2026-12-11 05:06:33,443 [INFO]   ok SNOW: 15,831 bars | bullish rate 29.0%
+2026-12-11 05:06:36,954 [INFO]   ok TSLA: 17,460 bars | bullish rate 29.3%
+2026-12-11 05:06:40,426 [INFO]   ok MSTR: 16,455 bars | bullish rate 28.6%
+2026-12-11 05:06:43,751 [INFO]   ok SPY: 18,017 bars | bullish rate 10.0%
+2026-12-11 05:06:47,116 [INFO]   ok QQQ: 19,699 bars | bullish rate 15.6%
+2026-12-11 05:06:49,563 [INFO]   ok SOXX: 17,140 bars | bullish rate 26.8%
+2026-12-11 05:06:52,564 [INFO]   ok GS: 15,407 bars | bullish rate 25.0%
+2026-12-11 05:06:56,284 [INFO]   ok FCX: 15,826 bars | bullish rate 28.0%
+2026-12-11 05:06:59,150 [INFO]   ok DAL: 15,808 bars | bullish rate 27.2%
+2026-12-11 05:06:59,461 [INFO]   Self-learning (fixed): 7 real trade(s) applied, 1 row each
+2026-12-11 05:06:59,463 [INFO]   Total: 284,786 samples | Bullish rate: 26.4%
+2026-12-11 05:06:59,465 [INFO]   Real-trade upweighting: 7 row(s) weighted 8.0x so the model actually notices them
+2026-12-11 05:06:59,465 [INFO]   Time weights: oldest=0.02  newest=1.00
+2026-12-11 05:06:59,466 [INFO]   Class balance: 75,049 BUY / 209,737 HOLD  scale_pos_weight=2.79
+2026-12-11 05:06:59,466 [INFO] Walk-Forward Validation (3 folds — no future leakage)...
+2026-12-11 05:07:01,115 [INFO]   Fold 1: train=170,871 test=42,718 | precision=32.3%  accuracy=50.3%  BUYs=27270/42718
+2026-12-11 05:07:02,564 [INFO]   Fold 2: train=213,589 test=34,174 | precision=31.8%  accuracy=47.3%  BUYs=23883/34174
+2026-12-11 05:07:04,665 [INFO]   Fold 3: train=247,763 test=37,023 | precision=29.0%  accuracy=49.2%  BUYs=23690/37023
+2026-12-11 05:07:04,665 [INFO]   Walk-forward avg precision: 31.1% <-- this is your REAL expected precision trading live
+2026-12-11 05:07:04,666 [INFO]   Walk-forward tree counts: [39, 19, 44] -> final models use 100 trees
+2026-12-11 05:07:04,666 [INFO]   Training XGBoost (final model)...
+2026-12-11 05:07:06,592 [INFO]   XGBoost: precision=30.1%  accuracy=49.9%
+2026-12-11 05:07:06,593 [INFO]   Prob spread: min=0.03 median=0.53 max=0.75 (all 0.50 = model broken)
+2026-12-11 05:07:06,594 [INFO]   Training LightGBM...
+2026-12-11 05:07:09,533 [INFO]   LightGBM: precision=30.0%  accuracy=51.0%
+2026-12-11 05:07:09,659 [INFO]   Ensemble: precision=30.1%  <-- live bot uses this
+2026-12-11 05:07:13,523 [INFO]   Meta filter: only 46 replayed BUY calls — need 60+, not trained this time
+2026-12-11 05:07:13,524 [INFO]   Calibrated decision threshold: 0.68 (precision 43.5% on 632 signals in validation) <-- live trading now uses this cutoff, not 0.5
+2026-12-11 05:07:13,528 [INFO]   Learning history: 219 retrain(s) recorded -> state/learning_history.json
+2026-12-11 05:07:13,528 [INFO] 
+=== TRAINING COMPLETE ===
+  XGB precision:  30.1%
+  LGB precision:  30.0%
+  Walk-forward:   31.1%  <-- most honest number
+  Decision threshold: 0.68
+  Real trades folded in: 7  (total ever: 7)
+  Trend vs last retrain: precision -0.1pp, walk-forward +0.0pp
+  Top 5 drivers:  hour_cos, atr_pct, hour, hour_sin, bb_width
+  Weakest feats:  vol_surge, doji, spy_ret_1, spy_ret_5, spy_above_ema20
+  (weak features above 0.001 are still contributing — below means useless)
+2026-12-11 05:07:13,541 [INFO] Model saved -> state/ai_model.xgb
+2026-12-11 05:07:13,543 [INFO]   New accuracy:      49.9%
+2026-12-11 05:07:13,543 [INFO] ✅ Bot is smarter — ready for tomorrow
+════════════════════════════════════════════════════════════
+2026-12-11 05:07:13,545 [INFO] Run complete — state saved

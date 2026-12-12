@@ -1,0 +1,35 @@
+{
+  "_disclaimer": "Independent personal project, not tied to any employer or agency. Public market data and simulated money only. No internal or personal data (no SSNs/PHI).",
+  "_how_to_add_a_test": "Copy a block below, give it a new name, change what you want to test. 'settings' can change any UPPER_CASE setting of ai_trading_bot.py (e.g. MAX_POSITIONS, STOP_PCT, NO_NEW_BUYS_BEFORE). 'watchlist' swaps the stocks. 'drop_vetoes' removes Bot 2 safety vetoes (BELOW_EMA50, TOP_OF_BAND, RSI>78). Set 'active' to false to pause a test; its results stay.",
+  "cost_bps_per_side": 5,
+  "start_cash": 100000,
+  "min_trades_for_verdict": 30,
+  "candidates": [
+    {
+      "name": "control-bot2-copy",
+      "active": true,
+      "started": "2026-12-14",
+      "what": "An exact copy of Bot 2 (Day-Trade-100), same model, same rules.",
+      "why": "The yardstick. Every other test is compared with this copy, so all tests face the same market days and the same trading costs. Comparing it with live Bot 2 also shows how close the simulator is to Alpaca paper.",
+      "settings": {}
+    },
+    {
+      "name": "bot1-stocks-on-bot2-rules",
+      "active": true,
+      "started": "2026-12-14",
+      "what": "Bot 1's five stocks (AMD, GS, FCX, TSLA, DAL), traded with Bot 2's simpler buy rule and normal end-of-day exits.",
+      "why": "Bot 1 made only 7 trades in 7 weeks because its filters block almost every buy. Tests whether Bot 2's rule lets it trade enough to be judged.",
+      "watchlist": ["AMD", "GS", "FCX", "TSLA", "DAL"],
+      "settings": {}
+    },
+    {
+      "name": "bot2-no-ema50-veto",
+      "active": true,
+      "started": "2026-12-14",
+      "what": "Bot 2 without the 'price below its 50-day average' veto.",
+      "why": "That veto blocked most buys in the recent falling market. Tests whether the veto protects the bot or just stops it from trading.",
+      "drop_vetoes": ["BELOW_EMA50"],
+      "settings": {}
+    }
+  ]
+}

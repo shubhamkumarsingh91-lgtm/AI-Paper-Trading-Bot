@@ -9,6 +9,8 @@ Three automated trading bots that run on a schedule in GitHub Actions, each on i
 
 Every bot saves its memory (model, logs, scorecard) back into this repository after each run, so nothing is lost between runs.
 
+**Shadow Lab:** [scorecard for all three bots + shadow tests](shadow_lab/SCORECARD.md) · [how it works](shadow_lab/README.md)
+
 **Docs:** [Overview (PDF)](docs/Trading_Bot_Overview.pdf) · [Architecture](docs/ARCHITECTURE.md) · [Architecture (PDF)](docs/Trading_Bot_Architecture.pdf)
 
 ---

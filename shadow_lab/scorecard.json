@@ -1,0 +1,167 @@
+{
+ "updated": "2026-12-12T03:11:26+00:00",
+ "cost_bps_per_side": 5.0,
+ "live": [
+  {
+   "name": "Bot 1",
+   "what": "AI day trader, 5-stock watchlist (with overnight-winner exits).",
+   "kind": "live",
+   "stats": {
+    "trades": 7,
+    "pnl_reported": -472.65,
+    "est_costs": 64.71,
+    "pnl_after_costs": -537.36,
+    "wins": 3,
+    "losses": 4,
+    "win_rate": 0.4286,
+    "avg_win_pct": 0.00425,
+    "avg_loss_pct": 0.01369,
+    "win_loss_ratio": 0.311,
+    "profit_factor": 0.14,
+    "avg_pnl_per_trade": -76.77,
+    "avg_pct_per_trade": -0.006
+   },
+   "bot_return": -0.005,
+   "spy_return": -0.073,
+   "vs_spy": 0.068,
+   "start": "2026-10-22",
+   "end": "2026-12-11",
+   "last_trade": "2026-12-03",
+   "checklist": [
+    [
+     "100+ closed trades (7 so far)",
+     false
+    ],
+    [
+     "Profitable after trading costs",
+     false
+    ],
+    [
+     "Average win at least 1.2x average loss",
+     false
+    ],
+    [
+     "Ahead of SPY over the same days",
+     true
+    ]
+   ]
+  },
+  {
+   "name": "Bot 2 (Day-Trade-100)",
+   "what": "AI day trader, 100 most-traded S&P 500 stocks.",
+   "kind": "live",
+   "stats": {
+    "trades": 76,
+    "pnl_reported": 541.53,
+    "est_costs": 656.61,
+    "pnl_after_costs": -115.08,
+    "wins": 37,
+    "losses": 39,
+    "win_rate": 0.4868,
+    "avg_win_pct": 0.00968,
+    "avg_loss_pct": 0.01007,
+    "win_loss_ratio": 0.961,
+    "profit_factor": 0.967,
+    "avg_pnl_per_trade": -1.51,
+    "avg_pct_per_trade": -0.00046
+   },
+   "bot_return": 0.0037,
+   "spy_return": -0.0795,
+   "vs_spy": 0.0832,
+   "start": "2026-10-19",
+   "end": "2026-12-11",
+   "last_trade": "2026-12-11",
+   "checklist": [
+    [
+     "100+ closed trades (76 so far)",
+     false
+    ],
+    [
+     "Profitable after trading costs",
+     false
+    ],
+    [
+     "Average win at least 1.2x average loss",
+     false
+    ],
+    [
+     "Ahead of SPY over the same days",
+     true
+    ]
+   ]
+  },
+  {
+   "name": "Regime bot",
+   "kind": "regime",
+   "what": "Holds SPY in bull and bear markets; 10 oversold stocks when sideways.",
+   "bot_return": -0.085,
+   "spy_return": -0.0791,
+   "vs_spy": -0.0059,
+   "start": "2026-10-18",
+   "end": "2026-12-11",
+   "regime_now": "SIDEWAYS",
+   "sideways_days": 10,
+   "sideways_bot_return": -0.0127,
+   "sideways_spy_return": -0.0052
+  }
+ ],
+ "shadow": [
+  {
+   "name": "control-bot2-copy",
+   "kind": "shadow",
+   "active": true,
+   "what": "An exact copy of Bot 2 (Day-Trade-100), same model, same rules.",
+   "why": "The yardstick. Every other test is compared with this copy, so all tests face the same market days and the same trading costs. Comparing it with live Bot 2 also shows how close the simulator is to Alpaca paper.",
+   "started": "2026-12-14",
+   "stats": {
+    "trades": 0
+   },
+   "bot_return": null,
+   "spy_return": null,
+   "vs_spy": null,
+   "start": null,
+   "end": null,
+   "min_trades": 30,
+   "open_positions": [],
+   "verdict": "Yardstick"
+  },
+  {
+   "name": "bot1-stocks-on-bot2-rules",
+   "kind": "shadow",
+   "active": true,
+   "what": "Bot 1's five stocks (AMD, GS, FCX, TSLA, DAL), traded with Bot 2's simpler buy rule and normal end-of-day exits.",
+   "why": "Bot 1 made only 7 trades in 7 weeks because its filters block almost every buy. Tests whether Bot 2's rule lets it trade enough to be judged.",
+   "started": "2026-12-14",
+   "stats": {
+    "trades": 0
+   },
+   "bot_return": null,
+   "spy_return": null,
+   "vs_spy": null,
+   "start": null,
+   "end": null,
+   "min_trades": 30,
+   "open_positions": [],
+   "verdict": "Collecting data (0/30 trades; control 0/30)"
+  },
+  {
+   "name": "bot2-no-ema50-veto",
+   "kind": "shadow",
+   "active": true,
+   "what": "Bot 2 without the 'price below its 50-day average' veto.",
+   "why": "That veto blocked most buys in the recent falling market. Tests whether the veto protects the bot or just stops it from trading.",
+   "started": "2026-12-14",
+   "stats": {
+    "trades": 0
+   },
+   "bot_return": null,
+   "spy_return": null,
+   "vs_spy": null,
+   "start": null,
+   "end": null,
+   "min_trades": 30,
+   "open_positions": [],
+   "verdict": "Collecting data (0/30 trades; control 0/30)"
+  }
+ ]
+}

@@ -2,3 +2,9 @@ __pycache__/
 *.pyc
 # created when tests import the bot; real logs live in state/ and state_dt100/
 /ai_bot.log
+# Shadow Lab: the model files are copied in from state_dt100/ every run (never commit the copies),
+# and the engine's chatty run log is not kept for shadow tests
+shadow_lab/runs/*/ai_model.xgb
+shadow_lab/runs/*/meta_filter.pkl
+shadow_lab/runs/*/ai_bot.log*
+shadow_lab/runs/*/morning_brief.txt

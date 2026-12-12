@@ -1,0 +1,63 @@
+Backtest b1: 17 training symbols, 5 traded, 1803 calendar days of 15-min bars
+  loaded 17 symbols in 152s
+  fold 1: test ['2024-12-04', '2025-01-14'] | cutoff 0.54 (val precision 46.9% vs base 45.0%) | calls 1110 -> kept 1110 (keep 100%)
+  fold 2: test ['2025-01-14', '2025-02-24'] | cutoff 0.52 (val precision 48.1% vs base 45.6%) | calls 4920 -> kept 4920 (keep 100%)
+  fold 3: test ['2025-02-24', '2025-04-06'] | cutoff 0.56 (val precision 48.8% vs base 45.4%) | calls 0 -> kept 0 (keep 100%)
+  fold 4: test ['2025-04-06', '2025-05-17'] | cutoff 0.52 (val precision 47.9% vs base 45.2%) | calls 2430 -> kept 2430 (keep 100%)
+  fold 5: test ['2025-05-17', '2025-06-27'] | cutoff 0.52 (val precision 46.7% vs base 44.3%) | calls 7230 -> kept 4245 (keep 40%)
+  fold 6: test ['2025-06-27', '2025-08-07'] | cutoff 0.50 (val precision 46.0% vs base 44.6%) | calls 11865 -> kept 3495 (keep 30%)
+  fold 7: test ['2025-08-07', '2025-09-17'] | cutoff 0.52 (val precision 48.0% vs base 45.2%) | calls 8565 -> kept 8565 (keep 100%)
+  fold 8: test ['2025-09-17', '2025-10-28'] | cutoff 0.60 (val precision 48.3% vs base 46.1%) | calls 660 -> kept 240 (keep 30%)
+  fold 9: test ['2025-10-28', '2025-12-08'] | cutoff 0.64 (val precision 57.0% vs base 45.7%) | calls 105 -> kept 105 (keep 30%)
+  fold 10: test ['2025-12-08', '2026-01-18'] | cutoff 0.62 (val precision 52.4% vs base 46.1%) | calls 75 -> kept 75 (keep 100%)
+  fold 11: test ['2026-01-18', '2026-02-28'] | cutoff 0.52 (val precision 47.6% vs base 46.1%) | calls 2715 -> kept 540 (keep 30%)
+  fold 12: test ['2026-02-28', '2026-04-10'] | cutoff 0.62 (val precision 51.3% vs base 45.1%) | calls 0 -> kept 0 (keep 100%)
+  fold 13: test ['2026-04-10', '2026-05-21'] | cutoff 0.62 (val precision 49.2% vs base 45.4%) | calls 450 -> kept 450 (keep 40%)
+  fold 14: test ['2026-05-21', '2026-07-01'] | cutoff 0.50 (val precision 46.9% vs base 44.7%) | calls 8340 -> kept 7920 (keep 90%)
+  fold 15: test ['2026-07-01', '2026-08-11'] | cutoff 0.50 (val precision 46.0% vs base 44.0%) | calls 6570 -> kept 6570 (keep 100%)
+  fold 16: test ['2026-08-11', '2026-09-21'] | cutoff 0.52 (val precision 45.4% vs base 43.4%) | calls 6075 -> kept 6075 (keep 100%)
+  fold 17: test ['2026-09-21', '2026-11-01'] | cutoff 0.56 (val precision 47.4% vs base 45.5%) | calls 1380 -> kept 1320 (keep 90%)
+  fold 18: test ['2026-11-01', '2026-12-12'] | cutoff 0.50 (val precision 44.5% vs base 45.3%) | calls 30 -> kept 15 (keep 30%)
+
+=== RESULT ['2024-12-04', '2026-12-12'] (SPY buy & hold +19.16%)
+Without filter   trades  740 | hit 43.6% (break-even 48.0%) | avg win $110 / loss $-101 | per trade $-9.14 | PF 0.84 | total -6.77% | max DD -8.04%
+With filter      trades  626 | hit 42.8% (break-even 46.9%) | avg win $110 / loss $-98 | per trade $-8.53 | PF 0.85 | total -5.34% | max DD -6.52%
+Filter helped profit per trade in 3 of 18 test periods
+Precision by period (oldest -> newest): 35%, 31%, 45%, 47%, 39%, 47%, 17%, 100%, 50%, 40%, 77%, 45%, 39%, 40%, 38%, 0% | older half 45.0% -> newer half 41.3% (-3.7%) -> FALLING
+Return per unit of worst drop: bot -0.84 (-6.77% / -8.04%) vs SPY +1.02 (+19.16% / -18.84%) -> FAIL
+Buys by hour (no filter): 9:00 92, 10:00 240, 11:00 160, 12:00 96, 13:00 87, 14:00 52, 15:00 13
+Saved /tmp/tmpzmfn__7g/raw.json and /tmp/tmpzmfn__7g/raw_trades.csv (363s)
+
+=== STOP / TARGET GRID b1 label=trade ['2024-12-04', '2026-12-12'] (SPY buy & hold +19.16%) | stocks AMD,GS,FCX,TSLA,DAL | traded 5, trained on 17
+stop | target                    | trades    hit  $/trade    PF   total   maxDD |  worst   best >2% loss overnight | beats live | $ older half / newer half
+stop -2.0% | no target           |    611  37.8%   -12.50  0.81  -7.64%  -8.22% | -8.03% 16.89%       91        82 |    0 of 16 | -5537 / -2173
+                                   avg win $139 / avg loss $-105 | exits {'CARRY_EOD': 24, 'CARRY_STOP': 9, 'EOD': 435, 'GAP_STOP': 13, 'PROFIT_LOCK': 37, 'STOP_LOSS': 87, 'TRAILING_STOP': 6}
+stop -2.0% | target +1.0%        |    831  49.3%   -15.89  0.71 -13.21% -13.82% | -2.08%  1.02%      104         0 |    6 of 16 | -7393 / -6580
+                                   avg win $77 / avg loss $-107 | exits {'EOD': 477, 'STOP_LOSS': 103, 'TARGET': 251}
+stop -2.0% | target +1.5%        |    739  44.8%   -16.65  0.71 -12.30% -12.96% | -2.08%  3.26%      102        21 |    7 of 16 | -7895 / -5075
+                                   avg win $91 / avg loss $-104 | exits {'CARRY_STOP': 7, 'EOD': 501, 'GAP_STOP': 3, 'STOP_LOSS': 101, 'TARGET': 127}
+stop -2.0% | target +2.0%        |    700  43.0%   -16.47  0.73 -11.53% -12.11% | -8.03%  6.71%      103        43 |    4 of 16 | -6877 / -5202
+                                   avg win $103 / avg loss $-107 | exits {'CARRY_EOD': 3, 'CARRY_STOP': 8, 'EOD': 487, 'GAP_STOP': 7, 'PROFIT_LOCK': 7, 'STOP_LOSS': 101, 'TARGET': 87}
+stop -2.0% | target +3.0%        |    664  39.8%   -16.81  0.74 -11.16% -12.03% | -8.03%  6.71%      100        75 |    5 of 16 | -7663 / -3999
+                                   avg win $118 / avg loss $-106 | exits {'CARRY_EOD': 5, 'CARRY_STOP': 9, 'EOD': 465, 'GAP_STOP': 13, 'PROFIT_LOCK': 24, 'STOP_LOSS': 95, 'TARGET': 53}
+stop -1.5% | no target           |    636  37.1%   -10.42  0.83  -6.63%  -7.67% | -8.03% 16.89%        3        82 |   11 of 16 | -4833 / -1810
+                                   avg win $139 / avg loss $-99 | exits {'CARRY_EOD': 24, 'CARRY_STOP': 9, 'EOD': 413, 'GAP_STOP': 12, 'PROFIT_LOCK': 39, 'STOP_LOSS': 133, 'TRAILING_STOP': 6}
+stop -1.5% | target +1.0%        |    865  48.8%   -13.93  0.73 -12.05% -12.60% | -1.64%  1.02%        0         0 |    6 of 16 | -6639 / -6034
+                                   avg win $78 / avg loss $-101 | exits {'EOD': 444, 'STOP_LOSS': 164, 'TARGET': 257}
+stop -1.5% | target +1.5%        |    768  44.3%   -14.13  0.74 -10.85% -11.58% | -1.71%  3.26%        0        20 |    7 of 16 | -6899 / -4458
+                                   avg win $92 / avg loss $-98 | exits {'CARRY_STOP': 7, 'EOD': 473, 'GAP_STOP': 3, 'STOP_LOSS': 154, 'TARGET': 131}
+stop -1.5% | target +2.0%        |    728  42.2%   -14.42  0.75 -10.50% -11.08% | -8.03%  6.71%        1        43 |    6 of 16 | -5930 / -5014
+                                   avg win $103 / avg loss $-100 | exits {'CARRY_EOD': 3, 'CARRY_STOP': 8, 'EOD': 464, 'GAP_STOP': 7, 'PROFIT_LOCK': 9, 'STOP_LOSS': 151, 'TARGET': 86}
+stop -1.5% | target +3.0%        |    693  39.0%   -14.68  0.76 -10.17% -11.04% | -8.03%  6.71%        4        74 |    8 of 16 | -6952 / -3617
+                                   avg win $118 / avg loss $-99 | exits {'CARRY_EOD': 5, 'CARRY_STOP': 9, 'EOD': 444, 'GAP_STOP': 12, 'PROFIT_LOCK': 26, 'STOP_LOSS': 144, 'TARGET': 53}
+stop -1.0% | no target           |    685  35.0%    -9.55  0.83  -6.54%  -7.81% | -8.03% 16.89%        4        85 |    9 of 16 | -4990 / -1542
+                                   avg win $138 / avg loss $-89 | exits {'CARRY_EOD': 27, 'CARRY_STOP': 8, 'EOD': 351, 'GAP_STOP': 12, 'PROFIT_LOCK': 41, 'STOP_LOSS': 241, 'TRAILING_STOP': 5}
+stop -1.0% | target +1.0%        |    958  46.5%   -11.58  0.76 -11.09% -11.82% | -1.30%  1.02%        0         0 |    8 of 16 | -6856 / -4745
+                                   avg win $77 / avg loss $-89 | exits {'EOD': 381, 'STOP_LOSS': 308, 'TARGET': 269}
+stop -1.0% | target +1.5%        |    847  41.4%   -12.02  0.76 -10.18% -10.96% | -1.30%  3.26%        0        23 |    6 of 16 | -7070 / -3518
+                                   avg win $93 / avg loss $-87 | exits {'CARRY_STOP': 7, 'EOD': 407, 'GAP_STOP': 3, 'STOP_LOSS': 290, 'TARGET': 140}
+stop -1.0% | target +2.0%        |    800  39.8%   -12.27  0.78  -9.82% -10.40% | -8.03%  6.71%        2        48 |    7 of 16 | -5408 / -4779
+                                   avg win $106 / avg loss $-91 | exits {'CARRY_EOD': 3, 'CARRY_STOP': 7, 'EOD': 394, 'GAP_STOP': 8, 'PROFIT_LOCK': 8, 'STOP_LOSS': 285, 'TARGET': 95}
+stop -1.0% | target +3.0%        |    755  36.7%   -12.67  0.78  -9.57% -10.45% | -8.03%  6.71%        5        83 |    9 of 16 | -6006 / -3902
+                                   avg win $121 / avg loss $-90 | exits {'CARRY_EOD': 7, 'CARRY_STOP': 8, 'EOD': 374, 'GAP_STOP': 13, 'PROFIT_LOCK': 28, 'STOP_LOSS': 267, 'TARGET': 58}
+Saved state/backtest_exits_b1_stops24m_trade.json (405s)

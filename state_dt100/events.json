@@ -1,28 +1,7 @@
 {
 "bot": "b3",
-"generated": "2026-12-14T17:01:16Z",
+"generated": "2026-12-14T17:11:24Z",
 "events": [
-{
-"t": "2026-11-06T20:55:00Z",
-"bot": "b3",
-"place": "vault",
-"kind": "balance",
-"text": "Day’s closing balance: $100,469 (+0.47% since its first recorded day; the market (SPY) -3.97%)."
-},
-{
-"t": "2026-11-09T20:55:00Z",
-"bot": "b3",
-"place": "vault",
-"kind": "balance",
-"text": "Day’s closing balance: $100,424 (+0.42% since its first recorded day; the market (SPY) -1.67%)."
-},
-{
-"t": "2026-11-10T20:55:00Z",
-"bot": "b3",
-"place": "vault",
-"kind": "balance",
-"text": "Day’s closing balance: $100,433 (+0.43% since its first recorded day; the market (SPY) -2.09%)."
-},
 {
 "t": "2026-11-11T20:55:00Z",
 "bot": "b3",
@@ -169,21 +148,6 @@
 "place": "vault",
 "kind": "balance",
 "text": "Day’s closing balance: $100,340 (+0.34% since its first recorded day; the market (SPY) -5.82%)."
-},
-{
-"t": "2026-12-10T19:21:04Z",
-"bot": "b3",
-"place": "floor",
-"kind": "scan",
-"text": "Scanned 100 stocks (holding 0 of 5 positions, balance $100,340). The AI liked 5 above its 66% bar, but other checks said no.",
-"count": 100
-},
-{
-"t": "2026-12-10T19:21:04Z",
-"bot": "b3",
-"place": "floor",
-"kind": "hold",
-"text": "No buy this time. The AI liked CRM (67%) but a safety check said no; ADBE (66%) but a safety check said no."
 },
 {
 "t": "2026-12-10T19:31:07Z",
@@ -1201,6 +1165,48 @@
 "place": "floor",
 "kind": "hold",
 "text": "No buy this time: nothing reached its 66% confidence bar."
+},
+{
+"t": "2026-12-14T17:11:00Z",
+"bot": "b3",
+"place": "floor",
+"kind": "scan",
+"text": "Scanned 98 stocks (holding 2 of 5 positions, balance $100,118). None cleared its 66% confidence bar (closest: MU 62%).",
+"count": 98
+},
+{
+"t": "2026-12-14T17:11:00Z",
+"bot": "b3",
+"place": "broker",
+"kind": "sell",
+"symbol": "MRVL",
+"pnl": -121.98,
+"text": "Sold MRVL (stop-loss): lost $121.98, -2.1%."
+},
+{
+"t": "2026-12-14T17:11:00Z",
+"bot": "b3",
+"place": "floor",
+"kind": "watch",
+"text": "Put MRVL on a dip watch: it will buy back only if the price turns up again.",
+"symbol": "MRVL"
+},
+{
+"t": "2026-12-14T17:11:00Z",
+"bot": "b3",
+"place": "broker",
+"kind": "sell",
+"symbol": "ORCL",
+"pnl": -127.31,
+"text": "Sold ORCL (stop-loss): lost $127.31, -2.1%."
+},
+{
+"t": "2026-12-14T17:11:00Z",
+"bot": "b3",
+"place": "floor",
+"kind": "watch",
+"text": "Put ORCL on a dip watch: it will buy back only if the price turns up again.",
+"symbol": "ORCL"
 }
 ]
 }

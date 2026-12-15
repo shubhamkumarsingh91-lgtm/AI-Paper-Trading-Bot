@@ -2,22 +2,22 @@
 
 > **Disclaimer:** Independent personal project, not tied to any employer or agency. Paper and simulated money only, public market data only, no internal or personal data (no SSNs/PHI). Educational, not investment advice.
 
-Updated 2026-12-12 03:23 UTC. Rebuilt automatically after every shadow run. Trading cost assumed: 0.05% per buy and per sell (0.10% per round trip).
+Updated 2026-12-15 11:00 UTC. Rebuilt automatically after every shadow run. Trading cost assumed: 0.05% per buy and per sell (0.10% per round trip).
 
 ## 1. Live bots (Alpaca paper accounts)
 
 | Bot | Return | SPY, same days | vs SPY | Since | Last trade |
 |---|---|---|---|---|---|
-| Bot 1 | -0.5% | -7.3% | +6.8% | 2026-10-22 | 2026-12-03 |
-| Bot 2 (Day-Trade-100) | +0.4% | -8.0% | +8.3% | 2026-10-19 | 2026-12-11 |
-| Regime bot | -8.5% | -7.9% | -0.6% | 2026-10-18 | regime now: SIDEWAYS |
+| Bot 1 | -0.5% | -8.2% | +7.7% | 2026-10-22 | 2026-12-03 |
+| Bot 2 (Day-Trade-100) | +0.1% | -8.7% | +8.8% | 2026-10-19 | 2026-12-14 |
+| Regime bot | -9.5% | -8.8% | -0.7% | 2026-10-18 | regime now: SIDEWAYS |
 
 | Bot | Trades | Win rate | Avg win | Avg loss | Win/loss | P&L (Alpaca) | P&L after est. costs | |
 |---|---|---|---|---|---|---|---|---|
 | Bot 1 | 7 | 43% | +0.43% | -1.37% | 0.31 | $-472.65 | $-537.36 |  |
-| Bot 2 (Day-Trade-100) | 76 | 49% | +0.97% | -1.01% | 0.96 | $+541.53 | $-115.08 |  |
+| Bot 2 (Day-Trade-100) | 78 | 47% | +0.97% | -1.06% | 0.91 | $+292.24 | $-376.24 |  |
 
-**Regime bot, sideways days only** (10 days holding the stock basket): basket -1.3% vs SPY -0.5%. This is the only part of the regime bot that differs from holding SPY.
+**Regime bot, sideways days only** (11 days holding the stock basket): basket -2.3% vs SPY -1.5%. This is the only part of the regime bot that differs from holding SPY.
 
 ### Ready for real money?
 
@@ -28,7 +28,7 @@ Updated 2026-12-12 03:23 UTC. Rebuilt automatically after every shadow run. Trad
 - ✅ Ahead of SPY over the same days
 
 **Bot 2 (Day-Trade-100): 1 of 4**
-- ❌ 100+ closed trades (76 so far)
+- ❌ 100+ closed trades (78 so far)
 - ❌ Profitable after trading costs
 - ❌ Average win at least 1.2x average loss
 - ✅ Ahead of SPY over the same days
@@ -51,7 +51,7 @@ Each test is the real Bot 2 engine with the same trained model as live Bot 2, on
 
 ### Simulator check
 
-Since 2026-12-14, live Bot 2 closed 0 trades (- after estimated costs); the control copy closed 0 (-). They will not match exactly: the lab checks once an hour while live Bot 2 checks every 10 minutes, and it fills at the latest 15-minute bar price. So the control copy will trade less often than live Bot 2. A large gap means the simulator needs fixing before its verdicts can be trusted.
+Since 2026-12-14, live Bot 2 closed 2 trades ($-261.16 after estimated costs); the control copy closed 0 (-). They will not match exactly: the lab checks once an hour while live Bot 2 checks every 10 minutes, and it fills at the latest 15-minute bar price. So the control copy will trade less often than live Bot 2. A large gap means the simulator needs fixing before its verdicts can be trusted.
 
 ## 3. What each test is checking
 

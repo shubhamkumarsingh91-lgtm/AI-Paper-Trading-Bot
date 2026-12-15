@@ -2,7 +2,7 @@
 
 > **Disclaimer:** Independent personal project, not tied to any employer or agency. Paper and simulated money only, public market data only, no internal or personal data (no SSNs/PHI). Educational, not investment advice.
 
-Updated 2026-12-15 11:00 UTC. Rebuilt automatically after every shadow run. Trading cost assumed: 0.05% per buy and per sell (0.10% per round trip).
+Updated 2026-12-15 14:54 UTC. Rebuilt automatically after every shadow run. Trading cost assumed: 0.05% per buy and per sell (0.10% per round trip).
 
 ## 1. Live bots (Alpaca paper accounts)
 

@@ -2,22 +2,22 @@
 
 > **Disclaimer:** Independent personal project, not tied to any employer or agency. Paper and simulated money only, public market data only, no internal or personal data (no SSNs/PHI). Educational, not investment advice.
 
-Updated 2026-12-16 09:04 UTC. Rebuilt automatically after every shadow run. Trading cost assumed: 0.05% per buy and per sell (0.10% per round trip).
+Updated 2026-12-16 21:56 UTC. Rebuilt automatically after every shadow run. Trading cost assumed: 0.05% per buy and per sell (0.10% per round trip).
 
 ## 1. Live bots (Alpaca paper accounts)
 
 | Bot | Return | SPY, same days | vs SPY | Since | Last trade |
 |---|---|---|---|---|---|
-| Bot 1 | -0.5% | -9.4% | +8.9% | 2026-10-22 | 2026-12-03 |
-| Bot 2 (Day-Trade-100) | +0.2% | -9.9% | +10.1% | 2026-10-19 | 2026-12-15 |
-| Regime bot | -10.8% | -9.8% | -1.0% | 2026-10-18 | regime now: SIDEWAYS |
+| Bot 1 | -0.5% | -8.6% | +8.1% | 2026-10-22 | 2026-12-03 |
+| Bot 2 (Day-Trade-100) | +0.2% | -9.1% | +9.3% | 2026-10-19 | 2026-12-15 |
+| Regime bot | -9.5% | -9.2% | -0.3% | 2026-10-18 | regime now: SIDEWAYS |
 
 | Bot | Trades | Win rate | Avg win | Avg loss | Win/loss | P&L (Alpaca) | P&L after est. costs | |
 |---|---|---|---|---|---|---|---|---|
 | Bot 1 | 7 | 43% | +0.43% | -1.37% | 0.31 | $-472.65 | $-537.36 |  |
 | Bot 2 (Day-Trade-100) | 79 | 48% | +0.97% | -1.06% | 0.91 | $+367.56 | $-306.94 |  |
 
-**Regime bot, sideways days only** (12 days holding the stock basket): basket -3.8% vs SPY -2.5%. This is the only part of the regime bot that differs from holding SPY.
+**Regime bot, sideways days only** (13 days holding the stock basket): basket -2.4% vs SPY -1.9%. This is the only part of the regime bot that differs from holding SPY.
 
 ### Ready for real money?
 

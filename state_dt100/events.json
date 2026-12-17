@@ -1,7 +1,28 @@
 {
 "bot": "b3",
-"generated": "2026-12-17T18:31:39Z",
+"generated": "2026-12-17T18:41:19Z",
 "events": [
+{
+"t": "2026-11-05T20:55:00Z",
+"bot": "b3",
+"place": "vault",
+"kind": "balance",
+"text": "Day’s closing balance: $100,579 (+0.58% since its first recorded day; the market (SPY) -4.18%)."
+},
+{
+"t": "2026-11-06T20:55:00Z",
+"bot": "b3",
+"place": "vault",
+"kind": "balance",
+"text": "Day’s closing balance: $100,469 (+0.47% since its first recorded day; the market (SPY) -3.97%)."
+},
+{
+"t": "2026-11-09T20:55:00Z",
+"bot": "b3",
+"place": "vault",
+"kind": "balance",
+"text": "Day’s closing balance: $100,424 (+0.42% since its first recorded day; the market (SPY) -1.67%)."
+},
 {
 "t": "2026-11-10T20:55:00Z",
 "bot": "b3",
@@ -178,49 +199,11 @@
 "text": "Day’s closing balance: $100,114 (+0.11% since its first recorded day; the market (SPY) -8.72%)."
 },
 {
-"t": "2026-12-15T20:50:50Z",
-"bot": "b3",
-"place": "floor",
-"kind": "scan",
-"text": "Scanned its stocks (holding 1 of 5 positions, balance $100,180).",
-"count": 0
-},
-{
-"t": "2026-12-15T20:50:50Z",
-"bot": "b3",
-"place": "floor",
-"kind": "wait",
-"text": "Too close to the 3:50 close-out, so no new buys; it only checked what it holds."
-},
-{
-"t": "2026-12-15T20:51:48Z",
-"bot": "b3",
-"place": "broker",
-"kind": "eod",
-"text": "Closing time: sold its 1 open position so it holds no stock overnight."
-},
-{
-"t": "2026-12-15T20:51:48Z",
-"bot": "b3",
-"place": "broker",
-"kind": "sell",
-"symbol": "ORCL",
-"pnl": 75.32,
-"text": "Sold ORCL (end-of-day close): made $75.32, +1.3%."
-},
-{
 "t": "2026-12-15T20:55:00Z",
 "bot": "b3",
 "place": "vault",
 "kind": "balance",
 "text": "Day’s closing balance: $100,189 (+0.19% since its first recorded day; the market (SPY) -9.90%)."
-},
-{
-"t": "2026-12-16T05:20:59Z",
-"bot": "b3",
-"place": "lab",
-"kind": "retrain",
-"text": "Retrained its AI overnight on 650,364 price bars. When it says “buy”, it was right 30% of the time in testing (up 0.1 points from last time)."
 },
 {
 "t": "2026-12-16T13:30:50Z",
@@ -1184,6 +1167,21 @@
 },
 {
 "t": "2026-12-17T18:31:13Z",
+"bot": "b3",
+"place": "floor",
+"kind": "hold",
+"text": "No buy this time: nothing reached its 66% confidence bar."
+},
+{
+"t": "2026-12-17T18:40:58Z",
+"bot": "b3",
+"place": "floor",
+"kind": "scan",
+"text": "Scanned 100 stocks (holding 0 of 5 positions, balance $100,191). None cleared its 66% confidence bar (closest: KLAC 54%).",
+"count": 100
+},
+{
+"t": "2026-12-17T18:40:58Z",
 "bot": "b3",
 "place": "floor",
 "kind": "hold",

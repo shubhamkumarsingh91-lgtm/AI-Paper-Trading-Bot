@@ -167,13 +167,25 @@ def run_candidate(cand, mode, cfg, cache_dir):
     bot.export_broker_orders = lambda *a, **k: None     # nothing to export from the simulator
     broker.save()
 
+    # ── different exits (Dec 18 2026: Bot 0 can keep winners overnight) ──
+    exits = cand.get('exits')
+    keep_overnight = set
+    if exits == 'bot0':
+        from shadow_lab.bot0_exits import install
+        keep_overnight = install(bot, broker, run_dir).carried_symbols
+    elif exits:
+        raise ValueError(f'[{name}] unknown exits {exits}')
+
     # ── run the engine ──
     sys.argv = ['shadow', '--mode', mode]
     bot.main()
     if mode == 'eod':
         if broker.state['positions']:                   # the engine skips its close once the market has
-            bot.close_all_positions('EOD')               # shut; the lab always ends the day flat
+            bot.close_all_positions('EOD')               # shut; the lab ends the day flat, except
+        carried = keep_overnight()                       # positions a test's own exits chose to carry
         for sym in list(broker.state['positions']):     # anything not on the watchlist too
+            if sym in carried:
+                continue
             broker.submit_order(type('R', (), {'symbol': sym, 'qty': broker.state['positions'][sym]['qty'],
                                                'side': 'sell'})())
         write_equity_row(run_dir, broker.equity(), last_price('SPY'), bot.now_et().strftime('%Y-%m-%d'))

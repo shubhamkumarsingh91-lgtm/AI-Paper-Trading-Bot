@@ -47617,3 +47617,25 @@ symbols
 2026-12-18 19:41:06,091 [INFO]   DAL  : HOLD score=-0.007 ml=65% tv=NEUTRAL         rsi=47 vol×0.9
 2026-12-18 19:41:06,091 [INFO]   No actionable signal this scan
 2026-12-18 19:41:06,091 [INFO] Run complete — state saved
+2026-12-18 19:51:07,943 [INFO] Run mode: SCAN
+2026-12-18 19:51:07,943 [INFO] 📚 Loaded 14 trades from history
+2026-12-18 19:51:07,943 [INFO] Runtime state restored — watchlist ['AMD', 'GS', 'FCX', 'TSLA', 'DAL']
+2026-12-18 19:51:07,951 [INFO] 📦 Model loaded (XGB + LGB) — accuracy=50.6%  precision=30.4%  walk-forward=30.8%  threshold=0.66  trained=2026-12-18
+2026-12-18 19:51:07,954 [INFO] 🧪 Meta filter loaded (shadow): keep top 80%, cut 0.50, trained 2026-12-18
+2026-12-18 19:51:08,056 [INFO] 
+── Scan #1 | $98,852.23 equity | 0/5 positions | Model: 50.6% ──
+2026-12-18 19:51:08,520 [INFO]   [AMD] ML BUY  xgb=0.66 lgb=0.61 ens=0.64 | Drivers: atr_pct=0.005, hour_cos=-0.866, hour=14.000
+2026-12-18 19:51:08,547 [INFO]   AMD  : HOLD score=-0.019 ml=64% tv=BUY             rsi=74 vol×0.6
+2026-12-18 19:51:08,632 [INFO]   [GS] ML BUY  xgb=0.63 lgb=0.64 ens=0.63 | Drivers: atr_pct=0.002, hour_cos=-0.866, hour=14.000
+2026-12-18 19:51:08,718 [INFO]   GS   : HOLD score=-0.028 ml=63% tv=BUY             rsi=58 vol×0.3
+2026-12-18 19:51:08,836 [INFO]   [FCX] ML BUY  xgb=0.66 lgb=0.64 ens=0.65 | Drivers: atr_pct=0.003, hour_cos=-0.866, hour=14.000
+2026-12-18 19:51:08,924 [INFO]   FCX  : HOLD score=-0.009 ml=65% tv=BUY             rsi=70 vol×0.4
+2026-12-18 19:51:09,031 [INFO]   [TSLA] ML BUY  xgb=0.66 lgb=0.62 ens=0.64 | Drivers: atr_pct=0.003, hour_cos=-0.866, hour=14.000
+2026-12-18 19:51:09,054 [INFO]   TSLA : HOLD score=-0.020 ml=64% tv=BUY             rsi=25 vol×0.3
+2026-12-18 19:51:09,172 [INFO]   [DAL] ML BUY  xgb=0.65 lgb=0.67 ens=0.66 | Drivers: atr_pct=0.003, hour_cos=-0.866, hour=14.000
+2026-12-18 19:51:09,253 [INFO]   DAL  : BUY  score=+0.662 ml=66% tv=BUY             rsi=55 vol×2.3
+2026-12-18 19:51:09,715 [INFO]   🧪 FILTER (shadow): DAL KEEP (win chance 50% vs cut 50%)
+2026-12-18 19:51:09,715 [INFO]   🎯 Best: DAL (score=0.662) — placing order
+2026-12-18 19:51:09,832 [INFO] VIX fear gauge: 17.8
+2026-12-18 19:51:09,833 [INFO]   DAL: 🐻 BEAR MARKET skip (ML 66.2% < 68.0% required)
+2026-12-18 19:51:09,833 [INFO] Run complete — state saved

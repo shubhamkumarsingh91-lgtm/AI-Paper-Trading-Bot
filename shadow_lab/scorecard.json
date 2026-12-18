@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T20:39:20+00:00",
+ "updated": "2026-12-18T22:28:01+00:00",
  "cost_bps_per_side": 5.0,
  "live": [
   {
@@ -7,29 +7,29 @@
    "what": "AI day trader, 5-stock watchlist (with overnight-winner exits).",
    "kind": "live",
    "stats": {
-    "trades": 7,
-    "pnl_reported": -472.65,
-    "est_costs": 64.71,
-    "pnl_after_costs": -537.36,
+    "trades": 9,
+    "pnl_reported": -505.91,
+    "est_costs": 76.53,
+    "pnl_after_costs": -582.44,
     "wins": 3,
-    "losses": 4,
-    "win_rate": 0.4286,
+    "losses": 6,
+    "win_rate": 0.3333,
     "avg_win_pct": 0.00425,
-    "avg_loss_pct": 0.01369,
-    "win_loss_ratio": 0.311,
-    "profit_factor": 0.14,
-    "avg_pnl_per_trade": -76.77,
-    "avg_pct_per_trade": -0.006
+    "avg_loss_pct": 0.0104,
+    "win_loss_ratio": 0.409,
+    "profit_factor": 0.13,
+    "avg_pnl_per_trade": -64.72,
+    "avg_pct_per_trade": -0.00551
    },
-   "bot_return": -0.005,
-   "spy_return": -0.0599,
-   "vs_spy": 0.0549,
+   "bot_return": -0.0053,
+   "spy_return": -0.0466,
+   "vs_spy": 0.0413,
    "start": "2026-10-22",
-   "end": "2026-12-17",
-   "last_trade": "2026-12-03",
+   "end": "2026-12-18",
+   "last_trade": "2026-12-18",
    "checklist": [
     [
-     "100+ closed trades (7 so far)",
+     "100+ closed trades (9 so far)",
      false
     ],
     [
@@ -66,10 +66,10 @@
     "avg_pct_per_trade": -0.00085
    },
    "bot_return": 0.0019,
-   "spy_return": -0.0655,
-   "vs_spy": 0.0674,
+   "spy_return": -0.0525,
+   "vs_spy": 0.0544,
    "start": "2026-10-19",
-   "end": "2026-12-17",
+   "end": "2026-12-18",
    "last_trade": "2026-12-15",
    "checklist": [
     [
@@ -94,15 +94,15 @@
    "name": "Regime bot",
    "kind": "regime",
    "what": "Holds SPY in bull and bear markets; 10 oversold stocks when sideways.",
-   "bot_return": -0.0692,
-   "spy_return": -0.0659,
-   "vs_spy": -0.0033,
+   "bot_return": -0.0461,
+   "spy_return": -0.0533,
+   "vs_spy": 0.0072,
    "start": "2026-10-18",
-   "end": "2026-12-17",
+   "end": "2026-12-18",
    "regime_now": "SIDEWAYS",
-   "sideways_days": 14,
-   "sideways_bot_return": 0.0044,
-   "sideways_spy_return": 0.0091
+   "sideways_days": 15,
+   "sideways_bot_return": 0.0293,
+   "sideways_spy_return": 0.0227
   }
  ],
  "shadow": [
@@ -151,6 +151,25 @@
    "what": "Bot 2 without the 'price below its 50-day average' veto.",
    "why": "That veto blocked most buys in the recent falling market. Tests whether the veto protects the bot or just stops it from trading.",
    "started": "2026-12-14",
+   "stats": {
+    "trades": 0
+   },
+   "bot_return": null,
+   "spy_return": null,
+   "vs_spy": null,
+   "start": null,
+   "end": null,
+   "min_trades": 30,
+   "open_positions": [],
+   "verdict": "Collecting data (0/30 trades; control 0/30)"
+  },
+  {
+   "name": "bot0-ride-winners",
+   "kind": "shadow",
+   "active": true,
+   "what": "Bot 0: Bot 2's buys, stocks, stop-loss and profit locks, but it lets winners run. Sells on a dip (2 red 15-minute candles in a row, the last closing below the 9-candle average), keeps a stock overnight if it is up 1%+ and above that average (max 2 nights, sold if it falls back to the buy price), and sells a carried stock at the first check of the day if it is below today's open.",
+   "why": "Shubham's idea: small wiggles should not shake the bot out of a rising stock, and a good winner can be held into the next day. Only the selling differs from control-bot2-copy, so the comparison shows whether these exits help.",
+   "started": "2026-12-21",
    "stats": {
     "trades": 0
    },

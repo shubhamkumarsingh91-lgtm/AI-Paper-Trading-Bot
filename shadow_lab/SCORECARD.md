@@ -2,27 +2,27 @@
 
 > **Disclaimer:** Independent personal project, not tied to any employer or agency. Paper and simulated money only, public market data only, no internal or personal data (no SSNs/PHI). Educational, not investment advice.
 
-Updated 2026-12-18 20:39 UTC. Rebuilt automatically after every shadow run. Trading cost assumed: 0.05% per buy and per sell (0.10% per round trip).
+Updated 2026-12-18 22:28 UTC. Rebuilt automatically after every shadow run. Trading cost assumed: 0.05% per buy and per sell (0.10% per round trip).
 
 ## 1. Live bots (Alpaca paper accounts)
 
 | Bot | Return | SPY, same days | vs SPY | Since | Last trade |
 |---|---|---|---|---|---|
-| Bot 1 | -0.5% | -6.0% | +5.5% | 2026-10-22 | 2026-12-03 |
-| Bot 2 (Day-Trade-100) | +0.2% | -6.6% | +6.7% | 2026-10-19 | 2026-12-15 |
-| Regime bot | -6.9% | -6.6% | -0.3% | 2026-10-18 | regime now: SIDEWAYS |
+| Bot 1 | -0.5% | -4.7% | +4.1% | 2026-10-22 | 2026-12-18 |
+| Bot 2 (Day-Trade-100) | +0.2% | -5.2% | +5.4% | 2026-10-19 | 2026-12-15 |
+| Regime bot | -4.6% | -5.3% | +0.7% | 2026-10-18 | regime now: SIDEWAYS |
 
 | Bot | Trades | Win rate | Avg win | Avg loss | Win/loss | P&L (Alpaca) | P&L after est. costs | |
 |---|---|---|---|---|---|---|---|---|
-| Bot 1 | 7 | 43% | +0.43% | -1.37% | 0.31 | $-472.65 | $-537.36 |  |
+| Bot 1 | 9 | 33% | +0.43% | -1.04% | 0.41 | $-505.91 | $-582.44 |  |
 | Bot 2 (Day-Trade-100) | 79 | 48% | +0.97% | -1.06% | 0.91 | $+367.56 | $-306.94 |  |
 
-**Regime bot, sideways days only** (14 days holding the stock basket): basket +0.4% vs SPY +0.9%. This is the only part of the regime bot that differs from holding SPY.
+**Regime bot, sideways days only** (15 days holding the stock basket): basket +2.9% vs SPY +2.3%. This is the only part of the regime bot that differs from holding SPY.
 
 ### Ready for real money?
 
 **Bot 1: 1 of 4**
-- ❌ 100+ closed trades (7 so far)
+- ❌ 100+ closed trades (9 so far)
 - ❌ Profitable after trading costs
 - ❌ Average win at least 1.2x average loss
 - ✅ Ahead of SPY over the same days
@@ -42,12 +42,14 @@ Each test is the real Bot 2 engine with the same trained model as live Bot 2, on
 | control-bot2-copy | 0 | - | - | - | - | - | - | Yardstick |
 | bot1-stocks-on-bot2-rules | 0 | - | - | - | - | - | - | Collecting data (0/30 trades; control 0/30) |
 | bot2-no-ema50-veto | 0 | - | - | - | - | - | - | Collecting data (0/30 trades; control 0/30) |
+| bot0-ride-winners | 0 | - | - | - | - | - | - | Collecting data (0/30 trades; control 0/30) |
 
 | Test | Return | SPY, same days | vs SPY | Since | Open now |
 |---|---|---|---|---|---|
 | control-bot2-copy | - | - | - | 2026-12-14 | - |
 | bot1-stocks-on-bot2-rules | - | - | - | 2026-12-14 | - |
 | bot2-no-ema50-veto | - | - | - | 2026-12-14 | - |
+| bot0-ride-winners | - | - | - | 2026-12-21 | - |
 
 ### Simulator check
 
@@ -58,6 +60,7 @@ Since 2026-12-14, live Bot 2 closed 3 trades ($-191.86 after estimated costs); t
 - **control-bot2-copy**: An exact copy of Bot 2 (Day-Trade-100), same model, same rules. The yardstick. Every other test is compared with this copy, so all tests face the same market days and the same trading costs. Comparing it with live Bot 2 also shows how close the simulator is to Alpaca paper.
 - **bot1-stocks-on-bot2-rules**: Bot 1's five stocks (AMD, GS, FCX, TSLA, DAL), traded with Bot 2's simpler buy rule and normal end-of-day exits. Bot 1 made only 7 trades in 7 weeks because its filters block almost every buy. Tests whether Bot 2's rule lets it trade enough to be judged.
 - **bot2-no-ema50-veto**: Bot 2 without the 'price below its 50-day average' veto. That veto blocked most buys in the recent falling market. Tests whether the veto protects the bot or just stops it from trading.
+- **bot0-ride-winners**: Bot 0: Bot 2's buys, stocks, stop-loss and profit locks, but it lets winners run. Sells on a dip (2 red 15-minute candles in a row, the last closing below the 9-candle average), keeps a stock overnight if it is up 1%+ and above that average (max 2 nights, sold if it falls back to the buy price), and sells a carried stock at the first check of the day if it is below today's open. Shubham's idea: small wiggles should not shake the bot out of a rising stock, and a good winner can be held into the next day. Only the selling differs from control-bot2-copy, so the comparison shows whether these exits help.
 
 ## How a change goes live
 

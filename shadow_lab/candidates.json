@@ -30,6 +30,15 @@
       "why": "That veto blocked most buys in the recent falling market. Tests whether the veto protects the bot or just stops it from trading.",
       "drop_vetoes": ["BELOW_EMA50"],
       "settings": {}
+    },
+    {
+      "name": "bot0-ride-winners",
+      "active": true,
+      "started": "2026-12-21",
+      "what": "Bot 0: Bot 2's buys, stocks, stop-loss and profit locks, but it lets winners run. Sells on a dip (2 red 15-minute candles in a row, the last closing below the 9-candle average), keeps a stock overnight if it is up 1%+ and above that average (max 2 nights, sold if it falls back to the buy price), and sells a carried stock at the first check of the day if it is below today's open.",
+      "why": "Shubham's idea: small wiggles should not shake the bot out of a rising stock, and a good winner can be held into the next day. Only the selling differs from control-bot2-copy, so the comparison shows whether these exits help.",
+      "exits": "bot0",
+      "settings": {}
     }
   ]
 }

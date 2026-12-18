@@ -45,7 +45,7 @@ jobs:
       - run: pip install -r requirements.txt pytest
 
       - name: Hand-checked unit tests
-        run: python -m pytest -q tests/test_shadow_lab.py
+        run: python -m pytest -q tests/test_shadow_lab.py tests/test_bot0_exits.py
 
       - name: Run shadow tests
         if: github.event.inputs.mode != 'scorecard'

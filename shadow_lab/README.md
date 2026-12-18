@@ -44,5 +44,6 @@ Shadow tests check the market once an hour; the live bots check every 10 minutes
 
 ## Not covered yet
 
-- Bot 1's overnight-winner exits and real stop orders are not simulated, so shadow tests use Bot 2's exits (everything sold at the end of the day).
+- Bot 1's real stop orders are not simulated; shadow tests use Bot 2's exits (everything sold at the end of the day) unless a test sets `"exits"`.
+- `"exits": "bot0"` (Dec 18 2026, `bot0_exits.py`): Bot 0 can keep winners overnight, sells on a 2-red-candle dip below the 9-candle average, and sells a carried stock that is below today's open at the first check. Rules and limits are in the file's header; hand-checked tests in `tests/test_bot0_exits.py`.
 - Regime bot changes are not shadow-tested here; its existing shadow playbooks stay in `state/regime_shadow_log.csv`.

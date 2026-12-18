@@ -47663,3 +47663,26 @@ symbols
 2026-12-18 20:12:09,913 [INFO] 🟢 BUY     72×DAL @ $   82.03 | Score:+0.683 | ML:68%(vs66%) | TV:STRONG_BUY | ADX:TREND | RSI:60 | VOL:SURGE
 2026-12-18 20:12:12,124 [INFO]   DAL  : 🛡️ Alpaca stop order at $80.42 (-2.0%, STOP_LOSS)
 2026-12-18 20:12:12,125 [INFO] Run complete — state saved
+2026-12-18 20:21:04,644 [INFO] Run mode: SCAN
+2026-12-18 20:21:04,644 [INFO] 📚 Loaded 15 trades from history
+2026-12-18 20:21:04,644 [INFO] Runtime state restored — watchlist ['AMD', 'GS', 'FCX', 'TSLA', 'DAL']
+2026-12-18 20:21:04,654 [INFO] 📦 Model loaded (XGB + LGB) — accuracy=50.6%  precision=30.4%  walk-forward=30.8%  threshold=0.66  trained=2026-12-18
+2026-12-18 20:21:04,659 [INFO] 🧪 Meta filter loaded (shadow): keep top 80%, cut 0.50, trained 2026-12-18
+2026-12-18 20:21:04,933 [INFO] 
+── Scan #1 | $98,853.31 equity | 1/5 positions | Model: 50.6% ──
+2026-12-18 20:21:05,672 [INFO]   [AMD] ML BUY  xgb=0.67 lgb=0.61 ens=0.65 | Drivers: atr_pct=0.005, hour_cos=-0.707, hour=15.000
+2026-12-18 20:21:05,788 [INFO]   AMD  : HOLD score=-0.010 ml=65% tv=BUY             rsi=68 vol×0.8
+2026-12-18 20:21:05,896 [INFO]   [GS] ML BUY  xgb=0.63 lgb=0.62 ens=0.62 | Drivers: atr_pct=0.002, hour_cos=-0.707, hour=15.000
+2026-12-18 20:21:05,976 [INFO]   GS   : HOLD score=-0.036 ml=62% tv=BUY             rsi=54 vol×1.2
+2026-12-18 20:21:06,144 [INFO]   [FCX] ML BUY  xgb=0.70 lgb=0.72 ens=0.71 | Drivers: atr_pct=0.003, hour_cos=-0.707, hour=15.000
+2026-12-18 20:21:06,236 [INFO]   FCX  : BUY  score=+0.709 ml=71% tv=BUY             rsi=58 vol×1.1
+2026-12-18 20:21:06,354 [INFO]   [TSLA] ML BUY  xgb=0.66 lgb=0.62 ens=0.64 | Drivers: atr_pct=0.003, hour_cos=-0.707, hour=15.000
+2026-12-18 20:21:06,473 [INFO]   TSLA : HOLD score=-0.018 ml=64% tv=BUY             rsi=33 vol×0.5
+2026-12-18 20:21:06,473 [INFO]   DAL  : HOLDING
+2026-12-18 20:21:06,767 [INFO]   🧪 FILTER (shadow): FCX KEEP (win chance 50% vs cut 50%)
+2026-12-18 20:21:06,767 [INFO]   🎯 Best: FCX (score=0.709) — placing order
+2026-12-18 20:21:06,829 [INFO] VIX fear gauge: 17.3
+2026-12-18 20:21:06,830 [INFO]   FCX: 🐻 BEAR MARKET — half-size position (6% cap)
+2026-12-18 20:21:06,875 [INFO] 🟢 BUY    116×FCX @ $   50.93 | Score:+0.709 | ML:71%(vs66%) | TV:BUY | RSI:58
+2026-12-18 20:21:09,058 [INFO]   FCX  : 🛡️ Alpaca stop order at $49.91 (-2.0%, STOP_LOSS)
+2026-12-18 20:21:09,059 [INFO] Run complete — state saved

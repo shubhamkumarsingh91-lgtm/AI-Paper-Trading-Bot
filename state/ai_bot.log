@@ -48353,3 +48353,33 @@ symbols
 2026-12-21 18:51:10,477 [INFO]   DAL  : HOLD score=-0.354 ml=31% tv=SELL            rsi=47 vol×0.5
 2026-12-21 18:51:10,477 [INFO]   No actionable signal this scan
 2026-12-21 18:51:10,478 [INFO] Run complete — state saved
+2026-12-21 19:01:18,467 [INFO] Run mode: SCAN
+2026-12-21 19:01:18,467 [INFO] 📚 Loaded 18 trades from history
+2026-12-21 19:01:18,467 [INFO] Runtime state restored — watchlist ['AMD', 'GS', 'FCX', 'TSLA', 'DAL']
+2026-12-21 19:01:18,476 [INFO] 📦 Model loaded (XGB + LGB) — accuracy=50.5%  precision=30.5%  walk-forward=31.3%  threshold=0.66  trained=2026-12-19
+2026-12-21 19:01:18,479 [INFO] 🧪 Meta filter loaded (shadow): keep top 60%, cut 0.50, trained 2026-12-19
+2026-12-21 19:01:18,697 [INFO] 
+──────────────────────────────────────────────────────────────────
+2026-12-21 19:01:18,697 [INFO]   📡 INTRADAY NEWS UPDATE — 02:01 PM ET
+2026-12-21 19:01:18,697 [INFO]   Watchlist (5): ['AMD', 'GS', 'FCX', 'TSLA', 'DAL']
+2026-12-21 19:01:18,697 [INFO] ──────────────────────────────────────────────────────────────────
+2026-12-21 19:01:19,003 [INFO]   Alpaca News:     4 articles
+2026-12-21 19:01:19,481 [INFO]   Yahoo Finance:  20 articles
+2026-12-21 19:01:19,482 [INFO]   Articles (last 3 h): 24
+2026-12-21 19:01:19,482 [INFO]   Gemini not available — skipping intraday analysis
+2026-12-21 19:01:19,482 [INFO] ──────────────────────────────────────────────────────────────────
+
+2026-12-21 19:01:20,042 [INFO] 
+── Scan #1 | $98,808.45 equity | 0/5 positions | Model: 50.5% ──
+2026-12-21 19:01:21,547 [INFO]   [AMD] ML BUY  xgb=0.49 lgb=0.52 ens=0.50 | Drivers: hour_cos=-0.966, atr_pct=0.006, hour=13.000
+2026-12-21 19:01:21,702 [INFO]   AMD  : HOLD score=-0.160 ml=50% tv=NEUTRAL         rsi=51 vol×0.3
+2026-12-21 19:01:21,857 [INFO]   [GS] ML HOLD  xgb=0.31 lgb=0.32 ens=0.31 | Drivers: hour_cos=-0.966, atr_pct=0.002, hour=13.000
+2026-12-21 19:01:21,980 [INFO]   GS   : HOLD score=-0.345 ml=31% tv=NEUTRAL         rsi=41 vol×0.4
+2026-12-21 19:01:22,252 [INFO]   [FCX] ML HOLD  xgb=0.24 lgb=0.25 ens=0.24 | Drivers: hour_cos=-0.966, atr_pct=0.003, hour=13.000
+2026-12-21 19:01:22,383 [INFO]   FCX  : HOLD score=-0.417 ml=24% tv=BUY             rsi=69 vol×0.4
+2026-12-21 19:01:22,666 [INFO]   [TSLA] ML HOLD  xgb=0.45 lgb=0.46 ens=0.45 | Drivers: hour_cos=-0.966, atr_pct=0.003, hour=13.000
+2026-12-21 19:01:22,796 [INFO]   TSLA : HOLD score=-0.206 ml=45% tv=BUY             rsi=31 vol×0.4
+2026-12-21 19:01:23,015 [INFO]   [DAL] ML HOLD  xgb=0.30 lgb=0.28 ens=0.29 | Drivers: hour_cos=-0.966, atr_pct=0.003, hour=13.000
+2026-12-21 19:01:23,146 [INFO]   DAL  : HOLD score=-0.370 ml=29% tv=NEUTRAL         rsi=44 vol×0.3
+2026-12-21 19:01:23,146 [INFO]   No actionable signal this scan
+2026-12-21 19:01:23,146 [INFO] Run complete — state saved

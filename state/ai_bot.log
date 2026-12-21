@@ -47856,3 +47856,22 @@ symbols
 ── Scan #1 | $98,808.45 equity | 0/5 positions | Model: 50.5% ──
 2026-12-21 14:41:15,998 [INFO]   ⏰ Before 9:45 ET — opening noise, no new buys yet
 2026-12-21 14:41:15,999 [INFO] Run complete — state saved
+2026-12-21 14:51:17,732 [INFO] Run mode: SCAN
+2026-12-21 14:51:17,732 [INFO] 📚 Loaded 18 trades from history
+2026-12-21 14:51:17,732 [INFO] Runtime state restored — watchlist ['AMD', 'GS', 'FCX', 'TSLA', 'DAL']
+2026-12-21 14:51:17,737 [INFO] 📦 Model loaded (XGB + LGB) — accuracy=50.5%  precision=30.5%  walk-forward=31.3%  threshold=0.66  trained=2026-12-19
+2026-12-21 14:51:17,739 [INFO] 🧪 Meta filter loaded (shadow): keep top 60%, cut 0.50, trained 2026-12-19
+2026-12-21 14:51:18,094 [INFO] 
+── Scan #1 | $98,808.45 equity | 0/5 positions | Model: 50.5% ──
+2026-12-21 14:51:19,295 [INFO]   [AMD] ML BUY  xgb=0.59 lgb=0.56 ens=0.58 | Drivers: hour_cos=-0.707, atr_pct=0.006, hour=9.000
+2026-12-21 14:51:19,381 [INFO]   AMD  : HOLD score=-0.085 ml=58% tv=NEUTRAL         rsi=23 vol×4.9
+2026-12-21 14:51:19,520 [INFO]   [GS] ML HOLD  xgb=0.48 lgb=0.46 ens=0.47 | Drivers: hour_cos=-0.707, atr_pct=0.002, hour=9.000
+2026-12-21 14:51:19,634 [INFO]   GS   : HOLD score=-0.188 ml=47% tv=BUY             rsi=34 vol×0.6
+2026-12-21 14:51:19,913 [INFO]   [FCX] ML BUY  xgb=0.56 lgb=0.53 ens=0.55 | Drivers: hour_cos=-0.707, atr_pct=0.003, hour=9.000
+2026-12-21 14:51:20,006 [INFO]   FCX  : HOLD score=-0.114 ml=55% tv=BUY             rsi=42 vol×0.6
+2026-12-21 14:51:20,246 [INFO]   [TSLA] ML BUY  xgb=0.55 lgb=0.53 ens=0.54 | Drivers: hour_cos=-0.707, atr_pct=0.005, hour=9.000
+2026-12-21 14:51:20,335 [INFO]   TSLA : HOLD score=-0.115 ml=54% tv=STRONG_BUY      rsi=77 vol×2.7
+2026-12-21 14:51:20,507 [INFO]   [DAL] ML HOLD  xgb=0.50 lgb=0.47 ens=0.49 | Drivers: hour_cos=-0.707, atr_pct=0.005, hour=9.000
+2026-12-21 14:51:20,598 [INFO]   DAL  : HOLD score=-0.170 ml=49% tv=STRONG_BUY      rsi=50 vol×1.8
+2026-12-21 14:51:20,598 [INFO]   No actionable signal this scan
+2026-12-21 14:51:20,598 [INFO] Run complete — state saved

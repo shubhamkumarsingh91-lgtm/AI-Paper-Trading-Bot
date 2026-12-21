@@ -1,6 +1,6 @@
 {
 "bot": "b3",
-"generated": "2026-12-21T18:11:18Z",
+"generated": "2026-12-21T18:21:42Z",
 "events": [
 {
 "t": "2026-11-11T20:55:00Z",
@@ -183,22 +183,6 @@
 "place": "vault",
 "kind": "balance",
 "text": "Day’s closing balance: $100,191 (+0.19% since its first recorded day; the market (SPY) -9.08%)."
-},
-{
-"t": "2026-12-17T20:31:08Z",
-"bot": "b3",
-"place": "floor",
-"kind": "scan",
-"text": "Scanned 100 stocks (holding 0 of 5 positions, balance $100,191). 1 passed all its checks: SLB 66%.",
-"count": 100
-},
-{
-"t": "2026-12-17T20:31:36Z",
-"bot": "b3",
-"place": "floor",
-"kind": "skip",
-"text": "Picked SLB (66.0% confident) but skipped it: in a falling market it needs 68.0% before buying.",
-"symbol": "SLB"
 },
 {
 "t": "2026-12-17T20:40:57Z",
@@ -1186,6 +1170,21 @@
 },
 {
 "t": "2026-12-21T18:11:03Z",
+"bot": "b3",
+"place": "floor",
+"kind": "hold",
+"text": "No buy this time: nothing reached its 66% confidence bar."
+},
+{
+"t": "2026-12-21T18:21:11Z",
+"bot": "b3",
+"place": "floor",
+"kind": "scan",
+"text": "Scanned 100 stocks (holding 0 of 5 positions, balance $100,191). None cleared its 66% confidence bar (closest: COIN 58%).",
+"count": 100
+},
+{
+"t": "2026-12-21T18:21:11Z",
 "bot": "b3",
 "place": "floor",
 "kind": "hold",

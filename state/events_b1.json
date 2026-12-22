@@ -1,24 +1,7 @@
 {
 "bot": "b1",
-"generated": "2026-12-22T20:41:21Z",
+"generated": "2026-12-22T20:50:54Z",
 "events": [
-{
-"t": "2026-12-18T20:51:06Z",
-"bot": "b1",
-"place": "broker",
-"kind": "sell",
-"symbol": "FCX",
-"pnl": 0.58,
-"text": "Sold FCX (end-of-day close): made $0.58, +0.0%."
-},
-{
-"t": "2026-12-18T20:51:59Z",
-"bot": "b1",
-"place": "floor",
-"kind": "scan",
-"text": "Scanned its stocks (holding 0 of 5 positions, balance $98,809).",
-"count": 0
-},
 {
 "t": "2026-12-18T20:51:59Z",
 "bot": "b1",
@@ -1204,6 +1187,20 @@
 "kind": "skip",
 "text": "Picked DAL (66.5% confident) but skipped it: in a falling market it needs 68.0% before buying.",
 "symbol": "DAL"
+},
+{
+"t": "2026-12-22T20:50:53Z",
+"bot": "b1",
+"place": "vault",
+"kind": "eod",
+"text": "Market closed: no open positions to sell. Recorded the day’s balance."
+},
+{
+"t": "2026-12-22T20:55:00Z",
+"bot": "b1",
+"place": "vault",
+"kind": "balance",
+"text": "Day’s closing balance: $98,808 (-0.54% since its first recorded day; the market (SPY) -4.49%)."
 }
 ]
 }

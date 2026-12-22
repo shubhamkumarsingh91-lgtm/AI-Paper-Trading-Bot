@@ -1,23 +1,7 @@
 {
 "bot": "b1",
-"generated": "2026-12-22T20:31:31Z",
+"generated": "2026-12-22T20:41:21Z",
 "events": [
-{
-"t": "2026-12-18T20:51:02Z",
-"bot": "b1",
-"place": "broker",
-"kind": "eod",
-"text": "Closing time: sold its 2 open positions so it holds no stock overnight."
-},
-{
-"t": "2026-12-18T20:51:02Z",
-"bot": "b1",
-"place": "broker",
-"kind": "sell",
-"symbol": "DAL",
-"pnl": -33.84,
-"text": "Sold DAL (end-of-day close): lost $33.84, -0.6%."
-},
 {
 "t": "2026-12-18T20:51:06Z",
 "bot": "b1",
@@ -1199,6 +1183,22 @@
 },
 {
 "t": "2026-12-22T20:31:31Z",
+"bot": "b1",
+"place": "floor",
+"kind": "skip",
+"text": "Picked DAL (66.5% confident) but skipped it: in a falling market it needs 68.0% before buying.",
+"symbol": "DAL"
+},
+{
+"t": "2026-12-22T20:41:01Z",
+"bot": "b1",
+"place": "floor",
+"kind": "scan",
+"text": "Scanned 5 stocks (holding 0 of 5 positions, balance $98,808). 1 passed all its checks: DAL 67%.",
+"count": 5
+},
+{
+"t": "2026-12-22T20:41:20Z",
 "bot": "b1",
 "place": "floor",
 "kind": "skip",

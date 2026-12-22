@@ -7,15 +7,22 @@ Public market data and simulated money only. No internal or personal data (no SS
 Educational, not investment advice.
 
 READS (never writes) the live bots' files:
-  Bot 1        state/trade_log.json, state/scorecard.csv
-  Bot 2        state_dt100/trade_log.json, state_dt100/scorecard.csv
+  Bot 1        state/trade_log.json, broker_orders.json, scorecard.csv
+  Bot 2        state_dt100/trade_log.json, broker_orders.json, scorecard.csv
   Regime bot   state/regime_scorecard.csv
 and each shadow test's shadow_lab/runs/<name>/broker.json + equity.csv.
 
 WRITES shadow_lab/SCORECARD.md (readable on GitHub) and shadow_lab/scorecard.json.
 
+REAL FILL PRICES (Dec 22 2026)
+  A bot writes its trade log when it decides to sell, using the last price it saw. The order then
+  fills seconds later at a slightly different price. broker_orders.json holds the prices Alpaca
+  really filled at, so each logged sell is matched to its fill (same stock, same quantity, nearest
+  time) and the P&L is worked out from that. If a fill is not in the file yet (the bots refresh it
+  before the open and at the end of the day), the logged estimate is used and counted as such.
+
 TRADING COSTS
-  Live paper fills are perfect, so the live bots' P&L is shown twice: as Alpaca reports it, and
+  Alpaca paper charges no trading costs, so the live bots' P&L is shown twice: at real fill prices, and
   after an estimated cost of cost_bps_per_side on each buy and each sell (default 0.05% a side).
   Shadow tests already pay that cost inside the simulated broker, so their P&L is after costs.
 
@@ -27,7 +34,7 @@ REAL-MONEY CHECKLIST (all four must be true, for a version that has not been cha
 """
 import csv
 import json
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -93,16 +100,54 @@ def checklist(stats, vs_spy):
     ]
 
 
-def live_trades(log_path):
-    """Closed trades from a live bot's trade_log.json (SELL rows)."""
+def utc(ts):
+    """ISO time -> aware UTC datetime (the bots' logs carry no time zone; GitHub's runners use UTC)."""
+    t = datetime.fromisoformat(str(ts).replace('Z', '+00:00'))
+    return t.astimezone(timezone.utc) if t.tzinfo else t.replace(tzinfo=timezone.utc)
+
+
+# How far a fill may be from its log line. A market order fills seconds after it is logged. A resting
+# stop order can fill well before the bot notices it (at worst over a long weekend).
+FILL_AFTER_LOG = timedelta(minutes=30)
+FILL_BEFORE_LOG = timedelta(days=4)
+
+
+def match_fills(sells, orders):
+    """For each logged sell, the price Alpaca filled it at, or None. Each fill is used only once."""
+    fills = [{'symbol': o['symbol'], 'qty': float(o['qty']), 'price': float(o['price']), 'at': utc(o['filled_at'])}
+             for o in orders if o.get('side') == 'sell' and float(o.get('price') or 0) > 0]
+    pairs = []
+    for i, t in enumerate(sells):
+        logged = utc(t['timestamp'])
+        for j, f in enumerate(fills):
+            if f['symbol'] != t['symbol'] or abs(f['qty'] - abs(float(t['qty']))) > 1e-6:
+                continue
+            gap = f['at'] - logged
+            if -FILL_BEFORE_LOG <= gap <= FILL_AFTER_LOG:
+                pairs.append((abs(gap.total_seconds()), i, j))
+    price, used = {}, set()
+    for _, i, j in sorted(pairs):                       # closest pairs first
+        if i not in price and j not in used:
+            price[i] = fills[j]['price']
+            used.add(j)
+    return [price.get(i) for i in range(len(sells))]
+
+
+def live_trades(log_path, broker_path=None):
+    """Closed trades from a live bot's trade_log.json (SELL rows), at Alpaca's real fill prices where
+    broker_path (broker_orders.json) has them. 'logged_pnl' keeps the bot's own estimate."""
+    sells = [t for t in read_json(log_path, []) if t.get('action') == 'SELL' and 'pnl' in t]
+    orders = read_json(broker_path, {}).get('orders', []) if broker_path else []
     out = []
-    for t in read_json(log_path, []):
-        if t.get('action') != 'SELL' or 'pnl' not in t:
-            continue
-        entry = float(t.get('entry_price') or 0)
+    for t, fill in zip(sells, match_fills(sells, orders)):
+        entry = float(t.get('entry_price') or 0)        # Alpaca's average buy price: already a real fill
         qty = abs(float(t.get('qty') or 0))
-        out.append({'pnl': float(t['pnl']), 'pct': float(t.get('pct') or 0), 'notional': entry * qty,
-                    'date': str(t.get('timestamp', ''))[:10]})
+        pnl, pct = float(t['pnl']), float(t.get('pct') or 0)
+        real = fill is not None and entry > 0
+        if real:
+            pnl, pct = (fill - entry) * qty, fill / entry - 1
+        out.append({'pnl': pnl, 'pct': pct, 'notional': entry * qty, 'logged_pnl': float(t['pnl']),
+                    'real_fill': real, 'date': str(t.get('timestamp', ''))[:10]})
     return out
 
 
@@ -116,8 +161,10 @@ def score_return(rows, ret_key='bot_return', spy_key='spy_return'):
 
 # ── live bots ────────────────────────────────────────────────────────
 def live_bot(name, folder, cost_side, what):
-    trades = live_trades(ROOT / folder / 'trade_log.json')
+    trades = live_trades(ROOT / folder / 'trade_log.json', ROOT / folder / 'broker_orders.json')
     stats = trade_stats(trades, cost_side)
+    stats['pnl_logged'] = round(sum(t['logged_pnl'] for t in trades), 2)
+    stats['real_fills'] = sum(t['real_fill'] for t in trades)
     bot_ret, spy_ret, start, end = score_return(read_csv(ROOT / folder / 'scorecard.csv'))
     vs = None if bot_ret is None else round(bot_ret - spy_ret, 4)
     return {'name': name, 'what': what, 'kind': 'live', 'stats': stats,
@@ -244,10 +291,15 @@ def build(now=None):
     L.append(f"| {rg['name']} | {pct(rg['bot_return'])} | {pct(rg['spy_return'])} | {pct(rg['vs_spy'])} | "
              f"{rg['start'] or '-'} | regime now: {rg['regime_now'] or '-'} |")
     L.append('')
-    L.append('| Bot | Trades | Win rate | Avg win | Avg loss | Win/loss | P&L (Alpaca) | P&L after est. costs | |')
+    L.append('| Bot | Trades | Win rate | Avg win | Avg loss | Win/loss | P&L (real fills) | P&L after est. costs | Bot log estimate |')
     L.append('|---|---|---|---|---|---|---|---|---|')
-    L.append(stats_row(b1['name'], b1['stats']))
-    L.append(stats_row(b2['name'], b2['stats']))
+    for b in (b1, b2):
+        L.append(stats_row(b['name'], b['stats'], money(b['stats']['pnl_logged'])))
+    L.append('')
+    L.append('Real Alpaca fill prices used for '
+             + ' and '.join(f"{b['stats']['real_fills']} of {b['stats']['trades']} {b['name']} trades" for b in (b1, b2))
+             + '. Any others use the logged estimate until the next refresh of the order history. '
+               'The log estimate is the last price the bot saw before selling, shown only for comparison.')
     L.append('')
     if rg['sideways_days']:
         L.append(f"**Regime bot, sideways days only** ({rg['sideways_days']} days holding the stock basket): "
@@ -284,7 +336,8 @@ def build(now=None):
     if control:
         cs = control['stats']
         since = control['started'] or ''
-        live_same = [t for t in live_trades(ROOT / 'state_dt100' / 'trade_log.json') if t['date'] >= since]
+        live_same = [t for t in live_trades(ROOT / 'state_dt100' / 'trade_log.json',
+                                          ROOT / 'state_dt100' / 'broker_orders.json') if t['date'] >= since]
         ls = trade_stats(live_same, cost_side)
         L.append('### Simulator check')
         L.append('')

@@ -26,7 +26,7 @@
       "name": "bot2-no-ema50-veto",
       "active": true,
       "started": "2026-12-14",
-      "what": "Bot 2 without the 'price below its 50-day average' veto.",
+      "what": "Bot 2 without the 'price below its EMA50' veto (the average of the last 50 fifteen-minute candles, so about 2 trading days, not 50 days).",
       "why": "That veto blocked most buys in the recent falling market. Tests whether the veto protects the bot or just stops it from trading.",
       "drop_vetoes": ["BELOW_EMA50"],
       "settings": {}
@@ -39,6 +39,14 @@
       "why": "Shubham's idea: small wiggles should not shake the bot out of a rising stock, and a good winner can be held into the next day. Only the selling differs from control-bot2-copy, so the comparison shows whether these exits help.",
       "exits": "bot0",
       "settings": {}
+    },
+    {
+      "name": "bot2-no-bear-buys",
+      "active": true,
+      "started": "2026-12-23",
+      "what": "Bot 2, but it buys nothing while the market is in bear mode (SPY below its 50-day average). The live rule still buys then, at half size and only at 68%+ confidence.",
+      "why": "In the 12-month backtest in PR 23 the live rule made -1.94% and no bear buys +0.04%, better in 6 of 9 periods. Break-even is not an edge, so this checks the rule on new days.",
+      "settings": {"BEAR_MIN_CONF": 1.01}
     }
   ]
 }

@@ -36,6 +36,10 @@ Both are used: backtest first, and only an idea that passes moves to the shadow 
 
 Shadow tests check the market once an hour; the live bots check every 10 minutes. So the control copy trades less often than live Bot 2, but all tests share that same handicap, so comparisons between tests stay fair.
 
+## How live profit is counted
+
+The scorecard uses the prices Alpaca really filled at (`broker_orders.json`), not the price the bot saw just before it sold. Each logged sell is matched to its fill by stock, quantity and nearest time. If a fill is not in the file yet, the logged estimate is used and the scorecard says so. Hand-checked tests: `tests/test_scorecard_fills.py`.
+
 ## Safety
 
 - The simulated broker passes only one call to Alpaca, the read-only market clock. A unit test checks this.

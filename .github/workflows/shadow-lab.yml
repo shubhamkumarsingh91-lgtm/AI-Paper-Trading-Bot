@@ -24,20 +24,20 @@ on:
         default: "auto"
 
 concurrency:
-  group: shadow-lab
+  group: shadow-replay-check
   cancel-in-progress: false
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: main
+          ref: shadow-low-bar-check
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
@@ -52,25 +52,5 @@ jobs:
         env:
           SHADOW_ALPACA_API_KEY: ${{ secrets.REGIME_ALPACA_API_KEY }}
           SHADOW_ALPACA_SECRET_KEY: ${{ secrets.REGIME_ALPACA_SECRET_KEY }}
-        run: python shadow_lab/run_shadow.py --mode ${{ github.event.inputs.mode || 'auto' }}
+        run: python shadow_lab/replay_check.py
 
-      - name: Rebuild scorecard
-        if: always()
-        run: python shadow_lab/scorecard.py > /dev/null
-
-      - name: Save results
-        if: always()
-        run: |
-          git config user.name "shadow-lab"
-          git config user.email "actions@github.com"
-          git add shadow_lab/ || true
-          git diff --cached --quiet && exit 0
-          git commit -m "shadow lab update [skip ci]"
-          # Live bots push to main too; each writes only its own folder, so just pull and retry.
-          for i in 1 2 3 4 5; do
-            if git pull --rebase origin main; then git push origin HEAD:main && exit 0
-            else git rebase --abort 2>/dev/null || true; fi
-            echo "Push raced with a live bot (attempt $i); retrying"
-            sleep $(( i * 4 + RANDOM % 5 ))
-          done
-          echo "Could not push after 5 attempts"; exit 1

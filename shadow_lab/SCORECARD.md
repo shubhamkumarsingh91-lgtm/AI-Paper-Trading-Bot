@@ -2,7 +2,7 @@
 
 > **Disclaimer:** Independent personal project, not tied to any employer or agency. Paper and simulated money only, public market data only, no internal or personal data (no SSNs/PHI). Educational, not investment advice.
 
-Updated 2026-12-23 23:55 UTC. Rebuilt automatically after every shadow run. Trading cost assumed: 0.05% per buy and per sell (0.10% per round trip).
+Updated 2026-12-24 06:18 UTC. Rebuilt automatically after every shadow run. Trading cost assumed: 0.05% per buy and per sell (0.10% per round trip).
 
 ## 1. Live bots (Alpaca paper accounts)
 
@@ -35,11 +35,14 @@ Updated 2026-12-23 23:55 UTC. Rebuilt automatically after every shadow run. Trad
 
 ## 2. Shadow tests (simulated broker, costs included)
 
-Each test is the real Bot 2 engine with the same trained model as live Bot 2, on the same market days, with one rule changed. A test is judged against the control copy after 30+ trades each.
+Each test is the real Bot 2 engine with the same trained model as live Bot 2, on the same market days, with one rule changed compared with the yardstick, control-low-bar. A test is judged against it after 30+ trades each.
+
+Confidence bar for the low-bar tests right now: **58%** (changes are in `bar_history.csv`).
 
 | Test | Trades | Win rate | Avg win | Avg loss | Win/loss | P&L | P&L after costs | Verdict |
 |---|---|---|---|---|---|---|---|---|
-| control-bot2-copy | 0 | - | - | - | - | - | - | Yardstick |
+| control-bot2-copy | 0 | - | - | - | - | - | - | Simulator check only |
+| control-low-bar | 0 | - | - | - | - | - | - | Yardstick |
 | bot1-stocks-on-bot2-rules | 0 | - | - | - | - | - | - | Collecting data (0/30 trades; control 0/30) |
 | bot2-no-ema50-veto | 0 | - | - | - | - | - | - | Collecting data (0/30 trades; control 0/30) |
 | bot0-ride-winners | 0 | - | - | - | - | - | - | Collecting data (0/30 trades; control 0/30) |
@@ -47,9 +50,10 @@ Each test is the real Bot 2 engine with the same trained model as live Bot 2, on
 | Test | Return | SPY, same days | vs SPY | Since | Open now |
 |---|---|---|---|---|---|
 | control-bot2-copy | +0.0% | +0.3% | -0.3% | 2026-12-21 | - |
-| bot1-stocks-on-bot2-rules | +0.0% | +0.3% | -0.3% | 2026-12-21 | - |
-| bot2-no-ema50-veto | +0.0% | +0.3% | -0.3% | 2026-12-21 | - |
-| bot0-ride-winners | +0.0% | +0.3% | -0.3% | 2026-12-21 | - |
+| control-low-bar | - | - | - | 2026-12-24 | - |
+| bot1-stocks-on-bot2-rules | - | - | - | 2026-12-24 | - |
+| bot2-no-ema50-veto | - | - | - | 2026-12-24 | - |
+| bot0-ride-winners | - | - | - | 2026-12-24 | - |
 
 ### Simulator check
 
@@ -57,14 +61,15 @@ Since 2026-12-14, live Bot 2 closed 3 trades ($-191.86 after estimated costs); t
 
 ## 3. What each test is checking
 
-- **control-bot2-copy**: An exact copy of Bot 2 (Day-Trade-100), same model, same rules. The yardstick. Every other test is compared with this copy, so all tests face the same market days and the same trading costs. Comparing it with live Bot 2 also shows how close the simulator is to Alpaca paper.
-- **bot1-stocks-on-bot2-rules**: Bot 1's five stocks (AMD, GS, FCX, TSLA, DAL), traded with Bot 2's simpler buy rule and normal end-of-day exits. Bot 1 made only 7 trades in 7 weeks because its filters block almost every buy. Tests whether Bot 2's rule lets it trade enough to be judged.
-- **bot2-no-ema50-veto**: Bot 2 without the 'price below its 50-day average' veto. That veto blocked most buys in the recent falling market. Tests whether the veto protects the bot or just stops it from trading.
-- **bot0-ride-winners**: Bot 0: Bot 2's buys, stocks, stop-loss and profit locks, but it lets winners run. Sells on a dip (2 red 15-minute candles in a row, the last closing below the 9-candle average), keeps a stock overnight if it is up 1%+ and above that average (max 2 nights, sold if it falls back to the buy price), and sells a carried stock at the first check of the day if it is below today's open. Shubham's idea: small wiggles should not shake the bot out of a rising stock, and a good winner can be held into the next day. Only the selling differs from control-bot2-copy, so the comparison shows whether these exits help.
+- **control-bot2-copy**: An exact copy of Bot 2 (Day-Trade-100), same model, same rules. Keeps the live confidence bar, so it rarely trades. The simulator check: comparing it with live Bot 2 shows how close the lab is to Alpaca paper. The tests are compared with control-low-bar instead.
+- **control-low-bar**: Bot 2 with one change: it buys at the lab's low bar (its "confidence_bar" below) instead of the live bar (picked nightly, 66% now, and 68% in a falling market). The yardstick for every test below, which all use the same low bar. It also shows whether trading more often helps or just loses more: a lower bar means weaker signals.
+- **bot1-stocks-on-bot2-rules**: Bot 1's five stocks (AMD, GS, FCX, TSLA, DAL), traded with Bot 2's simpler buy rule and normal end-of-day exits. Buys at the lab's low bar. Bot 1 made only 7 trades in 7 weeks because its filters block almost every buy. Tests whether Bot 2's rule lets it trade enough to be judged.
+- **bot2-no-ema50-veto**: Bot 2 without the 'price below its 50-day average' veto. Buys at the lab's low bar. That veto blocked most buys in the recent falling market. Tests whether the veto protects the bot or just stops it from trading.
+- **bot0-ride-winners**: Bot 0: Bot 2's buys, stocks, stop-loss and profit locks, but it lets winners run. Sells on a dip (2 red 15-minute candles in a row, the last closing below the 9-candle average), keeps a stock overnight if it is up 1%+ and above that average (max 2 nights, sold if it falls back to the buy price), and sells a carried stock at the first check of the day if it is below today's open. Buys at the lab's low bar. Shubham's idea: small wiggles should not shake the bot out of a rising stock, and a good winner can be held into the next day. Only the selling differs from control-low-bar, so the comparison shows whether these exits help.
 
 ## How a change goes live
 
 1. Backtest the idea on past data (as before).
 2. If it passes, add it as a test in `shadow_lab/candidates.json`. The live bots are not touched.
-3. Let it run forward next to the control copy until both have 30+ trades.
-4. Only a test that beats the control copy after costs moves to a live bot. That live bot's scorecard then restarts, and nothing else changes on it for the next test period.
+3. Let it run forward next to the yardstick until both have 30+ trades.
+4. Only a test that beats the yardstick after costs moves to a live bot. That live bot's scorecard then restarts, and nothing else changes on it for the next test period.

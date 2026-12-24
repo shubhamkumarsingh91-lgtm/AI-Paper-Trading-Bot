@@ -160,3 +160,14 @@ def test_confidence_bar_refuses_bad_values_and_unknown_engines():
             apply_confidence_bar(ok, bad)
     with pytest.raises(ValueError):
         apply_confidence_bar(SimpleNamespace(ML_DECISION_THRESHOLD=0.66, combined_signal=None), 0.58)
+
+
+def test_candidates_file_keeps_comparisons_fair():
+    from pathlib import Path
+    cfg = json.loads((Path(__file__).parent.parent / 'shadow_lab' / 'candidates.json').read_text())
+    by = {c['name']: c for c in cfg['candidates']}
+    yard = by[cfg['yardstick']]
+    assert 'confidence_bar' not in by['control-bot2-copy']           # must stay an exact copy of live Bot 2
+    for name, c in by.items():
+        if name != 'control-bot2-copy' and c['active']:
+            assert c['confidence_bar'] == yard['confidence_bar']     # only the tested rule may differ

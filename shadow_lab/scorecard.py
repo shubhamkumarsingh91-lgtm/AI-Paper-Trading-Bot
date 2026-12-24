@@ -186,7 +186,7 @@ def verdict(test, control, min_trades):
         return 'Ahead of the control copy - candidate to move to a live bot'
     if a > b:
         return 'Ahead of the control copy, but still losing money after costs'
-    return 'Behind the control copy - keep the live rule'
+    return 'Behind the control copy - drop the idea'
 
 
 # ── report ───────────────────────────────────────────────────────────
@@ -219,9 +219,15 @@ def build(now=None):
     b2 = live_bot('Bot 2 (Day-Trade-100)', 'state_dt100', cost_side, 'AI day trader, 100 most-traded S&P 500 stocks.')
     rg = regime_bot()
     tests = [shadow_test(c, min_trades) for c in cfg['candidates']]
-    control = next((t for t in tests if t['name'].startswith('control')), tests[0] if tests else None)
+    # The yardstick is the test the others are judged against; the simulator check always uses the copy
+    # that still has live Bot 2's own bar (Dec 24 2026: they became two different tests).
+    first = next((t for t in tests if t['name'].startswith('control')), tests[0] if tests else None)
+    control = next((t for t in tests if t['name'] == cfg.get('yardstick')), first)
+    live_copy = next((t for t in tests if t['name'] == 'control-bot2-copy'), None)
     for t in tests:
         t['verdict'] = verdict(t, control, min_trades) if control else '-'
+        if t is live_copy and t is not control:
+            t['verdict'] = 'Simulator check only'
 
     L = []
     L.append('# Shadow Lab scorecard')
@@ -265,8 +271,8 @@ def build(now=None):
     L.append('## 2. Shadow tests (simulated broker, costs included)')
     L.append('')
     L.append('Each test is the real Bot 2 engine with the same trained model as live Bot 2, on the same market '
-             'days, with one rule changed. A test is judged against the control copy after '
-             f'{min_trades}+ trades each.')
+             f"days, with one rule changed compared with the yardstick, {control['name'] if control else '-'}. "
+             f'A test is judged against it after {min_trades}+ trades each.')
     L.append('')
     L.append('| Test | Trades | Win rate | Avg win | Avg loss | Win/loss | P&L | P&L after costs | Verdict |')
     L.append('|---|---|---|---|---|---|---|---|---|')
@@ -281,9 +287,9 @@ def build(now=None):
         L.append(f"| {t['name']} | {pct(t['bot_return'])} | {pct(t['spy_return'])} | {pct(t['vs_spy'])} | "
                  f"{t['start'] or t['started'] or '-'} | {', '.join(t['open_positions']) or '-'} |")
     L.append('')
-    if control:
-        cs = control['stats']
-        since = control['started'] or ''
+    if live_copy:
+        cs = live_copy['stats']
+        since = live_copy['started'] or ''
         live_same = [t for t in live_trades(ROOT / 'state_dt100' / 'trade_log.json') if t['date'] >= since]
         ls = trade_stats(live_same, cost_side)
         L.append('### Simulator check')
@@ -304,8 +310,8 @@ def build(now=None):
     L.append('')
     L.append('1. Backtest the idea on past data (as before).')
     L.append('2. If it passes, add it as a test in `shadow_lab/candidates.json`. The live bots are not touched.')
-    L.append(f'3. Let it run forward next to the control copy until both have {min_trades}+ trades.')
-    L.append('4. Only a test that beats the control copy after costs moves to a live bot. That live bot\'s '
+    L.append(f'3. Let it run forward next to the yardstick until both have {min_trades}+ trades.')
+    L.append('4. Only a test that beats the yardstick after costs moves to a live bot. That live bot\'s '
              'scorecard then restarts, and nothing else changes on it for the next test period.')
     L.append('')
 

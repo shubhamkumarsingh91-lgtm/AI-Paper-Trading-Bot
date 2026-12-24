@@ -11,7 +11,9 @@ Every rule change on a live bot restarts its track record. Bot 1 changed so ofte
 - The three live bots stay frozen and keep a clean scorecard.
 - Each new idea runs as a *shadow test*: the real Bot 2 engine, with the same trained model as live Bot 2, on the same market days, with **one rule changed**.
 - Shadow tests trade through a simulated broker that charges a trading cost on every buy and sell (0.05% a side by default). Alpaca paper fills every order at a perfect price, so this is a more honest preview of real money.
-- Every test is compared with **control-bot2-copy**, an exact copy of Bot 2 running under the same conditions. A test only "wins" if it beats that copy after costs over 30+ trades each.
+- **Low bar (Dec 24 2026):** the tests buy at 58% model confidence (`"confidence_bar"` in `candidates.json`) instead of live Bot 2's bar (picked nightly, 66% now, and 68% in a falling market). At the live bar no test traded in its first three days, so nothing could be judged.
+- Every test is compared with **control-low-bar**: Bot 2 with that same 58% bar and nothing else changed. A test only "wins" if it beats it after costs over 30+ trades each. A win was measured at the low bar, so check it at the live bar before moving it to a live bot.
+- **control-bot2-copy** is still an exact copy of Bot 2, live bar included. It is now only the simulator check against the live account.
 
 ## Backtest vs shadow test
 

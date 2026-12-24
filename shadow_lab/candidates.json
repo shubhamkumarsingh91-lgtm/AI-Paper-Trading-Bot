@@ -1,44 +1,58 @@
 {
   "_disclaimer": "Independent personal project, not tied to any employer or agency. Public market data and simulated money only. No internal or personal data (no SSNs/PHI).",
-  "_how_to_add_a_test": "Copy a block below, give it a new name, change what you want to test. 'settings' can change any UPPER_CASE setting of ai_trading_bot.py (e.g. MAX_POSITIONS, STOP_PCT, NO_NEW_BUYS_BEFORE). 'watchlist' swaps the stocks. 'drop_vetoes' removes Bot 2 safety vetoes (BELOW_EMA50, TOP_OF_BAND, RSI>78). Set 'active' to false to pause a test; its results stay.",
+  "_how_to_add_a_test": "Copy a block below, give it a new name, change what you want to test. 'settings' can change any UPPER_CASE setting of ai_trading_bot.py (e.g. MAX_POSITIONS, STOP_PCT, NO_NEW_BUYS_BEFORE). 'watchlist' swaps the stocks. 'drop_vetoes' removes Bot 2 safety vetoes (BELOW_EMA50, TOP_OF_BAND, RSI>78). Set 'active' to false to pause a test; its results stay. 'confidence_bar' (0.5 to below 1) lets a test buy at a lower model confidence than live Bot 2: it replaces both the nightly bar and the 68% falling-market bar.",
   "cost_bps_per_side": 5,
   "start_cash": 100000,
   "min_trades_for_verdict": 30,
+  "_why_the_low_bar": "Dec 24 2026: in the first three days (Dec 21-23) no test made a single trade, because all copied live Bot 2's bar (66%, or 68% in a falling market). The tests now start at 58% so they trade daily and can be compared. control-low-bar is the yardstick; control-bot2-copy keeps the live bar and is only the simulator check. tune_bar.py may move the bar before each market day; bar_history.csv lists every change.",
+  "yardstick": "control-low-bar",
   "candidates": [
     {
       "name": "control-bot2-copy",
       "active": true,
       "started": "2026-12-14",
-      "what": "An exact copy of Bot 2 (Day-Trade-100), same model, same rules.",
-      "why": "The yardstick. Every other test is compared with this copy, so all tests face the same market days and the same trading costs. Comparing it with live Bot 2 also shows how close the simulator is to Alpaca paper.",
+      "what": "An exact copy of Bot 2 (Day-Trade-100), same model, same rules. Keeps the live confidence bar, so it rarely trades.",
+      "why": "The simulator check: comparing it with live Bot 2 shows how close the lab is to Alpaca paper. The tests are compared with control-low-bar instead.",
+      "settings": {}
+    },
+    {
+      "name": "control-low-bar",
+      "active": true,
+      "started": "2026-12-24",
+      "what": "Bot 2 with one change: it buys at the lab's low bar (its \"confidence_bar\" below) instead of the live bar (picked nightly, 66% now, and 68% in a falling market).",
+      "why": "The yardstick for every test below, which all use the same low bar. It also shows whether trading more often helps or just loses more: a lower bar means weaker signals.",
+      "confidence_bar": 0.58,
       "settings": {}
     },
     {
       "name": "bot1-stocks-on-bot2-rules",
       "active": true,
-      "started": "2026-12-14",
-      "what": "Bot 1's five stocks (AMD, GS, FCX, TSLA, DAL), traded with Bot 2's simpler buy rule and normal end-of-day exits.",
+      "started": "2026-12-24",
+      "what": "Bot 1's five stocks (AMD, GS, FCX, TSLA, DAL), traded with Bot 2's simpler buy rule and normal end-of-day exits. Buys at the lab's low bar.",
       "why": "Bot 1 made only 7 trades in 7 weeks because its filters block almost every buy. Tests whether Bot 2's rule lets it trade enough to be judged.",
       "watchlist": ["AMD", "GS", "FCX", "TSLA", "DAL"],
-      "settings": {}
+      "settings": {},
+      "confidence_bar": 0.58
     },
     {
       "name": "bot2-no-ema50-veto",
       "active": true,
-      "started": "2026-12-14",
-      "what": "Bot 2 without the 'price below its 50-day average' veto.",
+      "started": "2026-12-24",
+      "what": "Bot 2 without the 'price below its 50-day average' veto. Buys at the lab's low bar.",
       "why": "That veto blocked most buys in the recent falling market. Tests whether the veto protects the bot or just stops it from trading.",
       "drop_vetoes": ["BELOW_EMA50"],
-      "settings": {}
+      "settings": {},
+      "confidence_bar": 0.58
     },
     {
       "name": "bot0-ride-winners",
       "active": true,
-      "started": "2026-12-21",
-      "what": "Bot 0: Bot 2's buys, stocks, stop-loss and profit locks, but it lets winners run. Sells on a dip (2 red 15-minute candles in a row, the last closing below the 9-candle average), keeps a stock overnight if it is up 1%+ and above that average (max 2 nights, sold if it falls back to the buy price), and sells a carried stock at the first check of the day if it is below today's open.",
-      "why": "Shubham's idea: small wiggles should not shake the bot out of a rising stock, and a good winner can be held into the next day. Only the selling differs from control-bot2-copy, so the comparison shows whether these exits help.",
+      "started": "2026-12-24",
+      "what": "Bot 0: Bot 2's buys, stocks, stop-loss and profit locks, but it lets winners run. Sells on a dip (2 red 15-minute candles in a row, the last closing below the 9-candle average), keeps a stock overnight if it is up 1%+ and above that average (max 2 nights, sold if it falls back to the buy price), and sells a carried stock at the first check of the day if it is below today's open. Buys at the lab's low bar.",
+      "why": "Shubham's idea: small wiggles should not shake the bot out of a rising stock, and a good winner can be held into the next day. Only the selling differs from control-low-bar, so the comparison shows whether these exits help.",
       "exits": "bot0",
-      "settings": {}
+      "settings": {},
+      "confidence_bar": 0.58
     }
   ]
 }

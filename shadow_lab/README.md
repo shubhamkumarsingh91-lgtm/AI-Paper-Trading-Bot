@@ -11,7 +11,10 @@ Every rule change on a live bot restarts its track record. Bot 1 changed so ofte
 - The three live bots stay frozen and keep a clean scorecard.
 - Each new idea runs as a *shadow test*: the real Bot 2 engine, with the same trained model as live Bot 2, on the same market days, with **one rule changed**.
 - Shadow tests trade through a simulated broker that charges a trading cost on every buy and sell (0.05% a side by default). Alpaca paper fills every order at a perfect price, so this is a more honest preview of real money.
-- Every test is compared with **control-bot2-copy**, an exact copy of Bot 2 running under the same conditions. A test only "wins" if it beats that copy after costs over 30+ trades each.
+- **Low bar (Dec 24 2026):** the tests started buying at 58% model confidence (`"confidence_bar"` in `candidates.json`) instead of live Bot 2's bar (picked nightly, 66% now, and 68% in a falling market). At the live bar no test traded in its first three days, so nothing could be judged.
+- **Pre-market bar check:** about an hour before the open, `tune_bar.py` looks at control-low-bar. No buy on the last market day: the bar drops 2 points. 20+ trades at this bar losing money on average after costs: it goes up 2 points. It stays between 54% and 68%, all tests move together, and every change is logged in `bar_history.csv`.
+- Every test is compared with **control-low-bar**: Bot 2 with that same low bar and nothing else changed. A test only "wins" if it beats it after costs over 30+ trades each. A win was measured at the low bar, so check it at the live bar before moving it to a live bot.
+- **control-bot2-copy** is still an exact copy of Bot 2, live bar included. It is now only the simulator check against the live account.
 
 ## Backtest vs shadow test
 
@@ -30,6 +33,7 @@ Both are used: backtest first, and only an idea that passes moves to the shadow 
 | `candidates.json` | The list of tests. Add, pause (`"active": false`) or remove tests here |
 | `run_shadow.py` | Runs every active test once |
 | `fake_broker.py` | The simulated broker; no order ever reaches Alpaca |
+| `tune_bar.py` | Pre-market check that moves the low bar by at most 2 points a day |
 | `scorecard.py` | Builds `SCORECARD.md` for the 3 live bots + every test, including the real-money checklist |
 | `runs/<test>/` | Each test's memory: `broker.json` (cash, positions, every closed trade), `equity.csv`, `trade_log.json` |
 | `.github/workflows/shadow-lab.yml` | Runs the lab hourly (:45) during market hours, plus end of day at 3:55 pm New York |

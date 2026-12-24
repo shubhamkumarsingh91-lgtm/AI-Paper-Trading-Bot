@@ -137,3 +137,37 @@ def test_pick_mode():
     assert pick_mode(fri(16, 5), False) == 'eod'      # end of day still runs just after the close
     assert pick_mode(fri(20, 0), False) is None
     assert pick_mode(datetime(2026, 12, 12, 15, 55), False) is None   # Saturday
+
+
+def test_confidence_bar_sets_both_bars_even_after_a_model_reload():
+    from shadow_lab.run_shadow import apply_confidence_bar
+    bot = SimpleNamespace(ML_DECISION_THRESHOLD=0.66, BEAR_MIN_CONF=0.68)
+    # stand-in for the engine: a buy must clear both bars
+    bot.combined_signal = lambda sym, ml, tv: (
+        'BUY' if ml >= max(bot.ML_DECISION_THRESHOLD, bot.BEAR_MIN_CONF) else 'HOLD')
+    assert bot.combined_signal('AAA', 0.60, None) == 'HOLD'
+    apply_confidence_bar(bot, 0.58)
+    bot.ML_DECISION_THRESHOLD = 0.66                 # the engine reloads its model after our settings
+    assert bot.combined_signal('AAA', 0.60, None) == 'BUY'
+    assert bot.combined_signal('AAA', 0.57, None) == 'HOLD'
+
+
+def test_confidence_bar_refuses_bad_values_and_unknown_engines():
+    from shadow_lab.run_shadow import apply_confidence_bar
+    ok = SimpleNamespace(ML_DECISION_THRESHOLD=0.66, BEAR_MIN_CONF=0.68, combined_signal=None)
+    for bad in (0.3, 1.0, 58):
+        with pytest.raises(ValueError):
+            apply_confidence_bar(ok, bad)
+    with pytest.raises(ValueError):
+        apply_confidence_bar(SimpleNamespace(ML_DECISION_THRESHOLD=0.66, combined_signal=None), 0.58)
+
+
+def test_candidates_file_keeps_comparisons_fair():
+    from pathlib import Path
+    cfg = json.loads((Path(__file__).parent.parent / 'shadow_lab' / 'candidates.json').read_text())
+    by = {c['name']: c for c in cfg['candidates']}
+    yard = by[cfg['yardstick']]
+    assert 'confidence_bar' not in by['control-bot2-copy']           # must stay an exact copy of live Bot 2
+    for name, c in by.items():
+        if name != 'control-bot2-copy' and c['active']:
+            assert c['confidence_bar'] == yard['confidence_bar']     # only the tested rule may differ

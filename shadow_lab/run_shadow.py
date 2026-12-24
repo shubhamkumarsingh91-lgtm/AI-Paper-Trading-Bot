@@ -59,6 +59,29 @@ def pick_mode(now_et, market_open):
     return None
 
 
+def apply_confidence_bar(bot, bar):
+    """Let a test buy at a lower model confidence than live Bot 2 (candidates.json: "confidence_bar").
+
+    The live engine has TWO bars: ML_DECISION_THRESHOLD (picked again at every nightly retrain) and
+    BEAR_MIN_CONF (a fixed 68% whenever SPY is below its 50-day average). Lowering only one changes
+    nothing in a falling market, so this sets both. The engine reloads the first one together with the
+    model, after our settings are applied, so it is set again on every signal.
+    """
+    bar = float(bar)
+    if not 0.5 <= bar < 1:
+        raise ValueError(f'confidence_bar must be from 0.5 to below 1, got {bar}')
+    for k in ('ML_DECISION_THRESHOLD', 'BEAR_MIN_CONF'):
+        if not hasattr(bot, k):
+            raise ValueError(f'engine setting {k} not found - confidence_bar would do nothing')
+    prev_signal = bot.combined_signal
+
+    def signal_at_bar(symbol, ml, tv):
+        bot.ML_DECISION_THRESHOLD = bar
+        bot.BEAR_MIN_CONF = bar
+        return prev_signal(symbol, ml, tv)
+    bot.combined_signal = signal_at_bar
+
+
 # ══════════════════════════════════════════════════════════════════════
 # ONE TEST (runs in its own process, so every test starts from a clean engine)
 # ══════════════════════════════════════════════════════════════════════
@@ -152,6 +175,9 @@ def run_candidate(cand, mode, cfg, cache_dir):
         if not k.isupper() or not hasattr(bot, k):
             raise ValueError(f'[{name}] unknown setting {k}')
         setattr(bot, k, tuple(v) if isinstance(getattr(bot, k), tuple) else v)
+
+    if cand.get('confidence_bar') is not None:
+        apply_confidence_bar(bot, cand['confidence_bar'])
 
     # ── the simulated broker replaces Alpaca ──
     from shadow_lab.fake_broker import FakeBroker

@@ -50,7 +50,9 @@ jobs:
       - name: Run shadow tests
         if: github.event.inputs.mode != 'scorecard'
         env:
+          ALPACA_API_KEY: ${{ secrets.REGIME_ALPACA_API_KEY }}
+          ALPACA_SECRET_KEY: ${{ secrets.REGIME_ALPACA_SECRET_KEY }}
           SHADOW_ALPACA_API_KEY: ${{ secrets.REGIME_ALPACA_API_KEY }}
           SHADOW_ALPACA_SECRET_KEY: ${{ secrets.REGIME_ALPACA_SECRET_KEY }}
-        run: python shadow_lab/replay_check.py
+        run: set -o pipefail; python backtest_shadow_bar.py --folds 1 --fold-days 20 --fake 2>&1 | tail -25 && python backtest_shadow_bar.py 2>&1
 

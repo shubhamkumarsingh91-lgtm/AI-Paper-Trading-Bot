@@ -2,14 +2,14 @@
 
 > **Disclaimer:** Independent personal project, not tied to any employer or agency. Paper and simulated money only, public market data only, no internal or personal data (no SSNs/PHI). Educational, not investment advice.
 
-Updated 2026-12-24 20:46 UTC. Rebuilt automatically after every shadow run. Trading cost assumed: 0.05% per buy and per sell (0.10% per round trip).
+Updated 2026-12-24 20:56 UTC. Rebuilt automatically after every shadow run. Trading cost assumed: 0.05% per buy and per sell (0.10% per round trip).
 
 ## 1. Live bots (Alpaca paper accounts)
 
 | Bot | Return | SPY, same days | vs SPY | Since | Last trade |
 |---|---|---|---|---|---|
-| Bot 1 | -0.5% | -3.7% | +3.2% | 2026-10-22 | 2026-12-18 |
-| Bot 2 (Day-Trade-100) | +0.2% | -4.3% | +4.5% | 2026-10-19 | 2026-12-15 |
+| Bot 1 | -0.5% | -2.9% | +2.4% | 2026-10-22 | 2026-12-18 |
+| Bot 2 (Day-Trade-100) | +0.2% | -3.5% | +3.7% | 2026-10-19 | 2026-12-15 |
 | Regime bot | -4.6% | -5.3% | +0.7% | 2026-10-18 | regime now: SIDEWAYS |
 
 | Bot | Trades | Win rate | Avg win | Avg loss | Win/loss | P&L (Alpaca) | P&L after est. costs | |
@@ -42,18 +42,18 @@ Confidence bar for the low-bar tests right now: **58%** (changes are in `bar_his
 | Test | Trades | Win rate | Avg win | Avg loss | Win/loss | P&L | P&L after costs | Verdict |
 |---|---|---|---|---|---|---|---|---|
 | control-bot2-copy | 0 | - | - | - | - | - | - | Simulator check only |
-| control-low-bar | 0 | - | - | - | - | - | - | Yardstick |
-| bot1-stocks-on-bot2-rules | 0 | - | - | - | - | - | - | Collecting data (0/30 trades; control 0/30) |
-| bot2-no-ema50-veto | 0 | - | - | - | - | - | - | Collecting data (0/30 trades; control 0/30) |
-| bot0-ride-winners | 1 | 0% | - | -0.61% | - | $-73.20 | $-73.20 | Collecting data (1/30 trades; control 0/30) |
+| control-low-bar | 1 | 0% | - | -1.59% | - | $-189.95 | $-189.95 | Yardstick |
+| bot1-stocks-on-bot2-rules | 0 | - | - | - | - | - | - | Collecting data (0/30 trades; control 1/30) |
+| bot2-no-ema50-veto | 1 | 0% | - | -1.59% | - | $-189.95 | $-189.95 | Collecting data (1/30 trades; control 1/30) |
+| bot0-ride-winners | 1 | 0% | - | -0.61% | - | $-73.20 | $-73.20 | Collecting data (1/30 trades; control 1/30) |
 
 | Test | Return | SPY, same days | vs SPY | Since | Open now |
 |---|---|---|---|---|---|
-| control-bot2-copy | +0.0% | +0.3% | -0.3% | 2026-12-21 | - |
-| control-low-bar | - | - | - | 2026-12-24 | MRVL |
-| bot1-stocks-on-bot2-rules | - | - | - | 2026-12-24 | - |
-| bot2-no-ema50-veto | - | - | - | 2026-12-24 | MRVL |
-| bot0-ride-winners | - | - | - | 2026-12-24 | - |
+| control-bot2-copy | +0.0% | +1.1% | -1.1% | 2026-12-21 | - |
+| control-low-bar | -0.2% | +0.0% | -0.2% | 2026-12-24 | - |
+| bot1-stocks-on-bot2-rules | +0.0% | +0.0% | +0.0% | 2026-12-24 | - |
+| bot2-no-ema50-veto | -0.2% | +0.0% | -0.2% | 2026-12-24 | - |
+| bot0-ride-winners | -0.1% | +0.0% | -0.1% | 2026-12-24 | - |
 
 ### Simulator check
 

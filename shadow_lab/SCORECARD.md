@@ -2,7 +2,7 @@
 
 > **Disclaimer:** Independent personal project, not tied to any employer or agency. Paper and simulated money only, public market data only, no internal or personal data (no SSNs/PHI). Educational, not investment advice.
 
-Updated 2026-12-28 16:46 UTC. Rebuilt automatically after every shadow run. Trading cost assumed: 0.05% per buy and per sell (0.10% per round trip).
+Updated 2026-12-28 17:47 UTC. Rebuilt automatically after every shadow run. Trading cost assumed: 0.05% per buy and per sell (0.10% per round trip).
 
 ## 1. Live bots (Alpaca paper accounts)
 
@@ -45,14 +45,14 @@ Confidence bar for the low-bar tests right now: **58%** (changes are in `bar_his
 | control-low-bar | 1 | 0% | - | -1.59% | - | $-189.95 | $-189.95 | Yardstick |
 | bot1-stocks-on-bot2-rules | 0 | - | - | - | - | - | - | Collecting data (0/30 trades; control 1/30) |
 | bot2-no-ema50-veto | 1 | 0% | - | -1.59% | - | $-189.95 | $-189.95 | Collecting data (1/30 trades; control 1/30) |
-| bot0-ride-winners | 1 | 0% | - | -0.61% | - | $-73.20 | $-73.20 | Collecting data (1/30 trades; control 1/30) |
+| bot0-ride-winners | 2 | 0% | - | -0.74% | - | $-175.34 | $-175.34 | Collecting data (2/30 trades; control 1/30) |
 
 | Test | Return | SPY, same days | vs SPY | Since | Open now |
 |---|---|---|---|---|---|
 | control-bot2-copy | +0.0% | +1.1% | -1.1% | 2026-12-21 | - |
 | control-low-bar | -0.2% | +0.0% | -0.2% | 2026-12-24 | LRCX |
 | bot1-stocks-on-bot2-rules | +0.0% | +0.0% | +0.0% | 2026-12-24 | - |
-| bot2-no-ema50-veto | -0.2% | +0.0% | -0.2% | 2026-12-24 | COIN, DELL, SMCI |
+| bot2-no-ema50-veto | -0.2% | +0.0% | -0.2% | 2026-12-24 | COIN, DELL, LRCX, SMCI |
 | bot0-ride-winners | -0.1% | +0.0% | -0.1% | 2026-12-24 | LRCX |
 
 ### Simulator check

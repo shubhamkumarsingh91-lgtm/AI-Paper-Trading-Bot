@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T20:46:42+00:00",
+ "updated": "2026-12-28T20:56:55+00:00",
  "cost_bps_per_side": 5.0,
  "live": [
   {
@@ -22,10 +22,10 @@
     "avg_pct_per_trade": -0.00551
    },
    "bot_return": -0.0054,
-   "spy_return": -0.029,
-   "vs_spy": 0.0236,
+   "spy_return": -0.0321,
+   "vs_spy": 0.0267,
    "start": "2026-10-22",
-   "end": "2026-12-25",
+   "end": "2026-12-28",
    "last_trade": "2026-12-18",
    "checklist": [
     [
@@ -51,29 +51,29 @@
    "what": "AI day trader, 100 most-traded S&P 500 stocks.",
    "kind": "live",
    "stats": {
-    "trades": 79,
-    "pnl_reported": 367.56,
-    "est_costs": 674.5,
-    "pnl_after_costs": -306.94,
-    "wins": 38,
+    "trades": 80,
+    "pnl_reported": 389.4,
+    "est_costs": 686.48,
+    "pnl_after_costs": -297.08,
+    "wins": 39,
     "losses": 41,
-    "win_rate": 0.481,
-    "avg_win_pct": 0.00972,
+    "win_rate": 0.4875,
+    "avg_win_pct": 0.0095,
     "avg_loss_pct": 0.01065,
-    "win_loss_ratio": 0.913,
-    "profit_factor": 0.918,
-    "avg_pnl_per_trade": -3.89,
-    "avg_pct_per_trade": -0.00085
+    "win_loss_ratio": 0.892,
+    "profit_factor": 0.92,
+    "avg_pnl_per_trade": -3.71,
+    "avg_pct_per_trade": -0.00083
    },
-   "bot_return": 0.0019,
-   "spy_return": -0.0348,
-   "vs_spy": 0.0367,
+   "bot_return": 0.0021,
+   "spy_return": -0.0375,
+   "vs_spy": 0.0396,
    "start": "2026-10-19",
-   "end": "2026-12-25",
-   "last_trade": "2026-12-15",
+   "end": "2026-12-28",
+   "last_trade": "2026-12-28",
    "checklist": [
     [
-     "100+ closed trades (79 so far)",
+     "100+ closed trades (80 so far)",
      false
     ],
     [
@@ -117,10 +117,10 @@
     "trades": 0
    },
    "bot_return": 0.0,
-   "spy_return": 0.0115,
-   "vs_spy": -0.0115,
+   "spy_return": 0.0094,
+   "vs_spy": -0.0094,
    "start": "2026-12-21",
-   "end": "2026-12-24",
+   "end": "2026-12-28",
    "min_trades": 30,
    "open_positions": [],
    "verdict": "Simulator check only"
@@ -133,29 +133,27 @@
    "why": "The yardstick for every test below, which all use the same low bar. It also shows whether trading more often helps or just loses more: a lower bar means weaker signals.",
    "started": "2026-12-24",
    "stats": {
-    "trades": 1,
-    "pnl_reported": -189.95,
+    "trades": 2,
+    "pnl_reported": 46.07,
     "est_costs": 0.0,
-    "pnl_after_costs": -189.95,
-    "wins": 0,
+    "pnl_after_costs": 46.07,
+    "wins": 1,
     "losses": 1,
-    "win_rate": 0.0,
-    "avg_win_pct": 0.0,
+    "win_rate": 0.5,
+    "avg_win_pct": 0.01993,
     "avg_loss_pct": 0.01594,
-    "win_loss_ratio": 0.0,
-    "profit_factor": 0.0,
-    "avg_pnl_per_trade": -189.95,
-    "avg_pct_per_trade": -0.01594
+    "win_loss_ratio": 1.251,
+    "profit_factor": 1.243,
+    "avg_pnl_per_trade": 23.04,
+    "avg_pct_per_trade": 0.002
    },
-   "bot_return": -0.0019,
-   "spy_return": 0.0,
-   "vs_spy": -0.0019,
+   "bot_return": 0.0005,
+   "spy_return": -0.0021,
+   "vs_spy": 0.0026,
    "start": "2026-12-24",
-   "end": "2026-12-24",
+   "end": "2026-12-28",
    "min_trades": 30,
-   "open_positions": [
-    "LRCX"
-   ],
+   "open_positions": [],
    "verdict": "Yardstick"
   },
   {
@@ -169,13 +167,13 @@
     "trades": 0
    },
    "bot_return": 0.0,
-   "spy_return": 0.0,
-   "vs_spy": 0.0,
+   "spy_return": -0.0021,
+   "vs_spy": 0.0021,
    "start": "2026-12-24",
-   "end": "2026-12-24",
+   "end": "2026-12-28",
    "min_trades": 30,
    "open_positions": [],
-   "verdict": "Collecting data (0/30 trades; control 1/30)"
+   "verdict": "Collecting data (0/30 trades; control 2/30)"
   },
   {
    "name": "bot2-no-ema50-veto",
@@ -185,33 +183,28 @@
    "why": "That veto blocked most buys in the recent falling market. Tests whether the veto protects the bot or just stops it from trading.",
    "started": "2026-12-24",
    "stats": {
-    "trades": 1,
-    "pnl_reported": -189.95,
+    "trades": 5,
+    "pnl_reported": 171.45,
     "est_costs": 0.0,
-    "pnl_after_costs": -189.95,
-    "wins": 0,
-    "losses": 1,
-    "win_rate": 0.0,
-    "avg_win_pct": 0.0,
-    "avg_loss_pct": 0.01594,
-    "win_loss_ratio": 0.0,
-    "profit_factor": 0.0,
-    "avg_pnl_per_trade": -189.95,
-    "avg_pct_per_trade": -0.01594
+    "pnl_after_costs": 171.45,
+    "wins": 2,
+    "losses": 3,
+    "win_rate": 0.4,
+    "avg_win_pct": 0.01652,
+    "avg_loss_pct": 0.00687,
+    "win_loss_ratio": 2.404,
+    "profit_factor": 1.769,
+    "avg_pnl_per_trade": 34.29,
+    "avg_pct_per_trade": 0.00248
    },
-   "bot_return": -0.0019,
-   "spy_return": 0.0,
-   "vs_spy": -0.0019,
+   "bot_return": 0.0017,
+   "spy_return": -0.0021,
+   "vs_spy": 0.0038,
    "start": "2026-12-24",
-   "end": "2026-12-24",
+   "end": "2026-12-28",
    "min_trades": 30,
-   "open_positions": [
-    "COIN",
-    "DELL",
-    "LRCX",
-    "SMCI"
-   ],
-   "verdict": "Collecting data (1/30 trades; control 1/30)"
+   "open_positions": [],
+   "verdict": "Collecting data (5/30 trades; control 2/30)"
   },
   {
    "name": "bot0-ride-winners",
@@ -235,16 +228,16 @@
     "avg_pnl_per_trade": -87.67,
     "avg_pct_per_trade": -0.00738
    },
-   "bot_return": -0.0007,
-   "spy_return": 0.0,
-   "vs_spy": -0.0007,
+   "bot_return": 0.0016,
+   "spy_return": -0.0021,
+   "vs_spy": 0.0037,
    "start": "2026-12-24",
-   "end": "2026-12-24",
+   "end": "2026-12-28",
    "min_trades": 30,
    "open_positions": [
     "LRCX"
    ],
-   "verdict": "Collecting data (2/30 trades; control 1/30)"
+   "verdict": "Collecting data (2/30 trades; control 2/30)"
   }
  ]
 }

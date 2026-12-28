@@ -2,20 +2,20 @@
 
 > **Disclaimer:** Independent personal project, not tied to any employer or agency. Paper and simulated money only, public market data only, no internal or personal data (no SSNs/PHI). Educational, not investment advice.
 
-Updated 2026-12-28 20:46 UTC. Rebuilt automatically after every shadow run. Trading cost assumed: 0.05% per buy and per sell (0.10% per round trip).
+Updated 2026-12-28 20:56 UTC. Rebuilt automatically after every shadow run. Trading cost assumed: 0.05% per buy and per sell (0.10% per round trip).
 
 ## 1. Live bots (Alpaca paper accounts)
 
 | Bot | Return | SPY, same days | vs SPY | Since | Last trade |
 |---|---|---|---|---|---|
-| Bot 1 | -0.5% | -2.9% | +2.4% | 2026-10-22 | 2026-12-18 |
-| Bot 2 (Day-Trade-100) | +0.2% | -3.5% | +3.7% | 2026-10-19 | 2026-12-15 |
+| Bot 1 | -0.5% | -3.2% | +2.7% | 2026-10-22 | 2026-12-18 |
+| Bot 2 (Day-Trade-100) | +0.2% | -3.8% | +4.0% | 2026-10-19 | 2026-12-28 |
 | Regime bot | -4.6% | -5.3% | +0.7% | 2026-10-18 | regime now: SIDEWAYS |
 
 | Bot | Trades | Win rate | Avg win | Avg loss | Win/loss | P&L (Alpaca) | P&L after est. costs | |
 |---|---|---|---|---|---|---|---|---|
 | Bot 1 | 9 | 33% | +0.43% | -1.04% | 0.41 | $-505.91 | $-582.44 |  |
-| Bot 2 (Day-Trade-100) | 79 | 48% | +0.97% | -1.06% | 0.91 | $+367.56 | $-306.94 |  |
+| Bot 2 (Day-Trade-100) | 80 | 49% | +0.95% | -1.06% | 0.89 | $+389.40 | $-297.08 |  |
 
 **Regime bot, sideways days only** (15 days holding the stock basket): basket +2.9% vs SPY +2.3%. This is the only part of the regime bot that differs from holding SPY.
 
@@ -28,7 +28,7 @@ Updated 2026-12-28 20:46 UTC. Rebuilt automatically after every shadow run. Trad
 - ✅ Ahead of SPY over the same days
 
 **Bot 2 (Day-Trade-100): 1 of 4**
-- ❌ 100+ closed trades (79 so far)
+- ❌ 100+ closed trades (80 so far)
 - ❌ Profitable after trading costs
 - ❌ Average win at least 1.2x average loss
 - ✅ Ahead of SPY over the same days
@@ -42,22 +42,22 @@ Confidence bar for the low-bar tests right now: **58%** (changes are in `bar_his
 | Test | Trades | Win rate | Avg win | Avg loss | Win/loss | P&L | P&L after costs | Verdict |
 |---|---|---|---|---|---|---|---|---|
 | control-bot2-copy | 0 | - | - | - | - | - | - | Simulator check only |
-| control-low-bar | 1 | 0% | - | -1.59% | - | $-189.95 | $-189.95 | Yardstick |
-| bot1-stocks-on-bot2-rules | 0 | - | - | - | - | - | - | Collecting data (0/30 trades; control 1/30) |
-| bot2-no-ema50-veto | 1 | 0% | - | -1.59% | - | $-189.95 | $-189.95 | Collecting data (1/30 trades; control 1/30) |
-| bot0-ride-winners | 2 | 0% | - | -0.74% | - | $-175.34 | $-175.34 | Collecting data (2/30 trades; control 1/30) |
+| control-low-bar | 2 | 50% | +1.99% | -1.59% | 1.25 | $+46.07 | $+46.07 | Yardstick |
+| bot1-stocks-on-bot2-rules | 0 | - | - | - | - | - | - | Collecting data (0/30 trades; control 2/30) |
+| bot2-no-ema50-veto | 5 | 40% | +1.65% | -0.69% | 2.40 | $+171.45 | $+171.45 | Collecting data (5/30 trades; control 2/30) |
+| bot0-ride-winners | 2 | 0% | - | -0.74% | - | $-175.34 | $-175.34 | Collecting data (2/30 trades; control 2/30) |
 
 | Test | Return | SPY, same days | vs SPY | Since | Open now |
 |---|---|---|---|---|---|
-| control-bot2-copy | +0.0% | +1.1% | -1.1% | 2026-12-21 | - |
-| control-low-bar | -0.2% | +0.0% | -0.2% | 2026-12-24 | LRCX |
-| bot1-stocks-on-bot2-rules | +0.0% | +0.0% | +0.0% | 2026-12-24 | - |
-| bot2-no-ema50-veto | -0.2% | +0.0% | -0.2% | 2026-12-24 | COIN, DELL, LRCX, SMCI |
-| bot0-ride-winners | -0.1% | +0.0% | -0.1% | 2026-12-24 | LRCX |
+| control-bot2-copy | +0.0% | +0.9% | -0.9% | 2026-12-21 | - |
+| control-low-bar | +0.1% | -0.2% | +0.3% | 2026-12-24 | - |
+| bot1-stocks-on-bot2-rules | +0.0% | -0.2% | +0.2% | 2026-12-24 | - |
+| bot2-no-ema50-veto | +0.2% | -0.2% | +0.4% | 2026-12-24 | - |
+| bot0-ride-winners | +0.2% | -0.2% | +0.4% | 2026-12-24 | LRCX |
 
 ### Simulator check
 
-Since 2026-12-14, live Bot 2 closed 3 trades ($-191.86 after estimated costs); the control copy closed 0 (-). They will not match exactly: the lab checks once an hour while live Bot 2 checks every 10 minutes, and it fills at the latest 15-minute bar price. So the control copy will trade less often than live Bot 2. A large gap means the simulator needs fixing before its verdicts can be trusted.
+Since 2026-12-14, live Bot 2 closed 4 trades ($-182.00 after estimated costs); the control copy closed 0 (-). They will not match exactly: the lab checks once an hour while live Bot 2 checks every 10 minutes, and it fills at the latest 15-minute bar price. So the control copy will trade less often than live Bot 2. A large gap means the simulator needs fixing before its verdicts can be trusted.
 
 ## 3. What each test is checking
 

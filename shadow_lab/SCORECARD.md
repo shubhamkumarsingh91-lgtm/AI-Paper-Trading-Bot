@@ -2,7 +2,7 @@
 
 > **Disclaimer:** Independent personal project, not tied to any employer or agency. Paper and simulated money only, public market data only, no internal or personal data (no SSNs/PHI). Educational, not investment advice.
 
-Updated 2026-12-29 17:47 UTC. Rebuilt automatically after every shadow run. Trading cost assumed: 0.05% per buy and per sell (0.10% per round trip).
+Updated 2026-12-29 18:46 UTC. Rebuilt automatically after every shadow run. Trading cost assumed: 0.05% per buy and per sell (0.10% per round trip).
 
 ## 1. Live bots (Alpaca paper accounts)
 
@@ -45,7 +45,7 @@ Confidence bar for the low-bar tests right now: **58%** (changes are in `bar_his
 | control-low-bar | 2 | 50% | +1.99% | -1.59% | 1.25 | $+46.07 | $+46.07 | Yardstick |
 | bot1-stocks-on-bot2-rules | 0 | - | - | - | - | - | - | Collecting data (0/30 trades; control 2/30) |
 | bot2-no-ema50-veto | 5 | 40% | +1.65% | -0.69% | 2.40 | $+171.45 | $+171.45 | Collecting data (5/30 trades; control 2/30) |
-| bot0-ride-winners | 2 | 0% | - | -0.74% | - | $-175.34 | $-175.34 | Collecting data (2/30 trades; control 2/30) |
+| bot0-ride-winners | 4 | 25% | +0.30% | -0.70% | 0.43 | $-212.53 | $-212.53 | Collecting data (4/30 trades; control 2/30) |
 
 | Test | Return | SPY, same days | vs SPY | Since | Open now |
 |---|---|---|---|---|---|
@@ -53,7 +53,7 @@ Confidence bar for the low-bar tests right now: **58%** (changes are in `bar_his
 | control-low-bar | +0.1% | -0.2% | +0.3% | 2026-12-24 | KLAC |
 | bot1-stocks-on-bot2-rules | +0.0% | -0.2% | +0.2% | 2026-12-24 | AMD |
 | bot2-no-ema50-veto | +0.2% | -0.2% | +0.4% | 2026-12-24 | KLAC |
-| bot0-ride-winners | +0.2% | -0.2% | +0.4% | 2026-12-24 | KLAC, LRCX |
+| bot0-ride-winners | +0.2% | -0.2% | +0.4% | 2026-12-24 | - |
 
 ### Simulator check
 

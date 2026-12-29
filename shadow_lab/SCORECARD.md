@@ -2,7 +2,7 @@
 
 > **Disclaimer:** Independent personal project, not tied to any employer or agency. Paper and simulated money only, public market data only, no internal or personal data (no SSNs/PHI). Educational, not investment advice.
 
-Updated 2026-12-29 18:46 UTC. Rebuilt automatically after every shadow run. Trading cost assumed: 0.05% per buy and per sell (0.10% per round trip).
+Updated 2026-12-29 19:47 UTC. Rebuilt automatically after every shadow run. Trading cost assumed: 0.05% per buy and per sell (0.10% per round trip).
 
 ## 1. Live bots (Alpaca paper accounts)
 
@@ -50,10 +50,10 @@ Confidence bar for the low-bar tests right now: **58%** (changes are in `bar_his
 | Test | Return | SPY, same days | vs SPY | Since | Open now |
 |---|---|---|---|---|---|
 | control-bot2-copy | +0.0% | +0.9% | -0.9% | 2026-12-21 | - |
-| control-low-bar | +0.1% | -0.2% | +0.3% | 2026-12-24 | KLAC |
+| control-low-bar | +0.1% | -0.2% | +0.3% | 2026-12-24 | CRWD, KLAC |
 | bot1-stocks-on-bot2-rules | +0.0% | -0.2% | +0.2% | 2026-12-24 | AMD |
-| bot2-no-ema50-veto | +0.2% | -0.2% | +0.4% | 2026-12-24 | KLAC |
-| bot0-ride-winners | +0.2% | -0.2% | +0.4% | 2026-12-24 | - |
+| bot2-no-ema50-veto | +0.2% | -0.2% | +0.4% | 2026-12-24 | KLAC, MU |
+| bot0-ride-winners | +0.2% | -0.2% | +0.4% | 2026-12-24 | CRWD |
 
 ### Simulator check
 

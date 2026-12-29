@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T20:46:45+00:00",
+ "updated": "2026-12-29T20:56:51+00:00",
  "cost_bps_per_side": 5.0,
  "live": [
   {
@@ -22,10 +22,10 @@
     "avg_pct_per_trade": -0.00551
    },
    "bot_return": -0.0054,
-   "spy_return": -0.0321,
-   "vs_spy": 0.0267,
+   "spy_return": -0.034,
+   "vs_spy": 0.0286,
    "start": "2026-10-22",
-   "end": "2026-12-28",
+   "end": "2026-12-29",
    "last_trade": "2026-12-18",
    "checklist": [
     [
@@ -66,10 +66,10 @@
     "avg_pct_per_trade": -0.00083
    },
    "bot_return": 0.0021,
-   "spy_return": -0.0375,
-   "vs_spy": 0.0396,
+   "spy_return": -0.0397,
+   "vs_spy": 0.0418,
    "start": "2026-10-19",
-   "end": "2026-12-28",
+   "end": "2026-12-29",
    "last_trade": "2026-12-28",
    "checklist": [
     [
@@ -117,10 +117,10 @@
     "trades": 0
    },
    "bot_return": 0.0,
-   "spy_return": 0.0094,
-   "vs_spy": -0.0094,
+   "spy_return": 0.0062,
+   "vs_spy": -0.0062,
    "start": "2026-12-21",
-   "end": "2026-12-28",
+   "end": "2026-12-29",
    "min_trades": 30,
    "open_positions": [],
    "verdict": "Simulator check only"
@@ -133,30 +133,27 @@
    "why": "The yardstick for every test below, which all use the same low bar. It also shows whether trading more often helps or just loses more: a lower bar means weaker signals.",
    "started": "2026-12-24",
    "stats": {
-    "trades": 2,
-    "pnl_reported": 46.07,
+    "trades": 4,
+    "pnl_reported": -50.01,
     "est_costs": 0.0,
-    "pnl_after_costs": 46.07,
-    "wins": 1,
-    "losses": 1,
+    "pnl_after_costs": -50.01,
+    "wins": 2,
+    "losses": 2,
     "win_rate": 0.5,
-    "avg_win_pct": 0.01993,
-    "avg_loss_pct": 0.01594,
-    "win_loss_ratio": 1.251,
-    "profit_factor": 1.243,
-    "avg_pnl_per_trade": 23.04,
-    "avg_pct_per_trade": 0.002
+    "avg_win_pct": 0.01032,
+    "avg_loss_pct": 0.01235,
+    "win_loss_ratio": 0.836,
+    "profit_factor": 0.83,
+    "avg_pnl_per_trade": -12.5,
+    "avg_pct_per_trade": -0.00101
    },
-   "bot_return": 0.0005,
-   "spy_return": -0.0021,
-   "vs_spy": 0.0026,
+   "bot_return": -0.0005,
+   "spy_return": -0.0053,
+   "vs_spy": 0.0048,
    "start": "2026-12-24",
-   "end": "2026-12-28",
+   "end": "2026-12-29",
    "min_trades": 30,
-   "open_positions": [
-    "CRWD",
-    "KLAC"
-   ],
+   "open_positions": [],
    "verdict": "Yardstick"
   },
   {
@@ -167,18 +164,28 @@
    "why": "Bot 1 made only 7 trades in 7 weeks because its filters block almost every buy. Tests whether Bot 2's rule lets it trade enough to be judged.",
    "started": "2026-12-24",
    "stats": {
-    "trades": 0
+    "trades": 1,
+    "pnl_reported": -71.22,
+    "est_costs": 0.0,
+    "pnl_after_costs": -71.22,
+    "wins": 0,
+    "losses": 1,
+    "win_rate": 0.0,
+    "avg_win_pct": 0.0,
+    "avg_loss_pct": 0.0062,
+    "win_loss_ratio": 0.0,
+    "profit_factor": 0.0,
+    "avg_pnl_per_trade": -71.22,
+    "avg_pct_per_trade": -0.0062
    },
-   "bot_return": 0.0,
-   "spy_return": -0.0021,
-   "vs_spy": 0.0021,
+   "bot_return": -0.0007,
+   "spy_return": -0.0053,
+   "vs_spy": 0.0046,
    "start": "2026-12-24",
-   "end": "2026-12-28",
+   "end": "2026-12-29",
    "min_trades": 30,
-   "open_positions": [
-    "AMD"
-   ],
-   "verdict": "Collecting data (0/30 trades; control 2/30)"
+   "open_positions": [],
+   "verdict": "Collecting data (1/30 trades; control 4/30)"
   },
   {
    "name": "bot2-no-ema50-veto",
@@ -188,31 +195,28 @@
    "why": "That veto blocked most buys in the recent falling market. Tests whether the veto protects the bot or just stops it from trading.",
    "started": "2026-12-24",
    "stats": {
-    "trades": 5,
-    "pnl_reported": 171.45,
+    "trades": 7,
+    "pnl_reported": -5.11,
     "est_costs": 0.0,
-    "pnl_after_costs": 171.45,
+    "pnl_after_costs": -5.11,
     "wins": 2,
-    "losses": 3,
-    "win_rate": 0.4,
+    "losses": 5,
+    "win_rate": 0.2857,
     "avg_win_pct": 0.01652,
-    "avg_loss_pct": 0.00687,
-    "win_loss_ratio": 2.404,
-    "profit_factor": 1.769,
-    "avg_pnl_per_trade": 34.29,
-    "avg_pct_per_trade": 0.00248
+    "avg_loss_pct": 0.00714,
+    "win_loss_ratio": 2.315,
+    "profit_factor": 0.987,
+    "avg_pnl_per_trade": -0.73,
+    "avg_pct_per_trade": -0.00038
    },
-   "bot_return": 0.0017,
-   "spy_return": -0.0021,
-   "vs_spy": 0.0038,
+   "bot_return": -0.0001,
+   "spy_return": -0.0053,
+   "vs_spy": 0.0052,
    "start": "2026-12-24",
-   "end": "2026-12-28",
+   "end": "2026-12-29",
    "min_trades": 30,
-   "open_positions": [
-    "KLAC",
-    "MU"
-   ],
-   "verdict": "Collecting data (5/30 trades; control 2/30)"
+   "open_positions": [],
+   "verdict": "Collecting data (7/30 trades; control 4/30)"
   },
   {
    "name": "bot0-ride-winners",
@@ -222,30 +226,28 @@
    "why": "Shubham's idea: small wiggles should not shake the bot out of a rising stock, and a good winner can be held into the next day. Only the selling differs from control-low-bar, so the comparison shows whether these exits help.",
    "started": "2026-12-24",
    "stats": {
-    "trades": 4,
-    "pnl_reported": -212.53,
+    "trades": 5,
+    "pnl_reported": -204.09,
     "est_costs": 0.0,
-    "pnl_after_costs": -212.53,
-    "wins": 1,
+    "pnl_after_costs": -204.09,
+    "wins": 2,
     "losses": 3,
-    "win_rate": 0.25,
-    "avg_win_pct": 0.00301,
+    "win_rate": 0.4,
+    "avg_win_pct": 0.00186,
     "avg_loss_pct": 0.00697,
-    "win_loss_ratio": 0.432,
-    "profit_factor": 0.145,
-    "avg_pnl_per_trade": -53.13,
-    "avg_pct_per_trade": -0.00447
+    "win_loss_ratio": 0.267,
+    "profit_factor": 0.178,
+    "avg_pnl_per_trade": -40.82,
+    "avg_pct_per_trade": -0.00343
    },
-   "bot_return": 0.0016,
-   "spy_return": -0.0021,
-   "vs_spy": 0.0037,
+   "bot_return": -0.002,
+   "spy_return": -0.0053,
+   "vs_spy": 0.0033,
    "start": "2026-12-24",
-   "end": "2026-12-28",
+   "end": "2026-12-29",
    "min_trades": 30,
-   "open_positions": [
-    "CRWD"
-   ],
-   "verdict": "Collecting data (4/30 trades; control 2/30)"
+   "open_positions": [],
+   "verdict": "Collecting data (5/30 trades; control 4/30)"
   }
  ]
 }

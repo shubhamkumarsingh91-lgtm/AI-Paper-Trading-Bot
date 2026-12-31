@@ -10,7 +10,7 @@
 # Public market data only. No internal or personal data (no SSNs / PHI).
 # Paper trading only. Educational, not investment advice.
 
-import os, sys, json, io, datetime as dt, subprocess
+import os, sys, json, datetime as dt, subprocess
 try:
     import yfinance as yf
 except ImportError:
@@ -18,6 +18,7 @@ except ImportError:
     import yfinance as yf
 import pandas as pd
 import requests
+from sp500_members import load_members
 
 KEY = os.environ["REGIME_ALPACA_API_KEY"]
 SECRET = os.environ["REGIME_ALPACA_SECRET_KEY"]
@@ -29,8 +30,6 @@ SCORE_FILE = f"{STATE_DIR}/regime_scorecard.csv"
 SHADOW_FILE = f"{STATE_DIR}/regime_shadow_log.csv"
 TOP_N, MIN_TRADE = 10, 25.0                      # skip trades under $25
 DRY_RUN = os.environ.get("DRY_RUN", "0") == "1"
-MEMBERS_URL = ("https://raw.githubusercontent.com/fja05680/sp500/master/"
-               "S%26P%20500%20Historical%20Components%20%26%20Changes%20(Updated).csv")
 
 def api(method, path, **kw):
     r = requests.request(method, BASE + path, headers=H, timeout=30, **kw)
@@ -46,8 +45,7 @@ state = json.load(open(STATE_FILE)) if os.path.exists(STATE_FILE) else {}
 today = dt.date.today()
 
 # ---------- 1. Current S&P 500 members (latest snapshot) ----------
-m = pd.read_csv(io.StringIO(requests.get(MEMBERS_URL, timeout=60).text))
-members = sorted({t.strip().replace(".", "-") for t in m.iloc[-1]["tickers"].split(",")})
+members = load_members()          # checked download + saved backup (sp500_members.py)
 
 # ---------- 2. Prices (today's partial bar included ~15 min before close) ----------
 px = yf.download(members + ["SPY", "TLT", "GLD", "SHY"], period="400d",

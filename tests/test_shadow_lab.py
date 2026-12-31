@@ -137,6 +137,8 @@ def test_pick_mode():
     assert pick_mode(fri(16, 5), False) == 'eod'      # end of day still runs just after the close
     assert pick_mode(fri(20, 0), False) is None
     assert pick_mode(datetime(2026, 12, 12, 15, 55), False) is None   # Saturday
+    assert pick_mode(datetime(2026, 12, 25, 15, 55), False, False) is None    # holiday: no end-of-day run
+    assert pick_mode(datetime(2026, 12, 24, 15, 55), False, True) == 'eod'    # 1 pm close: still closes out
 
 
 def test_confidence_bar_sets_both_bars_even_after_a_model_reload():

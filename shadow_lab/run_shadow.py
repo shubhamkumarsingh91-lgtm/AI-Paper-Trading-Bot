@@ -49,8 +49,15 @@ def load_config():
     return json.loads(CONFIG.read_text())
 
 
-def pick_mode(now_et, market_open):
-    """eod in the 3:50-4:30 pm window, scan while the market is open, otherwise nothing."""
+def pick_mode(now_et, market_open, trading_day=True):
+    """eod in the 3:50-4:30 pm window, scan while the market is open, otherwise nothing.
+
+    trading_day=False (a market holiday) means nothing at all. FIX Dec 31 2026: the end-of-day run
+    only checked for weekends, so on Dec 25 it ran with no prices and every test crashed. It cannot
+    use market_open instead, because it must still run at 3:55 pm on days that close early at 1 pm.
+    """
+    if not trading_day:
+        return None
     hm = (now_et.hour, now_et.minute)
     if (15, 50) <= hm <= (16, 30) and now_et.weekday() < 5:
         return 'eod'
@@ -234,16 +241,20 @@ def write_equity_row(run_dir, equity, spy, today):
 # DRIVER
 # ══════════════════════════════════════════════════════════════════════
 def market_now():
-    """(time in New York, is the market open?) using the shadow keys, read-only."""
+    """(time in New York, is the market open?, is today a market day?) using the shadow keys, read-only."""
     import pytz
     now = datetime.now(pytz.timezone('America/New_York'))
     try:
         from alpaca.trading.client import TradingClient
+        from alpaca.trading.requests import GetCalendarRequest
         c = TradingClient(os.environ['SHADOW_ALPACA_API_KEY'], os.environ['SHADOW_ALPACA_SECRET_KEY'], paper=True)
-        return now, bool(c.get_clock().is_open)
+        is_open = bool(c.get_clock().is_open)
+        today = now.date()
+        days = c.get_calendar(GetCalendarRequest(start=today, end=today))
+        return now, is_open, is_open or any(d.date == today for d in days)
     except Exception as e:
         print(f'clock check failed ({e}) - treating market as closed')
-        return now, False
+        return now, False, True             # unknown: still let the end-of-day run close positions
 
 
 def main():
@@ -261,10 +272,11 @@ def main():
 
     mode = a.mode
     if mode == 'auto':
-        now, is_open = market_now()
-        mode = pick_mode(now, is_open)
+        now, is_open, trading_day = market_now()
+        mode = pick_mode(now, is_open, trading_day)
         if mode is None:
-            print(f'{now:%a %H:%M} ET - outside trading hours, nothing to do')
+            why = 'outside trading hours' if trading_day else 'market holiday or weekend'
+            print(f'{now:%a %H:%M} ET - {why}, nothing to do')
             return
     cache = tempfile.mkdtemp(prefix='shadow_cache_')
     failed = []

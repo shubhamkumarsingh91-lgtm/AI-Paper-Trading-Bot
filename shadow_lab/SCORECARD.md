@@ -2,7 +2,7 @@
 
 > **Disclaimer:** Independent personal project, not tied to any employer or agency. Paper and simulated money only, public market data only, no internal or personal data (no SSNs/PHI). Educational, not investment advice.
 
-Updated 2026-12-31 19:46 UTC. Rebuilt automatically after every shadow run. Trading cost assumed: 0.05% per buy and per sell (0.10% per round trip).
+Updated 2026-12-31 20:43 UTC. Rebuilt automatically after every shadow run. Trading cost assumed: 0.05% per buy and per sell (0.10% per round trip).
 
 ## 1. Live bots (Alpaca paper accounts)
 
@@ -53,7 +53,7 @@ Confidence bar for the low-bar tests right now: **58%** (changes are in `bar_his
 | control-low-bar | -0.1% | -1.4% | +1.2% | 2026-12-24 | ACN, DELL, FCX |
 | bot1-stocks-on-bot2-rules | -0.1% | -1.4% | +1.3% | 2026-12-24 | FCX, TSLA |
 | bot2-no-ema50-veto | -0.2% | -1.4% | +1.1% | 2026-12-24 | COIN, CRWD, DELL, MRVL, PANW |
-| bot0-ride-winners | -0.3% | -1.4% | +1.1% | 2026-12-24 | ACN, FCX |
+| bot0-ride-winners | -0.3% | -1.4% | +1.1% | 2026-12-24 | ACN, DELL, FCX |
 
 ### Simulator check
 

@@ -2,7 +2,7 @@
 
 > **Disclaimer:** Independent personal project, not tied to any employer or agency. Paper and simulated money only, public market data only, no internal or personal data (no SSNs/PHI). Educational, not investment advice.
 
-Updated 2026-12-31 16:47 UTC. Rebuilt automatically after every shadow run. Trading cost assumed: 0.05% per buy and per sell (0.10% per round trip).
+Updated 2026-12-31 17:47 UTC. Rebuilt automatically after every shadow run. Trading cost assumed: 0.05% per buy and per sell (0.10% per round trip).
 
 ## 1. Live bots (Alpaca paper accounts)
 
@@ -42,18 +42,18 @@ Confidence bar for the low-bar tests right now: **58%** (changes are in `bar_his
 | Test | Trades | Win rate | Avg win | Avg loss | Win/loss | P&L | P&L after costs | Verdict |
 |---|---|---|---|---|---|---|---|---|
 | control-bot2-copy | 0 | - | - | - | - | - | - | Simulator check only |
-| control-low-bar | 5 | 40% | +1.03% | -1.29% | 0.80 | $-131.80 | $-131.80 | Yardstick |
-| bot1-stocks-on-bot2-rules | 1 | 0% | - | -0.62% | - | $-71.22 | $-71.22 | Collecting data (1/30 trades; control 5/30) |
-| bot2-no-ema50-veto | 12 | 33% | +1.07% | -0.91% | 1.18 | $-248.43 | $-248.43 | Collecting data (12/30 trades; control 5/30) |
-| bot0-ride-winners | 9 | 22% | +0.19% | -0.88% | 0.21 | $-442.02 | $-442.02 | Collecting data (9/30 trades; control 5/30) |
+| control-low-bar | 6 | 33% | +1.03% | -1.65% | 0.62 | $-295.18 | $-295.18 | Yardstick |
+| bot1-stocks-on-bot2-rules | 1 | 0% | - | -0.62% | - | $-71.22 | $-71.22 | Collecting data (1/30 trades; control 6/30) |
+| bot2-no-ema50-veto | 12 | 33% | +1.07% | -0.91% | 1.18 | $-248.43 | $-248.43 | Collecting data (12/30 trades; control 6/30) |
+| bot0-ride-winners | 9 | 22% | +0.19% | -0.88% | 0.21 | $-442.02 | $-442.02 | Collecting data (9/30 trades; control 6/30) |
 
 | Test | Return | SPY, same days | vs SPY | Since | Open now |
 |---|---|---|---|---|---|
 | control-bot2-copy | +0.0% | -0.2% | +0.2% | 2026-12-21 | - |
-| control-low-bar | -0.1% | -1.4% | +1.2% | 2026-12-24 | COIN, DELL |
-| bot1-stocks-on-bot2-rules | -0.1% | -1.4% | +1.3% | 2026-12-24 | - |
-| bot2-no-ema50-veto | -0.2% | -1.4% | +1.1% | 2026-12-24 | CRWD, MRVL, PANW |
-| bot0-ride-winners | -0.3% | -1.4% | +1.1% | 2026-12-24 | - |
+| control-low-bar | -0.1% | -1.4% | +1.2% | 2026-12-24 | DELL, FCX |
+| bot1-stocks-on-bot2-rules | -0.1% | -1.4% | +1.3% | 2026-12-24 | FCX |
+| bot2-no-ema50-veto | -0.2% | -1.4% | +1.1% | 2026-12-24 | COIN, CRWD, MRVL, PANW |
+| bot0-ride-winners | -0.3% | -1.4% | +1.1% | 2026-12-24 | FCX |
 
 ### Simulator check
 

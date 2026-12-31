@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T20:46:33+00:00",
+ "updated": "2026-12-31T20:56:45+00:00",
  "cost_bps_per_side": 5.0,
  "live": [
   {
@@ -22,10 +22,10 @@
     "avg_pct_per_trade": -0.00551
    },
    "bot_return": -0.0054,
-   "spy_return": -0.0418,
-   "vs_spy": 0.0364,
+   "spy_return": -0.0534,
+   "vs_spy": 0.048,
    "start": "2026-10-22",
-   "end": "2026-12-30",
+   "end": "2026-12-31",
    "last_trade": "2026-12-18",
    "checklist": [
     [
@@ -66,10 +66,10 @@
     "avg_pct_per_trade": -0.00083
    },
    "bot_return": 0.0021,
-   "spy_return": -0.0476,
-   "vs_spy": 0.0497,
+   "spy_return": -0.0582,
+   "vs_spy": 0.0603,
    "start": "2026-10-19",
-   "end": "2026-12-30",
+   "end": "2026-12-31",
    "last_trade": "2026-12-28",
    "checklist": [
     [
@@ -117,10 +117,10 @@
     "trades": 0
    },
    "bot_return": 0.0,
-   "spy_return": -0.0024,
-   "vs_spy": 0.0024,
+   "spy_return": -0.0124,
+   "vs_spy": 0.0124,
    "start": "2026-12-21",
-   "end": "2026-12-30",
+   "end": "2026-12-31",
    "min_trades": 30,
    "open_positions": [],
    "verdict": "Simulator check only"
@@ -133,31 +133,27 @@
    "why": "The yardstick for every test below, which all use the same low bar. It also shows whether trading more often helps or just loses more: a lower bar means weaker signals.",
    "started": "2026-12-24",
    "stats": {
-    "trades": 6,
-    "pnl_reported": -295.18,
+    "trades": 9,
+    "pnl_reported": -367.65,
     "est_costs": 0.0,
-    "pnl_after_costs": -295.18,
-    "wins": 2,
-    "losses": 4,
+    "pnl_after_costs": -367.65,
+    "wins": 3,
+    "losses": 6,
     "win_rate": 0.3333,
-    "avg_win_pct": 0.01032,
-    "avg_loss_pct": 0.01652,
-    "win_loss_ratio": 0.625,
-    "profit_factor": 0.453,
-    "avg_pnl_per_trade": -49.2,
-    "avg_pct_per_trade": -0.00757
+    "avg_win_pct": 0.00765,
+    "avg_loss_pct": 0.01349,
+    "win_loss_ratio": 0.567,
+    "profit_factor": 0.412,
+    "avg_pnl_per_trade": -40.85,
+    "avg_pct_per_trade": -0.00644
    },
-   "bot_return": -0.0013,
-   "spy_return": -0.0137,
-   "vs_spy": 0.0124,
+   "bot_return": -0.0037,
+   "spy_return": -0.0236,
+   "vs_spy": 0.0199,
    "start": "2026-12-24",
-   "end": "2026-12-30",
+   "end": "2026-12-31",
    "min_trades": 30,
-   "open_positions": [
-    "ACN",
-    "DELL",
-    "FCX"
-   ],
+   "open_positions": [],
    "verdict": "Yardstick"
   },
   {
@@ -168,31 +164,28 @@
    "why": "Bot 1 made only 7 trades in 7 weeks because its filters block almost every buy. Tests whether Bot 2's rule lets it trade enough to be judged.",
    "started": "2026-12-24",
    "stats": {
-    "trades": 1,
-    "pnl_reported": -71.22,
+    "trades": 3,
+    "pnl_reported": -53.43,
     "est_costs": 0.0,
-    "pnl_after_costs": -71.22,
-    "wins": 0,
-    "losses": 1,
-    "win_rate": 0.0,
-    "avg_win_pct": 0.0,
-    "avg_loss_pct": 0.0062,
-    "win_loss_ratio": 0.0,
-    "profit_factor": 0.0,
-    "avg_pnl_per_trade": -71.22,
-    "avg_pct_per_trade": -0.0062
+    "pnl_after_costs": -53.43,
+    "wins": 1,
+    "losses": 2,
+    "win_rate": 0.3333,
+    "avg_win_pct": 0.00344,
+    "avg_loss_pct": 0.00329,
+    "win_loss_ratio": 1.047,
+    "profit_factor": 0.273,
+    "avg_pnl_per_trade": -17.81,
+    "avg_pct_per_trade": -0.00104
    },
-   "bot_return": -0.0007,
-   "spy_return": -0.0137,
-   "vs_spy": 0.013,
+   "bot_return": -0.0005,
+   "spy_return": -0.0236,
+   "vs_spy": 0.0231,
    "start": "2026-12-24",
-   "end": "2026-12-30",
+   "end": "2026-12-31",
    "min_trades": 30,
-   "open_positions": [
-    "FCX",
-    "TSLA"
-   ],
-   "verdict": "Collecting data (1/30 trades; control 6/30)"
+   "open_positions": [],
+   "verdict": "Collecting data (3/30 trades; control 9/30)"
   },
   {
    "name": "bot2-no-ema50-veto",
@@ -202,34 +195,28 @@
    "why": "That veto blocked most buys in the recent falling market. Tests whether the veto protects the bot or just stops it from trading.",
    "started": "2026-12-24",
    "stats": {
-    "trades": 12,
-    "pnl_reported": -248.43,
+    "trades": 17,
+    "pnl_reported": -233.78,
     "est_costs": 0.0,
-    "pnl_after_costs": -248.43,
-    "wins": 4,
-    "losses": 8,
-    "win_rate": 0.3333,
-    "avg_win_pct": 0.01071,
-    "avg_loss_pct": 0.0091,
-    "win_loss_ratio": 1.177,
-    "profit_factor": 0.646,
-    "avg_pnl_per_trade": -20.7,
-    "avg_pct_per_trade": -0.00249
+    "pnl_after_costs": -233.78,
+    "wins": 6,
+    "losses": 11,
+    "win_rate": 0.3529,
+    "avg_win_pct": 0.01016,
+    "avg_loss_pct": 0.00803,
+    "win_loss_ratio": 1.265,
+    "profit_factor": 0.705,
+    "avg_pnl_per_trade": -13.75,
+    "avg_pct_per_trade": -0.00161
    },
-   "bot_return": -0.0025,
-   "spy_return": -0.0137,
-   "vs_spy": 0.0112,
+   "bot_return": -0.0023,
+   "spy_return": -0.0236,
+   "vs_spy": 0.0213,
    "start": "2026-12-24",
-   "end": "2026-12-30",
+   "end": "2026-12-31",
    "min_trades": 30,
-   "open_positions": [
-    "COIN",
-    "CRWD",
-    "DELL",
-    "MRVL",
-    "PANW"
-   ],
-   "verdict": "Collecting data (12/30 trades; control 6/30)"
+   "open_positions": [],
+   "verdict": "Collecting data (17/30 trades; control 9/30)"
   },
   {
    "name": "bot0-ride-winners",
@@ -239,32 +226,28 @@
    "why": "Shubham's idea: small wiggles should not shake the bot out of a rising stock, and a good winner can be held into the next day. Only the selling differs from control-low-bar, so the comparison shows whether these exits help.",
    "started": "2026-12-24",
    "stats": {
-    "trades": 9,
-    "pnl_reported": -442.02,
+    "trades": 12,
+    "pnl_reported": -456.22,
     "est_costs": 0.0,
-    "pnl_after_costs": -442.02,
-    "wins": 2,
-    "losses": 7,
-    "win_rate": 0.2222,
-    "avg_win_pct": 0.00186,
-    "avg_loss_pct": 0.00875,
-    "win_loss_ratio": 0.213,
-    "profit_factor": 0.091,
-    "avg_pnl_per_trade": -49.11,
-    "avg_pct_per_trade": -0.00639
+    "pnl_after_costs": -456.22,
+    "wins": 3,
+    "losses": 9,
+    "win_rate": 0.25,
+    "avg_win_pct": 0.00201,
+    "avg_loss_pct": 0.00734,
+    "win_loss_ratio": 0.274,
+    "profit_factor": 0.112,
+    "avg_pnl_per_trade": -38.02,
+    "avg_pct_per_trade": -0.005
    },
-   "bot_return": -0.003,
-   "spy_return": -0.0137,
-   "vs_spy": 0.0107,
+   "bot_return": -0.0046,
+   "spy_return": -0.0236,
+   "vs_spy": 0.019,
    "start": "2026-12-24",
-   "end": "2026-12-30",
+   "end": "2026-12-31",
    "min_trades": 30,
-   "open_positions": [
-    "ACN",
-    "DELL",
-    "FCX"
-   ],
-   "verdict": "Collecting data (9/30 trades; control 6/30)"
+   "open_positions": [],
+   "verdict": "Collecting data (12/30 trades; control 9/30)"
   }
  ]
 }

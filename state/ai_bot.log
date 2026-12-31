@@ -54123,3 +54123,22 @@ symbols
 2026-12-31 16:21:04,274 [INFO]   DAL  : HOLD score=-0.115 ml=54% tv=SELL            rsi=18 vol×1.0
 2026-12-31 16:21:04,274 [INFO]   No actionable signal this scan
 2026-12-31 16:21:04,275 [INFO] Run complete — state saved
+2026-12-31 16:31:17,411 [INFO] Run mode: SCAN
+2026-12-31 16:31:17,411 [INFO] 📚 Loaded 18 trades from history
+2026-12-31 16:31:17,411 [INFO] Runtime state restored — watchlist ['AMD', 'GS', 'FCX', 'TSLA', 'DAL']
+2026-12-31 16:31:17,418 [INFO] 📦 Model loaded (XGB + LGB) — accuracy=51.1%  precision=30.5%  walk-forward=31.2%  threshold=0.66  trained=2026-12-31
+2026-12-31 16:31:17,422 [INFO] 🧪 Meta filter loaded (shadow): keep top 50%, cut 0.50, trained 2026-12-31
+2026-12-31 16:31:17,815 [INFO] 
+── Scan #1 | $98,808.45 equity | 0/5 positions | Model: 51.1% ──
+2026-12-31 16:31:18,898 [INFO]   [AMD] ML BUY  xgb=0.51 lgb=0.53 ens=0.52 | Drivers: hour_cos=-0.966, atr_pct=0.006, hour=11.000
+2026-12-31 16:31:19,035 [INFO]   AMD  : HOLD score=-0.141 ml=52% tv=SELL            rsi=27 vol×0.6
+2026-12-31 16:31:19,243 [INFO]   [GS] ML HOLD  xgb=0.28 lgb=0.28 ens=0.28 | Drivers: hour_cos=-0.966, atr_pct=0.003, hour=11.000
+2026-12-31 16:31:19,325 [INFO]   GS   : HOLD score=-0.383 ml=28% tv=STRONG_SELL     rsi=42 vol×0.5
+2026-12-31 16:31:19,578 [INFO]   [FCX] ML HOLD  xgb=0.47 lgb=0.50 ens=0.48 | Drivers: hour_cos=-0.966, atr_pct=0.015, hour=11.000
+2026-12-31 16:31:19,682 [INFO]   FCX  : HOLD score=-0.178 ml=48% tv=BUY             rsi=86 vol×0.9
+2026-12-31 16:31:19,977 [INFO]   [TSLA] ML HOLD  xgb=0.37 lgb=0.43 ens=0.39 | Drivers: hour_cos=-0.966, atr_pct=0.005, hour=11.000
+2026-12-31 16:31:20,126 [INFO]   TSLA : HOLD score=-0.265 ml=39% tv=SELL            rsi=51 vol×0.8
+2026-12-31 16:31:20,381 [INFO]   [DAL] ML BUY  xgb=0.55 lgb=0.55 ens=0.55 | Drivers: hour_cos=-0.966, atr_pct=0.007, hour=11.000
+2026-12-31 16:31:20,486 [INFO]   DAL  : HOLD score=-0.109 ml=55% tv=SELL            rsi=17 vol×0.7
+2026-12-31 16:31:20,486 [INFO]   No actionable signal this scan
+2026-12-31 16:31:20,487 [INFO] Run complete — state saved

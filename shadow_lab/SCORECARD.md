@@ -10,14 +10,14 @@ Updated 2026-12-31 22:29 UTC. Rebuilt automatically after every shadow run. Trad
 |---|---|---|---|---|---|
 | Bot 1 | -0.5% | -5.3% | +4.8% | 2026-10-22 | 2026-12-18 |
 | Bot 2 (Day-Trade-100) | +0.2% | -5.8% | +6.0% | 2026-10-19 | 2026-12-28 |
-| Regime bot | -4.6% | -5.3% | +0.7% | 2026-10-18 | regime now: SIDEWAYS |
+| Regime bot | -2.1% | -5.8% | +3.7% | 2026-10-18 | regime now: SIDEWAYS |
 
 | Bot | Trades | Win rate | Avg win | Avg loss | Win/loss | P&L (Alpaca) | P&L after est. costs | |
 |---|---|---|---|---|---|---|---|---|
 | Bot 1 | 9 | 33% | +0.43% | -1.04% | 0.41 | $-505.91 | $-582.44 |  |
 | Bot 2 (Day-Trade-100) | 80 | 49% | +0.95% | -1.06% | 0.89 | $+389.40 | $-297.08 |  |
 
-**Regime bot, sideways days only** (15 days holding the stock basket): basket +2.9% vs SPY +2.3%. This is the only part of the regime bot that differs from holding SPY.
+**Regime bot, sideways days only** (16 days holding the stock basket): basket +5.6% vs SPY +1.8%. This is the only part of the regime bot that differs from holding SPY.
 
 ### Ready for real money?
 

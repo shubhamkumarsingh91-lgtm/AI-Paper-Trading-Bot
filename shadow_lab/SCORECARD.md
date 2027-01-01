@@ -2,13 +2,13 @@
 
 > **Disclaimer:** Independent personal project, not tied to any employer or agency. Paper and simulated money only, public market data only, no internal or personal data (no SSNs/PHI). Educational, not investment advice.
 
-Updated 2027-01-01 20:46 UTC. Rebuilt automatically after every shadow run. Trading cost assumed: 0.05% per buy and per sell (0.10% per round trip).
+Updated 2027-01-01 20:56 UTC. Rebuilt automatically after every shadow run. Trading cost assumed: 0.05% per buy and per sell (0.10% per round trip).
 
 ## 1. Live bots (Alpaca paper accounts)
 
 | Bot | Return | SPY, same days | vs SPY | Since | Last trade |
 |---|---|---|---|---|---|
-| Bot 1 | -0.5% | -5.3% | +4.8% | 2026-10-22 | 2026-12-18 |
+| Bot 1 | -0.5% | -5.2% | +4.7% | 2026-10-22 | 2026-12-18 |
 | Bot 2 (Day-Trade-100) | +0.2% | -5.8% | +6.0% | 2026-10-19 | 2026-12-28 |
 | Regime bot | -2.1% | -5.8% | +3.7% | 2026-10-18 | regime now: SIDEWAYS |
 
